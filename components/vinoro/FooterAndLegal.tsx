@@ -178,9 +178,9 @@ export function FooterAndLegal({ onOpenConcierge }: FooterAndLegalProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contact Vinoro Hampers on WhatsApp"
-          className="w-12 h-12 rounded-full bg-[#c6a34b] border-2 border-[#fdfcf8] text-[#0f3a20] flex items-center justify-center shadow-lg hover:scale-105 transition"
+          className="w-12 h-12 rounded-full bg-[#25D366] border-2 border-[#fdfcf8] text-white flex items-center justify-center shadow-lg hover:scale-105 hover:bg-[#20bd5a] transition"
         >
-          <WhatsAppIcon className="w-5 h-5" />
+          <WhatsAppIcon className="w-7 h-7" variant="white" />
         </a>
       </div>
 
