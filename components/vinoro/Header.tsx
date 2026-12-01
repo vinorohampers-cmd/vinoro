@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Heart, Menu, ShoppingBag, Sparkles, X } from 'lucide-react'
-import { buildWhatsAppUrl } from '@/data/hampers'
 
 interface HeaderProps {
   bagCount: number
@@ -104,7 +103,7 @@ export function Header({
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary navigation">
+          <nav className="hidden xl:flex items-center gap-4" aria-label="Primary navigation">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -117,7 +116,7 @@ export function Header({
           </nav>
 
           {/* Action Cluster */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onShowWishlistOnly}
@@ -154,16 +153,6 @@ export function Header({
                 {bagCount}
               </span>
             </button>
-
-            <a
-              href={buildWhatsAppUrl('Hello Vinoro Hampers! I would like to discuss a gifting requirement.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#0f3a20]/25 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:border-[#0f3a20] transition whitespace-nowrap shrink-0"
-            >
-              <WhatsAppIcon className="w-4 h-4 shrink-0" />
-              <span>WhatsApp</span>
-            </a>
 
             <button
               type="button"
@@ -205,15 +194,6 @@ export function Header({
                 <Sparkles className="w-3.5 h-3.5 text-[#c18c5d]" />
                 AI Concierge
               </button>
-              <a
-                href={buildWhatsAppUrl('Hello Vinoro Hampers! I have a gifting requirement.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f3a20] py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
-                WhatsApp
-              </a>
             </div>
           </nav>
         )}
