@@ -15,7 +15,7 @@ export function CorporateStudio() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
-  const [city, setCity] = useState('Chennai')
+  const [address, setAddress] = useState('')
   const [targetDate, setTargetDate] = useState('')
   const [notes, setNotes] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -47,7 +47,7 @@ export function CorporateStudio() {
           budgetPerHamper: selectedHamper.price,
           estimatedTotal: estimatedOrderValue,
           branding,
-          city,
+          address,
           targetDate,
           notes,
         }),
@@ -251,22 +251,8 @@ export function CorporateStudio() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="corp-company" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    Company / Organisation *
-                  </label>
-                  <input
-                    id="corp-company"
-                    required
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="e.g., Zoho, Freshworks, Apollo Clinics"
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
-                  />
-                </div>
-                <div>
                   <label htmlFor="corp-name" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    Contact Name *
+                    Full Name *
                   </label>
                   <input
                     id="corp-name"
@@ -278,12 +264,9 @@ export function CorporateStudio() {
                     className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="corp-phone" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    WhatsApp / Phone *
+                    Mobile Number *
                   </label>
                   <input
                     id="corp-phone"
@@ -295,9 +278,12 @@ export function CorporateStudio() {
                     className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="corp-email" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    Work Email *
+                    Email Address *
                   </label>
                   <input
                     id="corp-email"
@@ -309,34 +295,47 @@ export function CorporateStudio() {
                     className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>
+                <div>
+                  <label htmlFor="corp-company" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                    Company / Organisation
+                  </label>
+                  <input
+                    id="corp-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="e.g., Zoho, Apollo (optional)"
+                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                  />
+                </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="corp-city" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    Delivery City / Pan-India
-                  </label>
-                  <input
-                    id="corp-city"
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="Chennai / Bengaluru / Pan-India"
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="corp-date" className="block text-xs font-semibold text-[#0f3a20] mb-1">
-                    Target Event / Dispatch Date
-                  </label>
-                  <input
-                    id="corp-date"
-                    type="date"
-                    value={targetDate}
-                    onChange={(e) => setTargetDate(e.target.value)}
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label htmlFor="corp-address" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  Delivery Address (Street, Area, City &amp; Pincode) *
+                </label>
+                <textarea
+                  id="corp-address"
+                  required
+                  rows={2}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Full office or delivery address, city & pincode"
+                  className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] p-3 text-sm focus:border-[#c18c5d] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="corp-date" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  Target Event / Dispatch Date
+                </label>
+                <input
+                  id="corp-date"
+                  type="date"
+                  value={targetDate}
+                  onChange={(e) => setTargetDate(e.target.value)}
+                  className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                />
               </div>
 
               <div>

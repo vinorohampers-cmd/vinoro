@@ -13,14 +13,18 @@ function generateReferenceId(): string {
 }
 
 function formatWhatsAppSummary(type: InquiryType, refId: string, body: Record<string, unknown>): string {
+  const deliveryLocation = String(body.address || body.city || 'Chennai')
+
   if (type === 'corporate_quote') {
     return [
       `Hello Vinoro Hampers! Corporate Bulk Quote Request (${refId})`,
-      `Company: ${body.company || 'N/A'}`,
-      `Contact: ${body.name || 'N/A'} (${body.phone || ''})`,
+      body.company ? `Company: ${body.company}` : '',
+      `Name: ${body.name || 'N/A'}`,
+      `Mobile: ${body.phone || 'N/A'}`,
+      `Email: ${body.email || 'N/A'}`,
+      `Delivery Address: ${deliveryLocation}`,
       `Quantity: ${body.quantity || 10} hampers`,
       `Preferred Tier: ${body.tier || 'Custom Curation'}`,
-      `City: ${body.city || 'Chennai'}`,
       `Custom Branding: ${body.branding ? 'Yes' : 'No'}`,
       body.notes ? `Purpose/Notes: ${body.notes}` : '',
     ]
@@ -32,8 +36,10 @@ function formatWhatsAppSummary(type: InquiryType, refId: string, body: Record<st
     const items = Array.isArray(body.items) ? body.items.join(', ') : String(body.items || '')
     return [
       `Hello Vinoro Hampers! Custom Hamper Build (${refId})`,
-      `Name: ${body.name || 'N/A'} (${body.phone || ''})`,
-      `City: ${body.city || 'Chennai'}`,
+      `Name: ${body.name || 'N/A'}`,
+      `Mobile: ${body.phone || 'N/A'}`,
+      `Email: ${body.email || 'N/A'}`,
+      `Delivery Address: ${deliveryLocation}`,
       `Packaging: ${body.packaging || ''}`,
       `Selected Items: ${items}`,
       `Quantity: ${body.quantity || 1} | Est. Total: ₹${body.estimatedTotal || 0}`,
@@ -54,9 +60,10 @@ function formatWhatsAppSummary(type: InquiryType, refId: string, body: Record<st
   return [
     `Hello Vinoro Hampers! New Order / Quote Inquiry (${refId})`,
     `Name: ${body.name || 'N/A'}`,
-    `Phone: ${body.phone || 'N/A'}`,
+    `Mobile: ${body.phone || 'N/A'}`,
+    `Email: ${body.email || 'N/A'}`,
+    `Delivery Address: ${deliveryLocation}`,
     body.company ? `Organisation: ${body.company}` : '',
-    `City: ${body.city || 'Chennai'}`,
     `Total Hampers: ${body.totalQuantity || body.quantity || 1}`,
     `Selection: ${itemsList}`,
     `Estimated Subtotal: ₹${body.estimatedTotal || 0}`,
@@ -80,9 +87,10 @@ export async function POST(req: NextRequest) {
       const name = String(body.name || '').trim()
       const phone = String(body.phone || '').trim()
       const email = String(body.email || '').trim()
-      if (!name || (!phone && !email)) {
+      const address = String(body.address || body.city || '').trim()
+      if (!name || !phone || !email || !address) {
         return NextResponse.json(
-          { error: 'Please include your name and at least a WhatsApp number or email address.' },
+          { error: 'Please enter your Name, Mobile Number, Email Address, and Delivery Address.' },
           { status: 400 }
         )
       }

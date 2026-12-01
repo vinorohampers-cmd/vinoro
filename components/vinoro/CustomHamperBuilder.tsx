@@ -39,7 +39,7 @@ export function CustomHamperBuilder({ onAddCustomToBag }: CustomHamperBuilderPro
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
-  const [city, setCity] = useState('Chennai')
+  const [address, setAddress] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitResult, setSubmitResult] = useState<SubmissionResult | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -96,7 +96,7 @@ export function CustomHamperBuilder({ onAddCustomToBag }: CustomHamperBuilderPro
           name,
           phone,
           email,
-          city,
+          address,
           packaging: selectedPackaging.name,
           items: selectedItems.map((i) => i.name),
           quantity,
@@ -424,7 +424,7 @@ export function CustomHamperBuilder({ onAddCustomToBag }: CustomHamperBuilderPro
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Your Name *"
+                      placeholder="Full Name *"
                       className="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
                     />
                     <input
@@ -432,25 +432,25 @@ export function CustomHamperBuilder({ onAddCustomToBag }: CustomHamperBuilderPro
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="WhatsApp / Phone Number *"
+                      placeholder="Mobile Number *"
                       className="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
                     />
-                    <div className="grid grid-cols-2 gap-2">
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Email"
-                        className="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
-                      />
-                      <input
-                        type="text"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        placeholder="Delivery City"
-                        className="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
-                      />
-                    </div>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email Address *"
+                      className="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
+                    />
+                    <textarea
+                      required
+                      rows={2}
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder="Full Delivery Address (Street, City, Pincode) *"
+                      className="w-full rounded-xl bg-white/10 border border-white/20 p-2.5 text-xs text-white placeholder:text-white/55 focus:outline-none focus:border-[#e7c97c]"
+                    />
                     {submitError && <p className="text-xs text-red-200">{submitError}</p>}
                     <button
                       type="submit"

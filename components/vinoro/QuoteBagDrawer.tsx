@@ -25,8 +25,8 @@ export function QuoteBagDrawer({
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
+  const [address, setAddress] = useState('')
   const [company, setCompany] = useState('')
-  const [city, setCity] = useState('Chennai')
   const [purpose, setPurpose] = useState('')
   const [giftNote, setGiftNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -57,8 +57,8 @@ export function QuoteBagDrawer({
           name,
           phone,
           email,
+          address,
           company,
-          city,
           purpose,
           totalQuantity: totalHampers,
           estimatedTotal: estimatedSubtotal,
@@ -286,39 +286,64 @@ export function QuoteBagDrawer({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <input
-                    required
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your Name *"
-                    className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
-                  />
-                  <input
-                    required
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="WhatsApp / Phone *"
-                    className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label htmlFor="bag-name" className="block text-[11px] font-semibold text-[#0f3a20] mb-1">
+                      Full Name *
+                    </label>
+                    <input
+                      id="bag-name"
+                      required
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="bag-phone" className="block text-[11px] font-semibold text-[#0f3a20] mb-1">
+                      Mobile Number *
+                    </label>
+                    <input
+                      id="bag-phone"
+                      required
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98..."
+                      className="w-full rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
+                    />
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label htmlFor="bag-email" className="block text-[11px] font-semibold text-[#0f3a20] mb-1">
+                    Email Address *
+                  </label>
                   <input
+                    id="bag-email"
+                    required
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email Address"
-                    className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
+                    placeholder="name@email.com"
+                    className="w-full rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
                   />
-                  <input
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="Delivery City (Chennai)"
-                    className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
+                </div>
+
+                <div>
+                  <label htmlFor="bag-address" className="block text-[11px] font-semibold text-[#0f3a20] mb-1">
+                    Delivery Address (Street, Area, City &amp; Pincode) *
+                  </label>
+                  <textarea
+                    id="bag-address"
+                    required
+                    rows={2}
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="Flat / Street, Area, City, Pincode (e.g., Anna Nagar, Chennai 600040)"
+                    className="w-full rounded-xl border border-[#ded5c6] p-2.5 text-xs focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>
 
@@ -327,14 +352,14 @@ export function QuoteBagDrawer({
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Company (if corporate)"
+                    placeholder="Company (optional)"
                     className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
                   />
                   <input
                     type="text"
                     value={purpose}
                     onChange={(e) => setPurpose(e.target.value)}
-                    placeholder="Occasion / Purpose"
+                    placeholder="Occasion (optional)"
                     className="rounded-xl border border-[#ded5c6] px-3 py-2 text-xs focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>

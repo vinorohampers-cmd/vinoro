@@ -174,6 +174,7 @@ function doPost(e) {
       'VIN-' + Utilities.formatDate(now, 'Asia/Kolkata', 'yyMMdd-HHmm') + '-' + Math.floor(100 + Math.random() * 900);
 
     const type = String(data.type || 'order_inquiry').toLowerCase();
+    const deliveryAddress = [data.address, data.city].filter(Boolean).join(', ');
     let targetSheetName = 'Orders_And_Inquiries';
     let row = [];
     let statusColumnIndex = 0;
@@ -192,7 +193,7 @@ function doPost(e) {
         Number(data.budgetPerHamper || 0),
         Number(data.estimatedTotal || 0),
         data.branding ? 'Yes - Logo / Custom Sleeve' : 'Standard Vinoro',
-        data.city || '',
+        deliveryAddress,
         data.targetDate || '',
         data.notes || data.purpose || '',
         'New Lead',
@@ -207,7 +208,7 @@ function doPost(e) {
         data.name || '',
         data.phone || '',
         data.email || '',
-        data.city || '',
+        deliveryAddress,
         data.packaging || '',
         itemsText,
         Number(data.quantity || 1),
@@ -236,7 +237,7 @@ function doPost(e) {
         now,
         data.contact || data.email || data.phone || '',
         data.interest || 'Catalog & Seasonal Updates',
-        data.city || data.company || '',
+        deliveryAddress || data.company || '',
         data.source || 'Website Footer',
       ];
     } else {
@@ -245,7 +246,7 @@ function doPost(e) {
       const shippingStatus =
         qty >= 30
           ? 'Pan-India Bulk Eligible (30+)'
-          : (String(data.city || '').toLowerCase().indexOf('chennai') !== -1
+          : (deliveryAddress.toLowerCase().indexOf('chennai') !== -1
               ? 'Chennai Local Delivery'
               : 'Chennai Delivery / Discuss Bulk Logistics');
 
@@ -261,7 +262,7 @@ function doPost(e) {
         data.phone || '',
         data.email || '',
         data.company || '',
-        data.city || '',
+        deliveryAddress,
         data.purpose || data.occasion || '',
         data.targetDate || '',
         qty,
@@ -320,7 +321,7 @@ function sendLeadAlertEmail_(type, refId, data, sheetName) {
       'Phone / WhatsApp: ' + (data.phone || 'N/A'),
       'Email: ' + (data.email || 'N/A'),
       'Company: ' + (data.company || 'Individual'),
-      'City: ' + (data.city || 'N/A'),
+      'Delivery Address: ' + ([data.address, data.city].filter(Boolean).join(', ') || 'N/A'),
       'Quantity: ' + (data.totalQuantity || data.quantity || 1),
       'Estimated Value: INR ' + (data.estimatedTotal || 'On Quote'),
       'Notes / Message: ' + (data.giftNote || data.notes || data.purpose || 'None'),
