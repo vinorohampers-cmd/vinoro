@@ -105,6 +105,54 @@ function fallbackRecommendation(userPrompt: string): ConciergeJsonResponse {
   }
 }
 
+function extractStructuredResponse(rawText: string, userPrompt: string): Partial<ConciergeJsonResponse> {
+  const withoutFences = rawText
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```$/i, '')
+    .trim()
+
+  const jsonMatch = withoutFences.match(/\{[\s\S]*\}/)
+  const candidate = jsonMatch ? jsonMatch[0] : withoutFences
+
+  try {
+    return JSON.parse(candidate)
+  } catch {
+    // Handle truncated JSON cleanly so raw JSON syntax never leaks to the UI
+    const replyMatch = candidate.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+    const purposeMatch = candidate.match(/"detectedPurpose"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+    const customMatch = candidate.match(/"customSuggestion"\s*:\s*"((?:[^"\\]|\\.)*)"/)
+    const idsMatch = candidate.match(/"recommendedIds"\s*:\s*\[([\s\S]*?)\]/)
+    const followUpsMatch = candidate.match(/"followUpQuestions"\s*:\s*\[([\s\S]*?)\]/)
+
+    const unescapeStr = (val?: string) =>
+      val ? val.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\\\/g, '\\') : undefined
+
+    const extractedIds = idsMatch
+      ? Array.from(idsMatch[1].matchAll(/"([^"]+)"/g)).map((m) => m[1])
+      : undefined
+
+    const extractedFollowUps = followUpsMatch
+      ? Array.from(followUpsMatch[1].matchAll(/"([^"]+)"/g)).map((m) => m[1])
+      : undefined
+
+    const extractedReply = unescapeStr(replyMatch?.[1])
+    const looksLikeJson = withoutFences.startsWith('{') || withoutFences.includes('"recommendedIds"')
+    const fallback = fallbackRecommendation(userPrompt)
+
+    return {
+      reply: extractedReply || (!looksLikeJson && withoutFences ? withoutFences : fallback.reply),
+      detectedPurpose: unescapeStr(purposeMatch?.[1]) || fallback.detectedPurpose,
+      recommendedIds: extractedIds && extractedIds.length > 0 ? extractedIds : fallback.recommendedIds,
+      followUpQuestions:
+        extractedFollowUps && extractedFollowUps.length > 0
+          ? extractedFollowUps
+          : fallback.followUpQuestions,
+      customSuggestion: unescapeStr(customMatch?.[1]),
+    }
+  }
+}
+
 async function logConciergeToSheet(prompt: string, result: ConciergeJsonResponse) {
   const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL
   if (!webhookUrl) return
@@ -173,7 +221,7 @@ export async function POST(req: NextRequest) {
       const payload: Record<string, unknown> = {
         model: candidateModel,
         temperature: 0.5,
-        max_tokens: 1800,
+        max_tokens: 2400,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           ...(trimmedHistory.length > 0
@@ -218,24 +266,7 @@ export async function POST(req: NextRequest) {
     }
 
     const rawContent: string = data?.choices?.[0]?.message?.content || ''
-    const jsonMatch = rawContent.match(/\{[\s\S]*\}/)
-    const cleaned = (jsonMatch ? jsonMatch[0] : rawContent)
-      .replace(/^```json\s*/i, '')
-      .replace(/^```\s*/i, '')
-      .replace(/```$/i, '')
-      .trim()
-
-    let parsed: Partial<ConciergeJsonResponse>
-    try {
-      parsed = JSON.parse(cleaned)
-    } catch {
-      parsed = {
-        reply: cleaned || fallbackRecommendation(lastUserMessage).reply,
-        detectedPurpose: 'Curated Gifting Consultation',
-        recommendedIds: fallbackRecommendation(lastUserMessage).recommendedIds,
-        followUpQuestions: fallbackRecommendation(lastUserMessage).followUpQuestions,
-      }
-    }
+    const parsed = extractStructuredResponse(rawContent, lastUserMessage)
 
     const validIds = new Set(hampers.map((h) => h.id))
     const recommendedIds = Array.isArray(parsed.recommendedIds)

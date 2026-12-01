@@ -111,9 +111,9 @@ export function Header({
             <button
               type="button"
               onClick={onOpenConcierge}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#c18c5d]/45 bg-[#f7efe4] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:bg-[#efe3d1] transition cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#c18c5d]/45 bg-[#f7efe4] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:bg-[#efe3d1] transition cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#c18c5d]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#c18c5d] shrink-0" />
               <span>AI Finder</span>
             </button>
 
@@ -121,9 +121,9 @@ export function Header({
               type="button"
               onClick={onOpenBag}
               aria-label={`Open quote bag (${bagCount} hampers)`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] px-3.5 sm:px-4 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#fdfcf8] hover:bg-[#194f2d] transition shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] px-3.5 sm:px-4 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#fdfcf8] hover:bg-[#194f2d] transition shadow-sm cursor-pointer whitespace-nowrap shrink-0"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#e7c97c]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#e7c97c] shrink-0" />
               <span>Quote Bag</span>
               <span className="rounded-full bg-[#c6a34b] text-[#0f3a20] px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none">
                 {bagCount}
@@ -134,9 +134,9 @@ export function Header({
               href={buildWhatsAppUrl('Hello Vinoro Hampers! I would like to discuss a gifting requirement.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#0f3a20]/25 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:border-[#0f3a20] transition"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#0f3a20]/25 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:border-[#0f3a20] transition whitespace-nowrap shrink-0"
             >
-              <WhatsAppIcon className="w-3.5 h-3.5 text-[#1b7a43]" />
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#1b7a43] shrink-0" />
               <span>WhatsApp</span>
             </a>
 
