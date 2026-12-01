@@ -22,4 +22,4 @@ This website sends commercial leads, quote bag submissions, custom hamper builds
     ```env
     GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
     ```
-11. Restart or redeploy Next.js. All tabs (`Orders_And_Inquiries`, `Corporate_Bulk_Quotes`, `Custom_Hamper_Builds`, `AI_Concierge_Leads`, `Catalog_Subscribers`) are created and formatted automatically on the first submission!
+11. Restart or redeploy Next.js. All tabs (`Orders & Enquiries`, `Corporate & Bulk Quotes`, `Custom Hamper Builds`, `AI Concierge Searches`, `Lookbook Subscribers`) are created and formatted automatically on the first submission!

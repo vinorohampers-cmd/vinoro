@@ -3,12 +3,10 @@
  * Target Spreadsheet:
  * https://docs.google.com/spreadsheets/d/1MLZHQy5yXPX063C14bcClkRVGAgD6LBtzqsCl7FHnwY/edit
  *
- * SETUP:
+ * SETUP / UPDATE:
  * 1. Open the spreadsheet above -> Extensions -> Apps Script.
- * 2. Paste this entire file into Code.gs and save.
- * 3. Click Deploy -> New deployment -> Select type: Web app.
- * 4. Execute as: Me | Who has access: Anyone.
- * 5. Authorize and copy the Web App URL into GOOGLE_APPS_SCRIPT_URL in .env.local.
+ * 2. Paste this entire file into Code.gs and save (Ctrl + S).
+ * 3. Click Deploy -> Manage deployments -> Edit (pencil) -> Version: New version -> Deploy.
  */
 
 const SPREADSHEET_ID = '1MLZHQy5yXPX063C14bcClkRVGAgD6LBtzqsCl7FHnwY';
@@ -16,76 +14,90 @@ const NOTIFICATION_EMAIL = 'vinorohampers@gmail.com';
 const BRAND_NAME = 'Vinoro Hampers';
 
 const SHEET_SCHEMAS = {
-  Orders_And_Inquiries: [
-    'Timestamp',
+  'Orders & Enquiries': [
+    'Date & Time',
     'Reference ID',
-    'Inquiry Type',
+    'Enquiry Type',
     'Customer Name',
-    'Phone / WhatsApp',
-    'Email',
-    'Company / Organisation',
-    'Delivery City',
-    'Occasion / Purpose',
-    'Target Date',
-    'Total Hampers',
-    'Estimated Total (INR)',
-    'Shipping Eligibility',
-    'Hamper Items / Selection',
-    'Gift Message / Customisation Notes',
-    'Source Page / Channel',
-    'Status',
-  ],
-  Corporate_Bulk_Quotes: [
-    'Timestamp',
-    'Reference ID',
+    'Mobile Number',
+    'Email Address',
+    'Delivery Address',
     'Company Name',
-    'Contact Person',
-    'Phone / WhatsApp',
-    'Work Email',
-    'Quantity',
-    'Selected Tier / Hamper',
-    'Budget Per Hamper (INR)',
-    'Estimated Order Value (INR)',
-    'Custom Logo Branding',
-    'Delivery City',
-    'Required By Date',
-    'Purpose & Notes',
-    'Status',
+    'Occasion / Purpose',
+    'Required Date',
+    'Total Hampers',
+    'Estimated Amount (INR)',
+    'Delivery Coverage',
+    'Selected Hampers',
+    'Gift Message / Notes',
+    'Submitted From',
+    'Order Status',
   ],
-  Custom_Hamper_Builds: [
-    'Timestamp',
+  'Corporate & Bulk Quotes': [
+    'Date & Time',
     'Reference ID',
     'Customer Name',
-    'Phone / WhatsApp',
-    'Email',
-    'Delivery City',
-    'Packaging Base',
-    'Selected Items',
-    'Quantity',
-    'Per Hamper Estimate (INR)',
-    'Total Estimate (INR)',
-    'Ribbon & Card Message',
-    'Branding Requested',
-    'Status',
+    'Mobile Number',
+    'Email Address',
+    'Delivery Address',
+    'Company Name',
+    'Total Hampers',
+    'Selected Hamper Tier',
+    'Price Per Hamper (INR)',
+    'Estimated Total (INR)',
+    'Logo Branding',
+    'Required Date',
+    'Purpose & Customisation Notes',
+    'Quote Status',
   ],
-  AI_Concierge_Leads: [
-    'Timestamp',
-    'Session / Ref ID',
-    'Customer Purpose Prompt',
-    'Detected Occasion',
-    'Detected Budget',
-    'Detected Quantity',
+  'Custom Hamper Builds': [
+    'Date & Time',
+    'Reference ID',
+    'Customer Name',
+    'Mobile Number',
+    'Email Address',
+    'Delivery Address',
+    'Packaging Type',
+    'Items Selected',
+    'Total Hampers',
+    'Price Per Hamper (INR)',
+    'Estimated Total (INR)',
+    'Card & Ribbon Message',
+    'Logo Branding',
+    'Build Status',
+  ],
+  'AI Concierge Searches': [
+    'Date & Time',
+    'Reference ID',
+    'What Customer Asked',
+    'Detected Purpose',
+    'Budget',
+    'Quantity',
     'Recommended Hampers',
     'AI Response Summary',
   ],
-  Catalog_Subscribers: [
-    'Timestamp',
-    'Email or WhatsApp',
-    'Interest Type',
+  'Lookbook Subscribers': [
+    'Date & Time',
+    'Email or Mobile Number',
+    'Requested',
     'Company / City',
-    'Source',
+    'Submitted From',
   ],
 };
+
+/**
+ * Prevents Google Sheets from treating "+91...", "=...", "-...", or "@..."
+ * as a formula (which previously caused "#ERROR!" in the Mobile Number column).
+ */
+function safeText_(value) {
+  if (value === null || value === undefined) return '';
+  const str = String(value).trim();
+  if (!str) return '';
+  if (/^[+=@-]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
 
 function getSpreadsheet_() {
   try {
@@ -99,31 +111,43 @@ function getSpreadsheet_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
+function formatHeaderRow_(sheet, headers) {
+  if (!headers || !headers.length) return;
+  const headerRange = sheet.getRange(1, 1, 1, headers.length);
+  headerRange.setValues([headers]);
+  headerRange
+    .setBackground('#0f3a20')
+    .setFontColor('#fdfcf8')
+    .setFontWeight('bold')
+    .setFontSize(10)
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+  sheet.setRowHeight(1, 34);
+  sheet.setFrozenRows(1);
+
+  for (let col = 1; col <= headers.length; col++) {
+    const title = headers[col - 1];
+    let width = 160;
+    if (title.indexOf('Address') !== -1 || title.indexOf('Items') !== -1 || title.indexOf('Hampers') !== -1 || title.indexOf('Notes') !== -1 || title.indexOf('Message') !== -1 || title.indexOf('Summary') !== -1 || title.indexOf('Asked') !== -1) {
+      width = 260;
+    } else if (title.indexOf('Email') !== -1 || title.indexOf('Tier') !== -1 || title.indexOf('Packaging') !== -1) {
+      width = 210;
+    } else if (title.indexOf('Date') !== -1 || title.indexOf('Mobile') !== -1 || title.indexOf('Reference') !== -1) {
+      width = 175;
+    }
+    sheet.setColumnWidth(col, width);
+  }
+}
+
 function getOrCreateSheet_(ss, sheetName) {
   let sheet = ss.getSheetByName(sheetName);
   const headers = SHEET_SCHEMAS[sheetName];
 
   if (!sheet) {
     sheet = ss.insertSheet(sheetName);
-    if (headers && headers.length) {
-      const headerRange = sheet.getRange(1, 1, 1, headers.length);
-      headerRange.setValues([headers]);
-      headerRange
-        .setBackground('#0f3a20')
-        .setFontColor('#fdfcf8')
-        .setFontWeight('bold')
-        .setFontSize(10);
-      sheet.setFrozenRows(1);
-      sheet.autoResizeColumns(1, headers.length);
-    }
-  } else if (sheet.getLastRow() === 0 && headers && headers.length) {
-    const headerRange = sheet.getRange(1, 1, 1, headers.length);
-    headerRange.setValues([headers]);
-    headerRange
-      .setBackground('#0f3a20')
-      .setFontColor('#fdfcf8')
-      .setFontWeight('bold');
-    sheet.setFrozenRows(1);
+    formatHeaderRow_(sheet, headers);
+  } else if (sheet.getLastRow() === 0) {
+    formatHeaderRow_(sheet, headers);
   }
 
   return sheet;
@@ -175,102 +199,102 @@ function doPost(e) {
 
     const type = String(data.type || 'order_inquiry').toLowerCase();
     const deliveryAddress = [data.address, data.city].filter(Boolean).join(', ');
-    let targetSheetName = 'Orders_And_Inquiries';
+    let targetSheetName = 'Orders & Enquiries';
     let row = [];
     let statusColumnIndex = 0;
 
     if (type === 'corporate_quote') {
-      targetSheetName = 'Corporate_Bulk_Quotes';
+      targetSheetName = 'Corporate & Bulk Quotes';
       row = [
         now,
-        refId,
-        data.company || '',
-        data.name || '',
-        data.phone || '',
-        data.email || '',
+        safeText_(refId),
+        safeText_(data.name),
+        safeText_(data.phone),
+        safeText_(data.email),
+        safeText_(deliveryAddress),
+        safeText_(data.company),
         Number(data.quantity || 10),
-        data.tier || data.hamperName || 'Custom Corporate Curation',
+        safeText_(data.tier || data.hamperName || 'Custom Corporate Curation'),
         Number(data.budgetPerHamper || 0),
         Number(data.estimatedTotal || 0),
-        data.branding ? 'Yes - Logo / Custom Sleeve' : 'Standard Vinoro',
-        deliveryAddress,
-        data.targetDate || '',
-        data.notes || data.purpose || '',
+        data.branding ? 'Yes - Custom Logo / Sleeve' : 'Standard Vinoro',
+        safeText_(data.targetDate),
+        safeText_(data.notes || data.purpose),
         'New Lead',
       ];
       statusColumnIndex = 15;
     } else if (type === 'custom_build') {
-      targetSheetName = 'Custom_Hamper_Builds';
+      targetSheetName = 'Custom Hamper Builds';
       const itemsText = Array.isArray(data.items) ? data.items.join(', ') : String(data.items || '');
       row = [
         now,
-        refId,
-        data.name || '',
-        data.phone || '',
-        data.email || '',
-        deliveryAddress,
-        data.packaging || '',
-        itemsText,
+        safeText_(refId),
+        safeText_(data.name),
+        safeText_(data.phone),
+        safeText_(data.email),
+        safeText_(deliveryAddress),
+        safeText_(data.packaging),
+        safeText_(itemsText),
         Number(data.quantity || 1),
         Number(data.perHamperEstimate || 0),
         Number(data.estimatedTotal || 0),
-        data.giftNote || '',
+        safeText_(data.giftNote),
         data.branding ? 'Yes' : 'No',
         'New Lead',
       ];
       statusColumnIndex = 14;
     } else if (type === 'ai_concierge_log') {
-      targetSheetName = 'AI_Concierge_Leads';
+      targetSheetName = 'AI Concierge Searches';
       row = [
         now,
-        refId,
-        data.prompt || '',
-        data.occasion || '',
-        data.budget || '',
-        data.quantity || '',
-        Array.isArray(data.recommended) ? data.recommended.join(', ') : String(data.recommended || ''),
-        String(data.summary || '').slice(0, 1000),
+        safeText_(refId),
+        safeText_(data.prompt),
+        safeText_(data.occasion),
+        safeText_(data.budget),
+        safeText_(data.quantity),
+        safeText_(Array.isArray(data.recommended) ? data.recommended.join(', ') : String(data.recommended || '')),
+        safeText_(String(data.summary || '').slice(0, 1000)),
       ];
     } else if (type === 'subscriber') {
-      targetSheetName = 'Catalog_Subscribers';
+      targetSheetName = 'Lookbook Subscribers';
       row = [
         now,
-        data.contact || data.email || data.phone || '',
-        data.interest || 'Catalog & Seasonal Updates',
-        deliveryAddress || data.company || '',
-        data.source || 'Website Footer',
+        safeText_(data.contact || data.email || data.phone),
+        safeText_(data.interest || 'Catalog & Seasonal Updates'),
+        safeText_(deliveryAddress || data.company),
+        safeText_(data.source || 'Website Footer'),
       ];
     } else {
-      targetSheetName = 'Orders_And_Inquiries';
+      targetSheetName = 'Orders & Enquiries';
       const qty = Number(data.totalQuantity || data.quantity || 1);
       const shippingStatus =
         qty >= 30
-          ? 'Pan-India Bulk Eligible (30+)'
+          ? 'Pan-India Bulk Delivery (30+)'
           : (deliveryAddress.toLowerCase().indexOf('chennai') !== -1
-              ? 'Chennai Local Delivery'
-              : 'Chennai Delivery / Discuss Bulk Logistics');
+              ? 'Chennai Doorstep Delivery'
+              : 'Chennai Delivery / Confirm Bulk Logistics');
 
       const itemsSummary = Array.isArray(data.items)
-        ? data.items.map(function (i) { return (i.name || i) + ' x' + (i.qty || 1); }).join(' | ')
+        ? data.items.map(function (i) { return (i.name || i) + ' x ' + (i.qty || 1); }).join(' | ')
         : String(data.items || data.hamperName || '');
 
       row = [
         now,
-        refId,
-        data.inquiryMode || 'Bag Order / Quote',
-        data.name || '',
-        data.phone || '',
-        data.email || '',
-        data.company || '',
-        deliveryAddress,
-        data.purpose || data.occasion || '',
-        data.targetDate || '',
+        safeText_(refId),
+        safeText_(data.inquiryMode || 'Bag Order / Quote'),
+        safeText_(data.name),
+        safeText_(data.phone),
+        safeText_(data.email),
+        safeText_(deliveryAddress),
+        safeText_(data.company),
+        safeText_(data.purpose || data.occasion),
+        safeText_(data.targetDate),
         qty,
         Number(data.estimatedTotal || 0),
         shippingStatus,
-        itemsSummary,
-        data.giftNote || data.notes || '',
-        data.source || 'Website Storefront',
+        safeText_(itemsSummary),
+        safeText_(data.giftNote || data.notes),
+        safeText_(data.source || 'Website Storefront'),
         'New Lead',
       ];
       statusColumnIndex = 17;
@@ -279,6 +303,12 @@ function doPost(e) {
     const sheet = getOrCreateSheet_(ss, targetSheetName);
     sheet.appendRow(row);
     const lastRow = sheet.getLastRow();
+
+    // Format date & clean text wrapping so every field is immediately readable
+    const rowRange = sheet.getRange(lastRow, 1, 1, row.length);
+    rowRange.setWrap(true).setVerticalAlignment('top').setFontSize(10);
+    sheet.getRange(lastRow, 1).setNumberFormat('dd mmm yyyy, hh:mm am/pm');
+
     if (statusColumnIndex > 0) {
       applyStatusValidation_(sheet, lastRow, statusColumnIndex);
     }
@@ -313,18 +343,18 @@ function doPost(e) {
 
 function sendLeadAlertEmail_(type, refId, data, sheetName) {
   try {
-    const subject = '[' + BRAND_NAME + '] New ' + type.replace(/_/g, ' ').toUpperCase() + ' — ' + refId;
+    const subject = '[' + BRAND_NAME + '] New ' + sheetName + ' — ' + refId;
     const bodyLines = [
-      'New website lead captured in Google Sheet tab: ' + sheetName,
+      'New website lead saved in Google Sheet tab: ' + sheetName,
       'Reference ID: ' + refId,
-      'Name: ' + (data.name || 'N/A'),
-      'Phone / WhatsApp: ' + (data.phone || 'N/A'),
-      'Email: ' + (data.email || 'N/A'),
-      'Company: ' + (data.company || 'Individual'),
+      'Customer Name: ' + (data.name || 'N/A'),
+      'Mobile Number: ' + (data.phone || 'N/A'),
+      'Email Address: ' + (data.email || 'N/A'),
       'Delivery Address: ' + ([data.address, data.city].filter(Boolean).join(', ') || 'N/A'),
-      'Quantity: ' + (data.totalQuantity || data.quantity || 1),
-      'Estimated Value: INR ' + (data.estimatedTotal || 'On Quote'),
-      'Notes / Message: ' + (data.giftNote || data.notes || data.purpose || 'None'),
+      'Company Name: ' + (data.company || 'Individual'),
+      'Total Hampers: ' + (data.totalQuantity || data.quantity || 1),
+      'Estimated Amount: INR ' + (data.estimatedTotal || 'On Quote'),
+      'Gift Message / Notes: ' + (data.giftNote || data.notes || data.purpose || 'None'),
       '',
       'Open Google Sheet: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
     ];
