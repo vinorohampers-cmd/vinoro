@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import type { HamperProduct } from '@/data/hampers'
+import { AboutSection } from './AboutSection'
 import { CatalogExplorer } from './CatalogExplorer'
 import { CorporateStudio } from './CorporateStudio'
 import { CustomHamperBuilder } from './CustomHamperBuilder'
@@ -180,6 +181,8 @@ export function VinoroStorefront() {
         />
 
         <CorporateStudio />
+
+        <AboutSection />
 
         <PromiseAndFaq />
       </main>

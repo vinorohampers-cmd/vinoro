@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { Mail, Phone, Sparkles, X } from 'lucide-react'
 import {
@@ -130,6 +131,12 @@ export function FooterAndLegal({ onOpenConcierge }: FooterAndLegalProps) {
             </div>
 
             <div className="flex flex-wrap gap-4 text-xs text-white/75 pt-2">
+              <Link
+                href="/about"
+                className="hover:text-[#e7c97c] underline underline-offset-4"
+              >
+                About Vinoro
+              </Link>
               <button
                 type="button"
                 onClick={() => setLegalDoc('shipping')}

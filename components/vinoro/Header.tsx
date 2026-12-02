@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { Heart, Menu, ShoppingBag, Sparkles, X } from 'lucide-react'
 
@@ -45,12 +46,12 @@ export function WhatsAppIcon({
 }
 
 const NAV_LINKS = [
-  { label: 'Collections', href: '#collections' },
-  { label: 'AI Concierge', href: '#concierge' },
-  { label: 'Build Your Own', href: '#build-your-own' },
-  { label: 'Mama Collection', href: '#mama' },
-  { label: 'Corporate', href: '#corporate' },
-  { label: 'Our Promise', href: '#promise' },
+  { label: 'Collections', href: '/#collections' },
+  { label: 'AI Concierge', href: '/#concierge' },
+  { label: 'Build Your Own', href: '/#build-your-own' },
+  { label: 'Mama Collection', href: '/#mama' },
+  { label: 'Corporate', href: '/#corporate' },
+  { label: 'About', href: '/about' },
 ]
 
 export function Header({
@@ -84,7 +85,7 @@ export function Header({
 
       <header className="sticky top-3 z-30 mx-3 sm:mx-6 lg:mx-auto max-w-7xl rounded-full bg-[#fdfcf8]/90 backdrop-blur-md border border-[#ded5c6] shadow-[0_8px_30px_-10px_rgba(15,58,32,0.14)] px-3 sm:px-5 py-2.5 mt-3">
         <div className="flex items-center justify-between gap-3">
-          <a href="#home" className="flex items-center gap-2.5 shrink-0 group" aria-label="Vinoro Hampers home">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="Vinoro Hampers home">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#c6a34b]/70 shadow-sm shrink-0">
               <img
                 src="/vinoro-logo.jpeg"
@@ -96,22 +97,22 @@ export function Header({
               <span className="font-display text-base sm:text-lg font-semibold text-[#0f3a20] tracking-tight block">
                 Vinoro Hampers
               </span>
-              <span className="text-[9px] uppercase tracking-[0.18em] text-[#c18c5d] font-semibold block">
-                Rooted in Tamil Nadu
-              </span>
-            </div>
-          </a>
+                <span className="text-[9px] uppercase tracking-[0.18em] text-[#c18c5d] font-semibold block">
+                  Rooted in Tamil Nadu
+                </span>
+              </div>
+            </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-4" aria-label="Primary navigation">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2c332c] hover:text-[#c18c5d] transition-colors whitespace-nowrap"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -173,14 +174,14 @@ export function Header({
             className="xl:hidden mt-3 pt-3 pb-2 border-t border-[#e2dacd] flex flex-col gap-1 px-2"
           >
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:bg-[#f3ede3]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="flex gap-2 mt-2 pt-2 border-t border-[#e2dacd]">
               <button
