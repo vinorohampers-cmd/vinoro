@@ -1,19 +1,35 @@
 import type { MetadataRoute } from 'next'
+import { hampers } from '@/data/hampers'
+import { OCCASION_PAGES } from '@/data/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://vinorohampers.com'
+  const now = new Date()
+
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
+    ...hampers.map((h) => ({
+      url: `${baseUrl}/hampers/${h.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
+    ...OCCASION_PAGES.map((o) => ({
+      url: `${baseUrl}/occasions/${o.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
   ]
 }

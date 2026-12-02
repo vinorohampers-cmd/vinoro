@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Eye, Heart, Plus, Sparkles } from 'lucide-react'
 import type { HamperProduct } from '@/data/hampers'
 
@@ -91,7 +92,9 @@ export function ProductCard({
 
         <div className="flex items-baseline justify-between gap-3 mt-1.5">
           <h3 className="font-display text-2xl font-semibold text-[#0f3a20] leading-tight">
-            {product.name}
+            <Link href={`/hampers/${product.slug}`} className="hover:text-[#c18c5d] transition-colors">
+              {product.name}
+            </Link>
           </h3>
           <div className="text-right shrink-0">
             <span className="font-display text-xl font-semibold text-[#0f3a20] tabular-nums">

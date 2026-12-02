@@ -9,6 +9,7 @@ import {
   FOUNDER_NAME,
   FOUNDER_ROLE,
 } from '@/data/hampers'
+import { OCCASION_PAGES } from '@/data/seo'
 import { WhatsAppIcon } from './Header'
 import type { LegalDocType } from './types'
 
@@ -159,6 +160,23 @@ export function FooterAndLegal({ onOpenConcierge }: FooterAndLegalProps) {
                 Terms of Service
               </button>
             </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto py-8 border-b border-white/15">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e7c97c] mb-3">
+            Explore Gifting by Occasion &amp; Purpose
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80">
+            {OCCASION_PAGES.map((occ) => (
+              <Link
+                key={occ.slug}
+                href={`/occasions/${occ.slug}`}
+                className="hover:text-[#e7c97c] underline underline-offset-4"
+              >
+                {occ.title}
+              </Link>
+            ))}
           </div>
         </div>
 

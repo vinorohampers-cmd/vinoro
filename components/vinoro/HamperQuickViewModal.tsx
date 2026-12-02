@@ -1,7 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { Check, Heart, Minus, Package, Plus, Sparkles, Truck, X } from 'lucide-react'
+import { ArrowUpRight, Check, Heart, Minus, Package, Plus, Sparkles, Truck, X } from 'lucide-react'
 import { buildWhatsAppUrl, type HamperProduct } from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 
@@ -293,6 +294,16 @@ export function HamperQuickViewModal({
                 <WhatsAppIcon className="w-4 h-4 text-[#1b7a43]" />
                 WhatsApp Direct
               </a>
+
+              <Link
+                href={`/hampers/${hamper.slug}`}
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-1 rounded-full border border-[#ded5c6] px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#0f3a20] hover:bg-[#f3ede3] transition"
+                title="Open dedicated product page"
+              >
+                <span>Full Page</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>

@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Loader2, MailCheck } from 'lucide-react'
-import { FAQ_ITEMS } from '@/data/hampers'
+import { ChevronDown, MessageCircleQuestion } from 'lucide-react'
+import { buildWhatsAppUrl, FAQ_ITEMS } from '@/data/hampers'
+import { WhatsAppIcon } from './Header'
 
 const PROMISE_ITEMS = [
   ['01', 'Natural & Thoughtfully Sourced', 'Carefully selected small-batch products that celebrate mindful living and clean ingredients.'],
@@ -16,37 +17,6 @@ const PROMISE_ITEMS = [
 
 export function PromiseAndFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const [subscriberContact, setSubscriberContact] = useState('')
-  const [subscribing, setSubscribing] = useState(false)
-  const [subscribedMsg, setSubscribedMsg] = useState<string | null>(null)
-  const [subError, setSubError] = useState<string | null>(null)
-
-  async function handleSubscribe(e: React.FormEvent) {
-    e.preventDefault()
-    if (!subscriberContact.trim()) return
-    setSubscribing(true)
-    setSubError(null)
-    try {
-      const res = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'subscriber',
-          contact: subscriberContact.trim(),
-          interest: 'Seasonal Lookbook & Corporate Catalog',
-          source: 'Promise & FAQ Band',
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Could not save subscription.')
-      setSubscribedMsg(data.message)
-      setSubscriberContact('')
-    } catch (err) {
-      setSubError(err instanceof Error ? err.message : 'Unable to subscribe.')
-    } finally {
-      setSubscribing(false)
-    }
-  }
 
   return (
     <section id="promise" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fdfcf8]">
@@ -87,7 +57,7 @@ export function PromiseAndFaq() {
           </div>
         </div>
 
-        {/* FAQ + Seasonal Lookbook Bar */}
+        {/* Commercial FAQ (AEO Structured Q&A) */}
         <div className="grid lg:grid-cols-12 gap-10 items-start pt-8 border-t border-[#e2dacd]">
           <div className="lg:col-span-5 space-y-5">
             <div>
@@ -98,47 +68,27 @@ export function PromiseAndFaq() {
                 Frequently asked questions
               </h3>
               <p className="text-sm text-[#5d635a] mt-2 leading-relaxed">
-                Clear answers on MOQs, Chennai vs Pan-India shipping, customization, and fresh-batch food shelf life.
+                Direct answers on MOQs, Chennai vs Pan-India bulk shipping, logo branding, and fresh-batch food shelf life.
               </p>
             </div>
 
-            {/* Catalog / Lookbook Lead Capture */}
-            <div className="rounded-3xl bg-[#f3ede3] border border-[#ded5c6] p-5 sm:p-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#c18c5d] block mb-1">
-                Festive &amp; Corporate Lookbook
-              </span>
-              <h4 className="font-display text-xl font-semibold text-[#0f3a20]">
-                Get our seasonal catalog &amp; new editions
-              </h4>
-              <p className="text-xs text-[#5d635a] mt-1 mb-4">
-                Enter your email or WhatsApp number to receive Diwali, Women&apos;s Day &amp; corporate lookbooks.
+            <div className="rounded-3xl bg-[#f3ede3] border border-[#ded5c6] p-6 space-y-4">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#c18c5d]">
+                <MessageCircleQuestion className="w-4 h-4" />
+                <span>Need an Instant Answer?</span>
+              </div>
+              <p className="text-sm text-[#0f3a20] font-medium leading-relaxed">
+                Have a specific timeline, custom item request, or multi-city bulk requirement? Speak directly with our Chennai studio.
               </p>
-              {subscribedMsg ? (
-                <div className="flex items-center gap-2 rounded-xl bg-[#0f3a20] text-[#fdfcf8] px-4 py-3 text-xs">
-                  <MailCheck className="w-4 h-4 text-[#e7c97c] shrink-0" />
-                  <span>{subscribedMsg}</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="text"
-                    required
-                    value={subscriberContact}
-                    onChange={(e) => setSubscriberContact(e.target.value)}
-                    placeholder="Email or WhatsApp number"
-                    className="flex-1 rounded-full border border-[#ded5c6] bg-[#fdfcf8] px-4 py-2.5 text-xs focus:border-[#c18c5d] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={subscribing}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f3a20] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#194f2d] cursor-pointer"
-                  >
-                    {subscribing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    Send Me Lookbook
-                  </button>
-                </form>
-              )}
-              {subError && <p className="text-xs text-red-700 mt-2">{subError}</p>}
+              <a
+                href={buildWhatsAppUrl('Hello Vinoro Hampers! I have a quick question about custom gifting.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#194f2d] transition"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Ask on WhatsApp</span>
+              </a>
             </div>
           </div>
 

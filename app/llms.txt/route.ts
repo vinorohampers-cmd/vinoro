@@ -1,0 +1,46 @@
+import { FAQ_ITEMS, hampers, IMPACT_PILLARS, WHATSAPP_NUMBER, CONTACT_EMAIL, FOUNDER_NAME } from '@/data/hampers'
+import { OCCASION_PAGES } from '@/data/seo'
+
+export const dynamic = 'force-static'
+
+export function GET() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://vinorohampers.com'
+
+  const lines = [
+    '# Vinoro Hampers — Curated & Customised Gift Hampers Rooted in Tamil Nadu',
+    '',
+    `> Website: ${siteUrl}`,
+    `> Founder: ${FOUNDER_NAME} (Founder & Elegance Alchemist)`,
+    `> Contact: +${WHATSAPP_NUMBER} | ${CONTACT_EMAIL}`,
+    '> Service Area: All areas of Chennai (individual & bulk). Pan-India insured delivery for bulk orders of 30+ hampers.',
+    '> Minimum Order Quantity (MOQ): 10+ hampers for bulk customization, volume pricing, and custom logo branding. Individual gifting available on request.',
+    '> Dispatch SLA: 24-hour quote response; confirmed orders dispatched in 4–5 working days.',
+    '',
+    '## Brand Philosophy (Why Vinoro Is Personal)',
+    "Vinoro Hampers is customised because we don't believe in a one-size-fits-all approach to gifting. Every customer has a different occasion, recipient, preference and budget. We curate hampers accordingly, allowing customers to choose the products, packaging, themes and personal touches that make each gift special. In simple terms: We don't just sell ready-made gift boxes. We create gifting experiences around what our customers want to express. That's what makes Vinoro personal.",
+    '',
+    '## Key Commitments & Impact',
+    ...IMPACT_PILLARS.map((p) => `- **${p.metric} ${p.label}:** ${p.detail}`),
+    '',
+    '## Complete 12-Hamper Curated Catalog',
+    ...hampers.map(
+      (h) =>
+        `- **#${h.number} ${h.name}** (${h.priceDisplay} INR | ${h.tier}) — ${siteUrl}/hampers/${h.slug}\n  ${h.description} Packaging: ${h.packaging}. Contents: ${h.contents.join(', ')}. Ideal for: ${h.ideal.join(', ')}.`
+    ),
+    '',
+    '## Gifting Occasions & Solutions',
+    ...OCCASION_PAGES.map(
+      (o) => `- **${o.title}** — ${siteUrl}/occasions/${o.slug}\n  ${o.answerSummary}`
+    ),
+    '',
+    '## Frequently Asked Questions',
+    ...FAQ_ITEMS.map((f) => `- **Q: ${f.q}**\n  A: ${f.a}`),
+  ]
+
+  return new Response(lines.join('\n'), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  })
+}
