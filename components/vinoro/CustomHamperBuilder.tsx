@@ -402,10 +402,10 @@ export function CustomHamperBuilder({ onAddCustomToBag }: CustomHamperBuilderPro
             {/* Large Quantity & Quote Highlight (Addresses Screenshot Feedback) */}
             <div className="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-xs sm:text-sm uppercase tracking-[0.12em] text-white/80 font-semibold">
-                  Order Quantity
+                <span className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  Total ({quantity} hampers)
                 </span>
-                <span className="font-display text-3xl sm:text-4xl font-semibold text-[#e7c97c] tabular-nums">
+                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#e7c97c] tabular-nums">
                   {quantity} Hampers
                 </span>
               </div>
