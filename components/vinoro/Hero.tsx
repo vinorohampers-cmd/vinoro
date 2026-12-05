@@ -55,8 +55,8 @@ export function Hero({ onOpenConcierge, onQuickView }: HeroProps) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6 text-xs text-[#0f3a20]">
             {[
               '10+ Custom Logo Branding',
-              '30+ Pan-India Bulk Logistics',
-              '4–5 Day Confirmed Dispatch',
+              '30+ Pan-India Bulk Delivery',
+              '4–5 Days Std · 6–7 Days Branded',
             ].map((point) => (
               <div
                 key={point}

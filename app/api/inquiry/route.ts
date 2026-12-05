@@ -42,7 +42,11 @@ function formatWhatsAppSummary(type: InquiryType, refId: string, body: Record<st
       `Delivery Address: ${deliveryLocation}`,
       `Packaging: ${body.packaging || ''}`,
       `Selected Items: ${items}`,
-      `Quantity: ${body.quantity || 1} | Est. Total: ₹${body.estimatedTotal || 0}`,
+      `Quantity: ${body.quantity || 1} | ${
+        Number(body.estimatedTotal || 0) > 0
+          ? `Est. Total: ₹${body.estimatedTotal}`
+          : 'Price: Confirmed in Quote'
+      }`,
       body.giftNote ? `Card/Ribbon Note: ${body.giftNote}` : '',
     ]
       .filter(Boolean)
@@ -66,7 +70,9 @@ function formatWhatsAppSummary(type: InquiryType, refId: string, body: Record<st
     body.company ? `Organisation: ${body.company}` : '',
     `Total Hampers: ${body.totalQuantity || body.quantity || 1}`,
     `Selection: ${itemsList}`,
-    `Estimated Subtotal: ₹${body.estimatedTotal || 0}`,
+    `Estimated Subtotal: ${
+      Number(body.estimatedTotal || 0) > 0 ? `₹${body.estimatedTotal}` : 'Confirmed in Quote'
+    }`,
     body.giftNote ? `Gift / Customisation Note: ${body.giftNote}` : '',
   ]
     .filter(Boolean)

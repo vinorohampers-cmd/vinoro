@@ -2,7 +2,12 @@
 
 import { useState } from 'react'
 import { Building2, CheckCircle2, Globe2, Loader2, ShieldCheck } from 'lucide-react'
-import { hampers } from '@/data/hampers'
+import {
+  DELIVERY_CHARGE_NOTE,
+  DISPATCH_NOTE,
+  hampers,
+  PAYMENT_TERMS_NOTE,
+} from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 import type { SubmissionResult } from './types'
 
@@ -189,17 +194,17 @@ export function CorporateStudio() {
             <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
               <Building2 className="w-4 h-4 text-[#c18c5d] mb-2" />
               <strong className="block text-[#0f3a20]">Custom Branding</strong>
-              <span className="text-[#5d635a]">Engraved bamboo, branded ribbons &amp; custom inserts.</span>
+              <span className="text-[#5d635a]">Logo sleeves, custom ribbons &amp; personalised inserts (10+ MOQ).</span>
             </div>
             <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
               <ShieldCheck className="w-4 h-4 text-[#c18c5d] mb-2" />
-              <strong className="block text-[#0f3a20]">GST Invoice Ready</strong>
-              <span className="text-[#5d635a]">Clean corporate invoicing &amp; multi-drop dispatch.</span>
+              <strong className="block text-[#0f3a20]">Clear Payment Terms</strong>
+              <span className="text-[#5d635a]">{PAYMENT_TERMS_NOTE}.</span>
             </div>
             <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
               <Globe2 className="w-4 h-4 text-[#c18c5d] mb-2" />
-              <strong className="block text-[#0f3a20]">4–5 Day Dispatch</strong>
-              <span className="text-[#5d635a]">Strict adherence to event &amp; onboarding deadlines.</span>
+              <strong className="block text-[#0f3a20]">4–5 / 6–7 Day Dispatch</strong>
+              <span className="text-[#5d635a]">{DISPATCH_NOTE}. {DELIVERY_CHARGE_NOTE}</span>
             </div>
           </div>
         </div>

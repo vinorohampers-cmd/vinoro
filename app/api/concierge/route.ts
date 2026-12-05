@@ -31,11 +31,14 @@ ${CATALOG_CONTEXT}
 
 COMMERCIAL & LOGISTICS RULES (always stay accurate):
 1. All-area local delivery across Chennai for both individual and bulk orders.
-2. Pan-India insured delivery is available for bulk orders of 30 hampers and above.
-3. Minimum Order Quantity (MOQ): Bulk customization, volume pricing, and custom logo branding start at 10+ hampers. Individual single-hamper gifting is also available on request.
-4. Dispatch timeline: Confirmed orders are curated, personalized, and dispatched within 4–5 working days; every inquiry receives a dedicated human quote within 24 hours.
-5. Customisation: Customers can also use the "Build Your Own Hamper" studio on this website to mix & match Millet Laddoo, Nutri 70, Pure Honey, Kumkumadi Cream, Bamboo Flask, Cork Diary, Seed Pen, 3-in-1 Nursing Cover, etc.
-6. Contact: Indumathi P., +91 97905 78153, vinorohampers@gmail.com.
+2. Pan-India bulk delivery is available for orders of 30 hampers and above via a trusted courier partner.
+3. Delivery charges depend on distance and are confirmed in the quote before payment.
+4. Payment terms: Chennai orders are 50% advance & 50% on delivery; Pan-India orders require full payment before dispatch.
+5. Minimum Order Quantity (MOQ): Bulk customization, volume pricing, and custom logo branding start at 10+ hampers. Individual single-hamper gifting is also available on request.
+6. Dispatch timeline: Standard hampers dispatch in 4–5 working days after payment; branded or customised orders dispatch in 6–7 working days after payment and design approval.
+7. Food & allergens: Hampers with food items may contain nuts, honey, millet, dairy, and other allergens.
+8. Customisation: Customers can also use the "Build Your Own Hamper" studio on this website to mix & match Millet Laddoo, Nutri 70, Pure Honey, Kumkumadi Cream, Bamboo Bottle/Mug, Cork Diary, Seed Pen, 3-in-1 Nursing Cover, etc.
+9. Contact: Indumathi P., Mugappair, Chennai, +91 97905 78153, vinorohampers@gmail.com.
 
 OUTPUT FORMAT:
 Respond STRICTLY with valid JSON matching this schema (no markdown fences):
@@ -96,7 +99,7 @@ function fallbackRecommendation(userPrompt: string): ConciergeJsonResponse {
     detectedPurpose: 'Curated Purpose Gifting',
     recommendedIds: valid.map((h) => h.id),
     followUpQuestions: [
-      'We need 30+ hampers for Pan-India delivery',
+      'We need 30+ hampers for Pan-India bulk delivery',
       'Show options under ₹1,500 per hamper',
       'Can we add custom company logo branding?',
     ],

@@ -3,7 +3,14 @@
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { ArrowUpRight, Check, Heart, Minus, Package, Plus, Sparkles, Truck, X } from 'lucide-react'
-import { buildWhatsAppUrl, type HamperProduct } from '@/data/hampers'
+import {
+  ALLERGEN_NOTE,
+  buildWhatsAppUrl,
+  DELIVERY_CHARGE_NOTE,
+  DISPATCH_NOTE,
+  PAYMENT_TERMS_NOTE,
+  type HamperProduct,
+} from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 
 interface HamperQuickViewModalProps {
@@ -145,6 +152,9 @@ export function HamperQuickViewModal({
                 </li>
               ))}
             </ul>
+            {hamper.hasFood && (
+              <p className="mt-3 text-[11px] text-[#5d635a] italic">{ALLERGEN_NOTE}</p>
+            )}
           </div>
 
           {/* Packaging & Ideal For */}
@@ -266,6 +276,10 @@ export function HamperQuickViewModal({
                   Eligible for Custom Logo Branding &amp; Volume Pricing
                 </span>
               )}
+            </div>
+            <div className="text-[11px] text-[#5d635a] space-y-0.5">
+              <p>{DISPATCH_NOTE}</p>
+              <p>{DELIVERY_CHARGE_NOTE} {PAYMENT_TERMS_NOTE}.</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5 pt-2">

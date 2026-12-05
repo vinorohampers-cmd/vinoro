@@ -37,6 +37,7 @@ export interface HamperProduct {
   occasions: OccasionTag[]
   impactTags: ImpactTag[]
   recipients: string[]
+  hasFood: boolean
   featured?: boolean
   badge?: string
   leadTime: string
@@ -47,6 +48,13 @@ export const WHATSAPP_NUMBER = '919790578153'
 export const CONTACT_EMAIL = 'vinorohampers@gmail.com'
 export const FOUNDER_NAME = 'Indumathi P.'
 export const FOUNDER_ROLE = 'Founder & Elegance Alchemist'
+export const STUDIO_LOCATION = 'Mugappair, Chennai, Tamil Nadu'
+export const ALLERGEN_NOTE = 'Allergen note: May contain nuts, honey, millet, and dairy.'
+export const DISPATCH_NOTE = 'Standard: 4–5 working days · Branded orders: 6–7 working days'
+export const PAYMENT_TERMS_NOTE =
+  'Chennai: 50% advance & 50% on delivery · Pan-India (30+): full payment before dispatch'
+export const DELIVERY_CHARGE_NOTE =
+  'Delivery charges depend on distance and are confirmed in your quote.'
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
@@ -81,9 +89,10 @@ export const hampers: HamperProduct[] = [
     occasions: ['Festive & Diwali', 'Wedding & Return', 'Corporate & Teams'],
     impactTags: ['Traditional Millet Craft', 'Plantable & Zero-Waste', 'Women SHG Sourced'],
     recipients: ['Colleagues', 'Guests', 'Patients', 'Friends'],
+    hasFood: true,
     badge: 'Accessible Entry',
-    leadTime: '4–5 working days',
-    moqNote: 'Minimum 10 hampers for bulk pricing; individual requests welcome.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Minimum 10 hampers for bulk pricing & branding; individual requests welcome.',
   },
   {
     id: 'wellness-whisper',
@@ -114,7 +123,8 @@ export const hampers: HamperProduct[] = [
     occasions: ['Self-Care & Wellness', 'Corporate & Teams'],
     impactTags: ['Artisan Botanicals', 'Zero-Plastic Packaging'],
     recipients: ['Fitness Enthusiasts', 'Patients', 'Wellness Clients', 'Friends'],
-    leadTime: '4–5 working days',
+    hasFood: true,
+    leadTime: DISPATCH_NOTE,
     moqNote: 'Minimum 10 hampers for bulk customization; individual requests welcome.',
   },
   {
@@ -146,10 +156,11 @@ export const hampers: HamperProduct[] = [
     occasions: ['Festive & Diwali', 'Wedding & Return', 'VIP & Appreciation'],
     impactTags: ['Traditional Millet Craft', 'Women SHG Sourced'],
     recipients: ['Families', 'Wedding Guests', 'Clients', 'Hosts'],
+    hasFood: true,
     badge: 'Festive Bestseller',
     featured: true,
-    leadTime: '4–5 working days',
-    moqNote: 'Minimum 10 hampers for bulk orders; 30+ eligible for Pan-India delivery.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Minimum 10 hampers for bulk orders; 30+ eligible for Pan-India bulk delivery.',
   },
   {
     id: 'desk-darling',
@@ -181,10 +192,11 @@ export const hampers: HamperProduct[] = [
     occasions: ['Corporate & Teams', 'VIP & Appreciation'],
     impactTags: ['Zero-Plastic Packaging', 'Reusable Keepsakes'],
     recipients: ['Employees', 'New Hires', 'Educators', 'Founders'],
+    hasFood: false,
     badge: 'Corporate Favorite',
     featured: true,
-    leadTime: '4–5 working days',
-    moqNote: 'Logo branding & custom sleeve included for 10+ hampers.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Logo branding & custom sleeve available from 10+ hampers.',
   },
   {
     id: 'glow-ritual',
@@ -219,7 +231,8 @@ export const hampers: HamperProduct[] = [
     occasions: ['Self-Care & Wellness', 'Wedding & Return', 'Corporate & Teams'],
     impactTags: ['Artisan Botanicals', 'Women SHG Sourced', 'Zero-Plastic Packaging'],
     recipients: ['Her', 'Bridesmaids', 'Women Leaders', 'Spa Clients'],
-    leadTime: '4–5 working days',
+    hasFood: true,
+    leadTime: DISPATCH_NOTE,
     moqNote: 'Minimum 10 hampers for corporate branding; individual gifting available.',
   },
   {
@@ -255,10 +268,11 @@ export const hampers: HamperProduct[] = [
     occasions: ['Corporate & Teams', 'VIP & Appreciation', 'Self-Care & Wellness'],
     impactTags: ['Plantable & Zero-Waste', 'Reusable Keepsakes', 'Zero-Plastic Packaging'],
     recipients: ['Eco-Conscious Leaders', 'Hotel VIPs', 'Event Speakers', 'Clients'],
+    hasFood: true,
     badge: 'ESG Choice',
     featured: true,
-    leadTime: '4–5 working days',
-    moqNote: 'Laser-engraved bamboo bottle personalization available on 10+ orders.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Logo branding available on 10+ orders; Pan-India bulk delivery for 30+.',
   },
   {
     id: 'royal-tamil',
@@ -294,10 +308,11 @@ export const hampers: HamperProduct[] = [
     occasions: ['VIP & Appreciation', 'Corporate & Teams', 'Festive & Diwali'],
     impactTags: ['Traditional Millet Craft', 'Reusable Keepsakes', 'Women SHG Sourced'],
     recipients: ['Executives', 'Conference Delegates', 'NRI Guests', 'Key Accounts'],
+    hasFood: true,
     badge: 'Heritage Flagship',
     featured: true,
-    leadTime: '4–5 working days',
-    moqNote: 'Pan-India delivery unlocked for 30+ hampers; custom wax seal / card available.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Pan-India bulk delivery unlocked for 30+ hampers; custom branding from 10+.',
   },
   {
     id: 'vinoro-signature',
@@ -340,10 +355,11 @@ export const hampers: HamperProduct[] = [
     occasions: ['VIP & Appreciation', 'Wedding & Return', 'Corporate & Teams', 'Festive & Diwali'],
     impactTags: ['Women SHG Sourced', 'Artisan Botanicals', 'Reusable Keepsakes'],
     recipients: ['Board Members', 'Wedding VIPs', 'Top Clients', 'Founders'],
+    hasFood: true,
     badge: 'Grand Signature',
     featured: true,
-    leadTime: '4–5 working days',
-    moqNote: 'Includes white-glove ribbon, custom name tag, and Pan-India bulk logistics for 30+.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Includes custom name tag, bulk branding from 10+, and Pan-India bulk delivery for 30+.',
   },
   {
     id: 'nourish-box',
@@ -353,7 +369,7 @@ export const hampers: HamperProduct[] = [
     image: '/images/nourish-box-wide.webp',
     price: 2199,
     priceDisplay: '₹2,199',
-    tier: 'The Mama Collection',
+    tier: 'The Mumma Collection',
     category: 'mama',
     tagline: 'For the mother who gives everything — this is for her.',
     description:
@@ -377,9 +393,10 @@ export const hampers: HamperProduct[] = [
     occasions: ['New Mother & Baby', 'Self-Care & Wellness'],
     impactTags: ['Traditional Millet Craft', 'Women SHG Sourced'],
     recipients: ['New Mothers', 'Expecting Moms', 'Sisters & Friends'],
+    hasFood: true,
     badge: 'Mama Essential',
-    leadTime: '4–5 working days',
-    moqNote: 'Available for individual hospital/home delivery in Chennai & bulk baby shower favors.',
+    leadTime: DISPATCH_NOTE,
+    moqNote: 'Available for individual delivery in Chennai & bulk baby shower orders.',
   },
   {
     id: 'moms-edition',
@@ -389,7 +406,7 @@ export const hampers: HamperProduct[] = [
     image: '/images/moms-edition.jpg',
     price: 3999,
     priceDisplay: '₹3,999',
-    tier: 'The Mama Collection · Signature',
+    tier: 'The Mumma Collection · Signature',
     category: 'mama',
     tagline: 'The most complete gift a new mother could ever receive.',
     description:
@@ -420,9 +437,10 @@ export const hampers: HamperProduct[] = [
     occasions: ['New Mother & Baby', 'VIP & Appreciation'],
     impactTags: ['Women SHG Sourced', 'Traditional Millet Craft', 'Plantable & Zero-Waste'],
     recipients: ['New Mothers', 'Expecting Moms', 'Family Milestones'],
+    hasFood: true,
     badge: 'Complete Care',
     featured: true,
-    leadTime: '4–5 working days',
+    leadTime: DISPATCH_NOTE,
     moqNote: 'Includes handwritten personal tribute card and Chennai doorstep delivery.',
   },
   {
@@ -459,8 +477,9 @@ export const hampers: HamperProduct[] = [
     occasions: ['Self-Care & Wellness', 'Corporate & Teams', 'Wedding & Return'],
     impactTags: ['Zero-Plastic Packaging', 'Reusable Keepsakes'],
     recipients: ['Him', 'Groomsmen', 'Fathers', 'Male Team Members'],
+    hasFood: false,
     badge: 'Zero-Plastic Kit',
-    leadTime: '4–5 working days',
+    leadTime: DISPATCH_NOTE,
     moqNote: 'Canvas pouch supports custom company monogram or event tag (10+ MOQ).',
   },
   {
@@ -498,8 +517,9 @@ export const hampers: HamperProduct[] = [
     occasions: ['Self-Care & Wellness', 'Wedding & Return', 'Corporate & Teams'],
     impactTags: ['Artisan Botanicals', 'Zero-Plastic Packaging', 'Reusable Keepsakes'],
     recipients: ['Her', 'Bridesmaids', 'Women Employees', 'Friends'],
+    hasFood: false,
     badge: 'Travel-Ready Ritual',
-    leadTime: '4–5 working days',
+    leadTime: DISPATCH_NOTE,
     moqNote: 'Available for individual orders & custom corporate Women’s Day gifting.',
   },
 ]
@@ -507,7 +527,6 @@ export const hampers: HamperProduct[] = [
 export interface CustomBuilderPackaging {
   id: string
   name: string
-  price: number
   description: string
   badge: string
 }
@@ -515,68 +534,99 @@ export interface CustomBuilderPackaging {
 export interface CustomBuilderItem {
   id: string
   name: string
-  category: 'Gourmet & Nutrition' | 'Botanical Skincare' | 'Eco & Bamboo Utility' | 'Stationery & Ritual'
-  price: number
-  impactNote: string
+  category: 'Gourmet & Nutrition' | 'Botanical Skincare & Care' | 'Eco & Bamboo Utility' | 'Stationery & Ritual'
+  isFood?: boolean
+  note: string
 }
 
+/**
+ * Original Vinoro packaging bases from our 12 curated hampers (prices confirmed in quote).
+ */
 export const CUSTOM_PACKAGING_OPTIONS: CustomBuilderPackaging[] = [
   {
-    id: 'bamboo-basket',
-    name: 'Artisan Bamboo Basket + Jute Ribbon',
-    price: 249,
-    description: 'Hand-woven bamboo basket with net covering, jute ribbon & personalised name tag.',
+    id: 'small-bamboo-basket',
+    name: 'Small Bamboo Basket · Net Covering · Ribbon',
+    description: 'Includes small woven bamboo basket, net covering, ribbon & personalised name card.',
+    badge: 'Token Size',
+  },
+  {
+    id: 'basket-net-ribbon',
+    name: 'Basket · Net Covering · Ribbon · Name Tag',
+    description: 'Classic Vinoro woven basket with protective net covering, ribbon & personalised name tag.',
     badge: 'Most Popular',
   },
   {
-    id: 'kraft-box',
-    name: 'Signature Kraft Gift Box + Wax Seal',
-    price: 199,
-    description: 'Rigid eco-kraft presentation box ideal for shipping, desks & corporate branding.',
-    badge: 'Travel Safe',
+    id: 'basket-jute-ribbon',
+    name: 'Basket · Jute Ribbon · Personalised Name Tag',
+    description: 'Natural woven basket finished with rustic jute ribbon and personalised name tag.',
+    badge: 'Eco Signature',
   },
   {
-    id: 'canvas-pouch',
-    name: 'Heavy Cotton Canvas Zip Pouch',
-    price: 229,
-    description: 'Reusable minimalist travel pouch with custom woven name tag.',
-    badge: 'Zero Waste',
+    id: 'premium-basket-jute',
+    name: 'Premium Basket · Jute Ribbon · Name Tag',
+    description: 'Large woven presentation basket for generous VIP & Mom’s Edition curations.',
+    badge: 'Luxury Chest',
   },
   {
-    id: 'vip-hamper-chest',
-    name: 'Reserve Woven Heritage Basket',
-    price: 399,
-    description: 'Deep luxury woven basket crafted for 10+ items & executive celebrations.',
-    badge: 'VIP Tier',
+    id: 'kraft-box-jute',
+    name: 'Kraft Box · Jute Ribbon · Personalised Name Tag',
+    description: 'Clean rigid Kraft box with jute ribbon & personalised name tag — ideal for desks & shipping.',
+    badge: 'Corporate Desk',
+  },
+  {
+    id: 'cotton-canvas-pouch',
+    name: 'Cotton Canvas Pouch with Zipper · Name Tag',
+    description: 'Reusable zippered cotton canvas travel pouch with personalised name tag.',
+    badge: 'Travel Pouch',
   },
 ]
 
+/**
+ * Original Vinoro hamper items (exact items from our 12-hamper catalog; no assumed pricing).
+ */
 export const CUSTOM_BUILDER_ITEMS: CustomBuilderItem[] = [
-  { id: 'millet-laddoo', name: 'Millet Laddoo Pack', category: 'Gourmet & Nutrition', price: 180, impactNote: 'Women SHG kitchen' },
-  { id: 'nutri-70', name: 'Nutri 70 Protein Mix', category: 'Gourmet & Nutrition', price: 240, impactNote: 'Clean nutrition' },
-  { id: 'pure-honey', name: 'Pure Forest Honey Jar', category: 'Gourmet & Nutrition', price: 290, impactNote: 'Raw & unfiltered' },
-  { id: 'dates-chocolate', name: 'Dates Chocolate / Brownie', category: 'Gourmet & Nutrition', price: 220, impactNote: 'Refined-sugar free' },
-  { id: 'premium-cashews', name: 'Roasted Premium Cashews', category: 'Gourmet & Nutrition', price: 320, impactNote: 'Tamil Nadu farms' },
-  { id: 'dry-fruit-trio', name: 'Almonds, Pistachios & Raisins', category: 'Gourmet & Nutrition', price: 450, impactNote: 'Reserve grade' },
+  { id: 'millet-laddoo', name: 'Millet Laddoo', category: 'Gourmet & Nutrition', isFood: true, note: 'Traditional Tamil Nadu sweet' },
+  { id: 'nutri-70', name: 'Nutri 70 Protein Mix', category: 'Gourmet & Nutrition', isFood: true, note: 'Wholesome protein blend' },
+  { id: 'pure-honey', name: 'Pure Honey', category: 'Gourmet & Nutrition', isFood: true, note: 'Natural pure honey' },
+  { id: 'dates-chocolate', name: 'Dates Chocolate / Brownie', category: 'Gourmet & Nutrition', isFood: true, note: 'Dates-sweetened treat' },
+  { id: 'premium-cashews', name: 'Premium Cashews', category: 'Gourmet & Nutrition', isFood: true, note: 'Reserve whole cashews' },
+  { id: 'premium-almonds', name: 'Premium Almonds', category: 'Gourmet & Nutrition', isFood: true, note: 'Reserve almonds' },
+  { id: 'premium-pistachios', name: 'Premium Pistachios', category: 'Gourmet & Nutrition', isFood: true, note: 'Reserve pistachios' },
+  { id: 'raisins', name: 'Raisins', category: 'Gourmet & Nutrition', isFood: true, note: 'Selected raisins' },
 
-  { id: 'kumkumadi-cream', name: 'Kumkumadi Radiance Cream', category: 'Botanical Skincare', price: 350, impactNote: 'Ayurvedic botanical' },
-  { id: 'pearl-face-wash', name: 'Pearl Base Whitening Face Wash', category: 'Botanical Skincare', price: 220, impactNote: 'Small-batch herbal' },
-  { id: 'face-mist', name: 'Botanical Face Mist', category: 'Botanical Skincare', price: 210, impactNote: 'Alcohol-free hydrosol' },
-  { id: 'beetroot-balm', name: 'Beetroot Lip Balm', category: 'Botanical Skincare', price: 140, impactNote: 'Natural tint' },
-  { id: 'aloe-gel', name: 'Aloe & Vitamin E Shower Gel', category: 'Botanical Skincare', price: 240, impactNote: 'Soothing botanical' },
-  { id: 'nursing-cover', name: '3-in-1 Breathable Nursing Cover', category: 'Botanical Skincare', price: 650, impactNote: 'New mother comfort' },
+  { id: 'pearl-face-wash', name: 'Pearl Base Whitening Face Wash', category: 'Botanical Skincare & Care', note: 'Gentle daily cleanser' },
+  { id: 'face-mist', name: 'Face Mist', category: 'Botanical Skincare & Care', note: 'Refreshing mist' },
+  { id: 'kumkumadi-cream', name: 'Kumkumadi Cream', category: 'Botanical Skincare & Care', note: 'Botanical glow care' },
+  { id: 'beetroot-balm', name: 'Beetroot Lip Balm', category: 'Botanical Skincare & Care', note: 'Natural lip nourishment' },
+  { id: 'aloe-shower-gel', name: 'Aloe with Vitamin E Bead Shower Gel', category: 'Botanical Skincare & Care', note: 'Soothing body cleanser' },
+  { id: 'nursing-cover', name: '3-in-1 Nursing Cover', category: 'Botanical Skincare & Care', note: 'New mother essential' },
 
-  { id: 'bamboo-flask', name: 'Bamboo Water Bottle / Coffee Mug', category: 'Eco & Bamboo Utility', price: 540, impactNote: 'Engraving ready' },
-  { id: 'bamboo-towel', name: 'Soft Bamboo Hand Towel', category: 'Eco & Bamboo Utility', price: 190, impactNote: 'Antibacterial weave' },
-  { id: 'terracotta-scrubber', name: 'Terracotta Foot Scrubber', category: 'Eco & Bamboo Utility', price: 120, impactNote: 'Local potter craft' },
-  { id: 'bamboo-grooming', name: 'Bamboo Comb & Toothbrush Duo', category: 'Eco & Bamboo Utility', price: 170, impactNote: 'Zero plastic' },
-  { id: 'bamboo-razor', name: 'Bamboo Handle Razor', category: 'Eco & Bamboo Utility', price: 210, impactNote: 'Sustainable shave' },
+  { id: 'bamboo-flask', name: 'Bamboo Water Bottle / Bamboo Coffee Mug', category: 'Eco & Bamboo Utility', note: 'Reusable bamboo drinkware' },
+  { id: 'bamboo-towel', name: 'Bamboo Hand Towel', category: 'Eco & Bamboo Utility', note: 'Soft reusable towel' },
+  { id: 'terracotta-scrubber', name: 'Terracotta Foot Scrubber', category: 'Eco & Bamboo Utility', note: 'Artisan clay craft' },
+  { id: 'neem-comb', name: 'Neem Comb', category: 'Eco & Bamboo Utility', note: 'Natural neem wood' },
+  { id: 'bamboo-comb', name: 'Bamboo Comb / Massage Comb', category: 'Eco & Bamboo Utility', note: 'Zero-plastic hair care' },
+  { id: 'bamboo-beard-pocket-comb', name: 'Bamboo Beard & Pocket Comb', category: 'Eco & Bamboo Utility', note: 'Men’s grooming' },
+  { id: 'bamboo-razor', name: 'Bamboo Razor', category: 'Eco & Bamboo Utility', note: 'Eco shaving utility' },
+  { id: 'bamboo-buds-brush', name: 'Bamboo Cotton Buds & Toothbrush', category: 'Eco & Bamboo Utility', note: 'Travel hygiene duo' },
 
-  { id: 'scented-candle', name: 'Hand-Poured Lavender Candle', category: 'Stationery & Ritual', price: 210, impactNote: 'Clean-burn wax' },
-  { id: 'bamboo-diary', name: 'Bamboo Cover Diary + Pen', category: 'Stationery & Ritual', price: 340, impactNote: 'Logo engravable' },
-  { id: 'cork-diary', name: 'Artisan Cork Diary', category: 'Stationery & Ritual', price: 360, impactNote: 'Vegan & durable' },
-  { id: 'plantable-planner', name: 'Plantable Seed Planner + Seed Pen', category: 'Stationery & Ritual', price: 280, impactNote: 'Grows wildflowers' },
-  { id: 'calendar-stand', name: 'Wooden Perpetual Calendar Stand', category: 'Stationery & Ritual', price: 390, impactNote: 'Heirloom desk piece' },
+  { id: 'scented-candle', name: 'Scented Candle', category: 'Stationery & Ritual', note: 'Aromatic relaxation' },
+  { id: 'bamboo-diary', name: 'Bamboo Diary', category: 'Stationery & Ritual', note: 'Sustainable cover journal' },
+  { id: 'bamboo-pen', name: 'Bamboo Pen', category: 'Stationery & Ritual', note: 'Natural desk pen' },
+  { id: 'calendar-pen-stand', name: 'Calendar Pen Stand', category: 'Stationery & Ritual', note: 'Desk organizer' },
+  { id: 'bamboo-key-chain', name: 'Bamboo Key Chain', category: 'Stationery & Ritual', note: 'Eco keepsake' },
+  { id: 'cork-diary', name: 'Cork Diary', category: 'Stationery & Ritual', note: 'Textured cork journal' },
+  { id: 'seed-pen', name: 'Seed Pen', category: 'Stationery & Ritual', note: 'Plantable pen' },
+  { id: 'plantable-planner', name: 'Plantable Planner', category: 'Stationery & Ritual', note: 'Seed-embedded pages' },
+  { id: 'handwritten-card', name: 'Personalised Handwritten Card', category: 'Stationery & Ritual', note: 'Included with every hamper' },
+]
+
+export const TARGET_BUDGET_TIERS = [
+  '₹599 – ₹999',
+  '₹1,000 – ₹1,999',
+  '₹2,000 – ₹2,999',
+  '₹3,000 – ₹3,999',
+  'Custom Budget',
 ]
 
 export const IMPACT_PILLARS = [
@@ -593,30 +643,30 @@ export const IMPACT_PILLARS = [
   {
     metric: '24 Hours',
     label: 'Dedicated Quote SLA',
-    detail: 'Every corporate, wedding, or bespoke inquiry receives tailored curation options and pricing within 24 hours.',
+    detail: 'Every enquiry receives tailored curation options, exact distance-based delivery charges, and pricing within 24 hours.',
   },
   {
-    metric: '4–5 Days',
+    metric: '4–5 / 6–7 Days',
     label: 'On-Time Dispatch',
-    detail: 'All-Chennai local doorstep delivery, plus Pan-India insured logistics for bulk orders of 30+ hampers.',
+    detail: 'Standard hampers: 4–5 working days · Branded orders: 6–7 working days. Serving all Chennai & Pan-India bulk delivery (30+).',
   },
 ]
 
 export const FAQ_ITEMS = [
   {
     q: 'What is the Minimum Order Quantity (MOQ) for Vinoro hampers?',
-    a: 'Bulk customization, volume pricing, and custom logo branding start at just 10 hampers per order. Individual gifting for single hampers is also available on request — add your selection to the Quote Bag or message us directly.',
+    a: 'Bulk customisation, volume pricing, and custom logo branding start at 10 hampers per order. Individual gifting for single hampers is also available on request — add your selection to the Quote Bag or message us directly.',
   },
   {
-    q: 'Where do you deliver and what are your shipping timelines?',
-    a: 'We deliver across all areas of Chennai for both individual and bulk orders. For bulk orders of 30 hampers and above, we provide insured Pan-India delivery. Confirmed orders are curated, personalized, and dispatched within 4–5 working days.',
+    q: 'Where do you deliver, what are delivery charges, and what are dispatch timelines?',
+    a: 'We deliver to all areas of Chennai for both individual and bulk orders, and ship across India (Pan-India bulk delivery) for 30 hampers or more through a trusted courier partner. Delivery charges depend on distance and are confirmed in your quote before payment. Standard hampers dispatch in 4–5 working days; branded or customised orders dispatch in 6–7 working days after payment and design approval.',
   },
   {
-    q: 'Can we add our company logo or swap items inside a curated hamper?',
-    a: 'Yes! Every hamper can be tailored around your budget, recipient profile, and brand guidelines. For 10+ hampers we offer custom ribbon colors, branded name tags/sleeves, laser engraving on bamboo items, and handwritten or custom-printed cards.',
+    q: 'What are your payment terms for Chennai and Pan-India orders?',
+    a: 'For Chennai orders: 50% advance to confirm your order and 50% on delivery. For Pan-India bulk orders (30+ hampers): full payment before dispatch. We accept UPI and bank transfer.',
   },
   {
-    q: 'What is the shelf life of the gourmet items like Millet Laddoo and Nutri 70?',
-    a: 'All food items are freshly prepared in small batches prior to dispatch. Millet Laddoos and Dates Chocolates stay fresh for 3–4 weeks in cool, dry storage, while Pure Honey and Nutri 70 Protein Mix carry extended natural shelf lives.',
+    q: 'Can we add our company logo, swap items, and check food allergens?',
+    a: 'Yes — orders of 10+ hampers support custom logo branding, ribbons, and item swaps. Please note that food hampers may contain nuts, honey, millet, dairy, and other allergens; storage and best-before details are shared with every order.',
   },
 ]

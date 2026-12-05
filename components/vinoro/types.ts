@@ -10,6 +10,7 @@ export interface BagLineItem {
   quantity: number
   packaging: string
   customItems?: string[]
+  targetBudget?: string
   giftNote?: string
   brandingRequested?: boolean
 }

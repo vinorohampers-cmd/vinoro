@@ -3,7 +3,14 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Check, Heart, Minus, Package, Plus, Sparkles, Truck } from 'lucide-react'
-import { buildWhatsAppUrl, hampers, type HamperProduct } from '@/data/hampers'
+import {
+  ALLERGEN_NOTE,
+  buildWhatsAppUrl,
+  DELIVERY_CHARGE_NOTE,
+  hampers,
+  PAYMENT_TERMS_NOTE,
+  type HamperProduct,
+} from '@/data/hampers'
 import { FooterAndLegal } from './FooterAndLegal'
 import { Header, WhatsAppIcon } from './Header'
 import { ProductCard } from './ProductCard'
@@ -198,6 +205,11 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                     </li>
                   ))}
                 </ul>
+                {hamper.hasFood && (
+                  <p className="mt-4 pt-3 border-t border-[#e2dacd] text-xs text-[#5d635a] italic">
+                    {ALLERGEN_NOTE}
+                  </p>
+                )}
               </div>
 
               {/* Packaging & Ideal For */}
@@ -285,9 +297,11 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                   </div>
                 </div>
 
-                <p className="text-xs text-[#264d33] flex items-center gap-1.5">
-                  <Truck className="w-4 h-4 text-[#c18c5d]" />
-                  <span>{hamper.moqNote}</span>
+                <p className="text-xs text-[#264d33] flex items-start gap-1.5">
+                  <Truck className="w-4 h-4 text-[#c18c5d] shrink-0 mt-0.5" />
+                  <span>
+                    {hamper.moqNote} {DELIVERY_CHARGE_NOTE} {PAYMENT_TERMS_NOTE}.
+                  </span>
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3">

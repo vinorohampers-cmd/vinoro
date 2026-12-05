@@ -20,25 +20,25 @@ export const OCCASION_PAGES: OccasionLandingPage[] = [
     title: 'Corporate Gifting in Chennai & Pan-India',
     metaTitle: 'Corporate Gift Hampers in Chennai & Bulk Pan-India | Vinoro Hampers',
     metaDescription:
-      'Custom corporate gift hampers in Chennai starting at ₹599. Eco-friendly bamboo, gourmet Tamil Nadu treats, 10+ logo branding, GST invoices, and 30+ Pan-India bulk delivery.',
+      'Custom corporate gift hampers in Chennai starting at ₹599. Eco-friendly bamboo, gourmet Tamil Nadu treats, 10+ logo branding, and 30+ Pan-India bulk delivery.',
     eyebrow: 'Corporate & Enterprise Gifting',
     headline: 'Purposeful corporate gifting crafted in Tamil Nadu.',
     answerSummary:
-      'Vinoro Hampers curates bespoke corporate gift hampers in Chennai from ₹599 to ₹3,999, featuring zero-plastic bamboo utility, small-batch millet snacks, and women-SHG sourced crafts. Bulk custom logo branding begins at 10 hampers, and insured Pan-India delivery is available for 30+ hampers with 4–5 working day dispatch.',
+      'Vinoro Hampers curates bespoke corporate gift hampers in Chennai from ₹599 to ₹3,999, featuring zero-plastic bamboo utility, small-batch millet snacks, and women-SHG sourced crafts. Bulk custom logo branding begins at 10 hampers, and Pan-India bulk delivery is available for 30+ hampers (standard dispatch: 4–5 working days; branded orders: 6–7 working days).',
     highlights: [
-      'MOQ 10 hampers for custom company logo sleeves, ribbon matching & engraved bamboo',
-      'Insured Pan-India bulk logistics for 30+ hampers; all-Chennai doorstep delivery',
-      'GST-ready commercial invoicing and dedicated 24-hour quote turnaround',
+      'MOQ 10 hampers for custom company logo sleeves, ribbon matching & custom inserts',
+      'Pan-India bulk delivery for 30+ hampers; all-Chennai doorstep delivery (charges confirmed in quote)',
+      'Chennai: 50% advance & 50% on delivery · Pan-India: full payment before dispatch',
     ],
     hamperIds: ['desk-darling', 'nature-lover', 'royal-tamil', 'vinoro-signature', 'sweet-soul'],
     faqs: [
       {
         q: 'What is the minimum order quantity for branded corporate hampers in Chennai?',
-        a: 'Custom company logo branding, volume pricing, and product swaps start at 10 hampers per order. Orders of 30 hampers and above also unlock Pan-India insured delivery.',
+        a: 'Custom company logo branding, volume pricing, and product swaps start at 10 hampers per order. Orders of 30 hampers and above also unlock Pan-India bulk delivery.',
       },
       {
         q: 'How fast can Vinoro dispatch bulk corporate gift orders?',
-        a: 'Confirmed corporate orders are curated, branded, quality-checked, and dispatched within 4–5 working days.',
+        a: 'Standard hampers dispatch within 4–5 working days after payment. Branded or customised orders dispatch within 6–7 working days after payment and design approval.',
       },
     ],
     keywords: [
@@ -71,7 +71,7 @@ export const OCCASION_PAGES: OccasionLandingPage[] = [
     faqs: [
       {
         q: 'Can we ship onboarding kits directly to remote employees across India?',
-        a: 'Yes. For bulk orders of 30 hampers and above, we coordinate insured Pan-India delivery across cities including Bengaluru, Hyderabad, Mumbai, and Delhi NCR.',
+        a: 'Yes. For bulk orders of 30 hampers and above, we coordinate Pan-India bulk delivery across cities including Bengaluru, Hyderabad, Mumbai, and Delhi NCR through a trusted courier partner.',
       },
       {
         q: 'Can we engrave our company logo on the bamboo diary or bottle?',
@@ -105,8 +105,8 @@ export const OCCASION_PAGES: OccasionLandingPage[] = [
     hamperIds: ['little-joy-box', 'sweet-soul', 'royal-tamil', 'vinoro-signature'],
     faqs: [
       {
-        q: 'How long do the Millet Laddoo and Dates Chocolates stay fresh in Diwali hampers?',
-        a: 'All food items are prepared fresh prior to dispatch. Millet Laddoos and Dates Chocolates stay fresh for 3–4 weeks in cool dry storage, while Pure Honey and Nutri 70 carry longer natural shelf lives.',
+        q: 'Are there allergen and storage details for food items in Diwali hampers?',
+        a: 'Yes. Food hampers may contain nuts, honey, millet, dairy, and other allergens — please inform us of any allergies before ordering. Storage and best-before details are shared with every order.',
       },
     ],
     keywords: [

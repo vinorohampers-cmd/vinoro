@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: 'Vinoro Hampers',
     title: 'Vinoro Hampers | Rooted in Tamil Nadu. Crafted for Meaning.',
     description:
-      'Curated artisanal hampers for individual milestones, new mothers, and corporate gifting. 100% eco-conscious packaging, women-led sourcing, 4–5 day dispatch.',
+      'Curated artisanal hampers for individual milestones, new mothers, and corporate gifting. Standard dispatch: 4–5 working days · Branded orders: 6–7 working days.',
     images: [
       {
         url: '/images/vinoro-signature.jpg',
@@ -93,6 +93,7 @@ const structuredData = {
   ],
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Mugappair',
     addressLocality: 'Chennai',
     addressRegion: 'Tamil Nadu',
     addressCountry: 'IN',

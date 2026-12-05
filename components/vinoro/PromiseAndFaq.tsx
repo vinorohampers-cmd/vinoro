@@ -10,8 +10,8 @@ const PROMISE_ITEMS = [
   ['02', 'Eco-Conscious Packaging', 'Hand-woven bamboo baskets, kraft boxes, and cotton canvas designed to be reused long after unboxing.'],
   ['03', 'Women-Led & Artisan Sourced', 'Directly supporting Tamil Nadu women artisans, SHGs, potters, and local food makers.'],
   ['04', '24-Hour Inquiry Resolution', 'We respect your schedule. Every individual or corporate inquiry receives a dedicated response within 24 hours.'],
-  ['05', 'On-Time Order Dispatch', 'Order confirmation and dispatch strictly within 4–5 working days across confirmed runs.'],
-  ['06', 'Chennai All-Area Coverage', 'Reliable doorstep logistics covering every neighbourhood in Chennai, plus 30+ Pan-India bulk dispatch.'],
+  ['05', 'On-Time Order Dispatch', 'Standard hampers dispatch within 4–5 working days after payment; branded or customised orders dispatch within 6–7 working days after payment and design approval.'],
+  ['06', 'Chennai & Pan-India Delivery', 'Doorstep delivery across all areas of Chennai (50% advance & 50% on delivery), plus Pan-India bulk delivery for 30+ hampers (full payment before dispatch). Delivery charges depend on distance and are confirmed in your quote.'],
   ['07', 'Bulk Customisation Perks', 'Orders of 10 hampers and above unlock product swaps, logo branding, custom ribbons, and volume pricing.'],
 ] as const
 
@@ -68,7 +68,7 @@ export function PromiseAndFaq() {
                 Frequently asked questions
               </h3>
               <p className="text-sm text-[#5d635a] mt-2 leading-relaxed">
-                Direct answers on MOQs, Chennai vs Pan-India bulk shipping, logo branding, and fresh-batch food shelf life.
+                Direct answers on MOQs, Chennai vs Pan-India bulk delivery, distance-based delivery charges, payment terms, dispatch timelines, and food allergens.
               </p>
             </div>
 

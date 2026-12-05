@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { CheckCircle2, Loader2, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
+import { DELIVERY_CHARGE_NOTE, DISPATCH_NOTE, PAYMENT_TERMS_NOTE } from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 import type { BagLineItem, SubmissionResult } from './types'
 
@@ -36,6 +37,7 @@ export function QuoteBagDrawer({
   if (!open) return null
 
   const totalHampers = items.reduce((sum, i) => sum + i.quantity, 0)
+  const hasCustomQuoteItem = items.some((i) => i.unitPrice === 0)
   const estimatedSubtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
   const panIndiaUnlocked = totalHampers >= 30
   const brandingUnlocked = totalHampers >= 10
@@ -238,6 +240,11 @@ export function QuoteBagDrawer({
                           Items: {item.customItems.join(', ')}
                         </p>
                       )}
+                      {item.targetBudget && (
+                        <p className="text-[11px] font-medium text-[#0f3a20] mt-0.5">
+                          Target budget: {item.targetBudget} / hamper
+                        </p>
+                      )}
                       {item.giftNote && (
                         <p className="text-[11px] italic text-[#c18c5d] mt-1">
                           Note: &ldquo;{item.giftNote}&rdquo;
@@ -267,7 +274,9 @@ export function QuoteBagDrawer({
                           </button>
                         </div>
                         <span className="font-display text-lg font-semibold text-[#0f3a20] tabular-nums">
-                          ₹{(item.unitPrice * item.quantity).toLocaleString('en-IN')}
+                          {item.unitPrice > 0
+                            ? `₹${(item.unitPrice * item.quantity).toLocaleString('en-IN')}`
+                            : 'On Quote'}
                         </span>
                       </div>
                     </div>
@@ -282,8 +291,16 @@ export function QuoteBagDrawer({
                     Order / Quote Details
                   </span>
                   <span className="font-display text-2xl font-semibold text-[#0f3a20] tabular-nums">
-                    ₹{estimatedSubtotal.toLocaleString('en-IN')}
+                    {hasCustomQuoteItem && estimatedSubtotal === 0
+                      ? 'Confirmed in Quote'
+                      : `₹${estimatedSubtotal.toLocaleString('en-IN')}${hasCustomQuoteItem ? ' + Custom' : ''}`}
                   </span>
+                </div>
+
+                <div className="rounded-xl bg-[#f3ede3]/80 border border-[#e2dacd] p-3 text-[11px] text-[#2c332c] space-y-1 leading-relaxed">
+                  <p>{DELIVERY_CHARGE_NOTE}</p>
+                  <p>{PAYMENT_TERMS_NOTE}.</p>
+                  <p>{DISPATCH_NOTE}.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

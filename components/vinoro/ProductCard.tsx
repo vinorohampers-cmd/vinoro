@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Eye, Heart, Plus, Sparkles } from 'lucide-react'
-import type { HamperProduct } from '@/data/hampers'
+import { ALLERGEN_NOTE, type HamperProduct } from '@/data/hampers'
 
 interface ProductCardProps {
   product: HamperProduct
@@ -145,6 +145,9 @@ export function ProductCard({
             >
               + {remainingCount} more artisan items &amp; packaging details
             </button>
+          )}
+          {product.hasFood && (
+            <p className="mt-2 text-[10px] text-[#787f74] italic">{ALLERGEN_NOTE}</p>
           )}
         </div>
 
