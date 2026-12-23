@@ -29,7 +29,7 @@ export default function Page() {
       itemOffered: {
         '@type': 'Product',
         name: h.name,
-        description: h.description,
+        description: `${h.tagline} Contents: ${h.contents.join(', ')}. Packaging: ${h.packaging}.`,
         image: `${siteUrl}${h.image}`,
       },
     })),

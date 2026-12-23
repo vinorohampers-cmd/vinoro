@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Building2, CheckCircle2, Globe2, Loader2, ShieldCheck } from 'lucide-react'
 import {
+  buildWhatsAppUrl,
   DELIVERY_CHARGE_NOTE,
   DISPATCH_NOTE,
   hampers,
@@ -309,7 +310,7 @@ export function CorporateStudio() {
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="e.g., Zoho, Apollo (optional)"
+                    placeholder="Your company or organisation (optional)"
                     className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
                   />
                 </div>
@@ -363,14 +364,30 @@ export function CorporateStudio() {
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0f3a20] px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#fdfcf8] hover:bg-[#194f2d] transition cursor-pointer disabled:opacity-60"
-              >
-                {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>Get Custom Proposal ({quantity} × {selectedHamper.name})</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0f3a20] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#fdfcf8] hover:bg-[#194f2d] transition cursor-pointer disabled:opacity-60"
+                >
+                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span>Get Proposal ({quantity} × {selectedHamper.name})</span>
+                </button>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    `Hello Vinoro Hampers! Corporate/Bulk customisation enquiry: ${quantity}x "${selectedHamper.name}" (${selectedHamper.priceDisplay}).${
+                      branding ? ' Custom logo branding requested.' : ''
+                    }${notes ? ` Notes: ${notes}` : ''}`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0f3a20] px-5 py-4 text-xs font-semibold uppercase tracking-[0.11em] text-[#0f3a20] hover:bg-[#f3ede3] transition"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>Customise on WhatsApp</span>
+                </a>
+              </div>
             </form>
           )}
         </div>

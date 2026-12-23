@@ -16,6 +16,7 @@ import { MamaSpotlight } from './MamaSpotlight'
 import { PromiseAndFaq } from './PromiseAndFaq'
 import { PurposeConcierge } from './PurposeConcierge'
 import { QuoteBagDrawer } from './QuoteBagDrawer'
+import { SpecialCollections } from './SpecialCollections'
 import type { BagLineItem } from './types'
 
 const BAG_STORAGE_KEY = 'vinoro-quote-bag-v1'
@@ -101,12 +102,6 @@ export function VinoroStorefront() {
     showToastMessage(`Added ${qty} × ${hamper.name} to your Quote Bag`)
   }
 
-  function handleAddCustomToBag(item: BagLineItem) {
-    setBag((prev) => [...prev, item])
-    setBagOpen(true)
-    showToastMessage('Added your custom hamper build to the Quote Bag')
-  }
-
   function handleUpdateBagQty(key: string, quantity: number) {
     setBag((prev) =>
       prev.map((item) => (item.key === key ? { ...item, quantity } : item))
@@ -161,6 +156,8 @@ export function VinoroStorefront() {
           onToggleWishlist={handleToggleWishlist}
         />
 
+        <SpecialCollections />
+
         <PurposeConcierge
           onQuickView={(hamper) => {
             setConciergeDrawerOpen(false)
@@ -171,7 +168,7 @@ export function VinoroStorefront() {
           onCloseDrawer={() => setConciergeDrawerOpen(false)}
         />
 
-        <CustomHamperBuilder onAddCustomToBag={handleAddCustomToBag} />
+        <CustomHamperBuilder />
 
         <MamaSpotlight
           wishlistIds={wishlistIds}

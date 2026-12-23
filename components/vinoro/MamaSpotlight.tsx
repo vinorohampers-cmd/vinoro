@@ -38,7 +38,7 @@ export function MamaSpotlight({
             <em className="italic font-normal text-[#e7c97c]">Vinoro gifts the mother.</em>
           </h2>
           <p className="font-editorial text-xl sm:text-2xl text-white/80 leading-relaxed mt-7">
-            The Mama Collection is curated for the woman who just did the most extraordinary thing a human being can do — bring a life into the world. Every item is chosen for her nourishment, her comfort, and her healing.
+            The Mumma Collection is curated for the woman who just did the most extraordinary thing a human being can do — bring a life into the world. Every item is chosen for her nourishment, her comfort, and her healing.
           </p>
           <p className="font-editorial italic text-xl sm:text-2xl text-[#e7c97c] mt-4">
             Because she deserves to know she is seen.
@@ -52,18 +52,18 @@ export function MamaSpotlight({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0f3a20] mb-2">
-                Postpartum &amp; Personal Care · 09–12
+                The Mumma Collection &amp; Wellness Kits · 09–12
               </p>
               <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#0f3a20]">
                 Gentle care, <em className="italic font-normal text-[#c18c5d]">thoughtfully curated.</em>
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-[#4c5349] max-w-md">
-              Includes our postpartum Nourish Box &amp; Mom&apos;s Edition alongside travel-ready zero-plastic wellness pouches for him and her.
+              Includes The Nourish Box &amp; Mom&apos;s Edition alongside The Gentleman&apos;s Wellness Kit and The Her Wellness Kit.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {mamaAndWellness.map((product) => (
               <ProductCard
                 key={product.id}

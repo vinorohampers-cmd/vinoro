@@ -255,19 +255,19 @@ function ConciergePanel({
           e.preventDefault()
           sendPrompt(input)
         }}
-        className="mt-4 flex items-center gap-2 rounded-full border border-[#d6ccbc] bg-[#fdfcf8] p-1.5 pl-4 shadow-sm focus-within:border-[#c18c5d]"
+        className="mt-4 flex items-center gap-2 rounded-full border border-[#d6ccbc] bg-[#fdfcf8] p-1.5 pl-4 shadow-sm focus-within:border-[#c18c5d] min-w-0"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Describe your occasion, recipient, budget, or quantity..."
-          className="flex-1 bg-transparent text-sm text-[#1e241e] placeholder:text-[#7e847b] focus:outline-none"
+          placeholder="Describe occasion, recipient, or budget..."
+          className="flex-1 min-w-0 bg-transparent text-sm text-[#1e241e] placeholder:text-[#7e847b] focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3a20] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white disabled:opacity-45 hover:bg-[#194f2d] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3a20] px-4 sm:px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white disabled:opacity-45 hover:bg-[#194f2d] transition cursor-pointer shrink-0 whitespace-nowrap"
         >
           <span>Ask AI</span>
           <Send className="w-3.5 h-3.5" />
@@ -288,11 +288,11 @@ export function PurposeConcierge({
       {/* Embedded Commercial Concierge Studio Section */}
       <section
         id="concierge"
-        className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#fdfcf8]"
+        className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#fdfcf8]"
       >
-        <div className="max-w-7xl mx-auto rounded-[2rem] border border-[#ded5c6] bg-[#f3ede3]/70 p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-24px_rgba(15,58,32,0.18)]">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-4">
+        <div className="max-w-7xl mx-auto rounded-3xl sm:rounded-[2rem] border border-[#ded5c6] bg-[#f3ede3]/70 p-4 sm:p-10 lg:p-12 shadow-[0_20px_50px_-24px_rgba(15,58,32,0.18)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-4 min-w-0">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3a20] text-[#e7c97c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] mb-4">
                 <Sparkles className="w-3 h-3" />
                 AI Purpose Concierge
@@ -316,7 +316,7 @@ export function PurposeConcierge({
               </div>
             </div>
 
-            <div className="lg:col-span-8 rounded-3xl bg-[#fdfcf8]/95 border border-[#ded5c6] p-4 sm:p-6 shadow-sm">
+            <div className="lg:col-span-8 min-w-0 rounded-2xl sm:rounded-3xl bg-[#fdfcf8]/95 border border-[#ded5c6] p-3.5 sm:p-6 shadow-sm">
               <ConciergePanel onQuickView={onQuickView} onAddToBag={onAddToBag} />
             </div>
           </div>

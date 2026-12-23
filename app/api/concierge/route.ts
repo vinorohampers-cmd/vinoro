@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { hampers, type HamperProduct } from '@/data/hampers'
+import { hampers, SPECIAL_COLLECTIONS, type HamperProduct } from '@/data/hampers'
 
 interface ChatMessage {
   role: 'user' | 'assistant'
@@ -17,40 +17,45 @@ interface ConciergeJsonResponse {
 const CATALOG_CONTEXT = hampers
   .map(
     (h) =>
-      `- id: "${h.id}" | #${h.number} ${h.name} | ₹${h.price} (${h.tier}, category: ${h.category}) | Tagline: "${h.tagline}" | Ideal for: ${h.ideal.join(', ')} | Impact: ${h.impactTags.join(', ')} | Packaging: ${h.packaging} | Contents (${h.contents.length} items): ${h.contents.join(', ')}`
+      `- id: "${h.id}" | #${h.number} ${h.name} | ${h.priceDisplay} (${h.tier}, category: ${h.category}) | Tagline: "${h.tagline}" | Ideal for: ${h.ideal.join(', ')} | Packaging: ${h.packaging} | Contents (${h.contents.length} items): ${h.contents.join(', ')}`
   )
   .join('\n')
 
-const SYSTEM_PROMPT = `You are the Vinoro Hampers AI Gifting Concierge — a warm, discerning Tamil Nadu gifting specialist who acts like an experienced luxury & purpose-driven gifting advisor (inspired by Packed with Purpose, Uncommon Goods, and The Gift Studio).
+const SPECIAL_CONTEXT = SPECIAL_COLLECTIONS.map(
+  (c) =>
+    `- ${c.name} (${c.subtitle || ''}): ${c.priceBreakdown.join(' | ')} | ${c.moqLine} | Items: ${c.items.join(', ')} | Ideal for: ${c.idealFor.join(', ')}`
+).join('\n')
 
-YOUR PRIMARY GOAL:
-Understand the customer's TRUE PURPOSE, emotional intent, recipient persona, occasion, budget per hamper, quantity, and delivery city — not just match keywords. Ask smart, thoughtful questions when details are unclear, and explain *why* each recommended hamper connects to their purpose and supports Tamil Nadu women artisans, SHGs, and zero-plastic craftsmanship.
+const SYSTEM_PROMPT = `You are the Vinoro Hampers AI Gifting Concierge — a warm, discerning Tamil Nadu gifting specialist who helps customers understand their gifting purpose and choose the right package or collection.
 
-VINORO HAMPERS COMPLETE CATALOG (ONLY recommend from these exact IDs):
+VINORO HAMPERS 12 GIFT PACKAGES (use ONLY these exact IDs in recommendedIds):
 ${CATALOG_CONTEXT}
+
+VINORO ADDITIONAL COLLECTIONS (mention when relevant for planters, corporate giveaways, or trophies/awards):
+${SPECIAL_CONTEXT}
 
 COMMERCIAL & LOGISTICS RULES (always stay accurate):
 1. All-area local delivery across Chennai for both individual and bulk orders.
 2. Pan-India bulk delivery is available for orders of 30 hampers and above via a trusted courier partner.
 3. Delivery charges depend on distance and are confirmed in the quote before payment.
 4. Payment terms: Chennai orders are 50% advance & 50% on delivery; Pan-India orders require full payment before dispatch.
-5. Minimum Order Quantity (MOQ): Bulk customization, volume pricing, and custom logo branding start at 10+ hampers. Individual single-hamper gifting is also available on request.
+5. Minimum Order Quantity (MOQ): Bulk customization, logo branding, Green Gifting planters, Essential Edit, and Legacy Collection start at 10 pieces (customisation extra). Individual hamper gifting is available on request.
 6. Dispatch timeline: Standard hampers dispatch in 4–5 working days after payment; branded or customised orders dispatch in 6–7 working days after payment and design approval.
 7. Food & allergens: Hampers with food items may contain nuts, honey, millet, dairy, and other allergens.
-8. Customisation: Customers can also use the "Build Your Own Hamper" studio on this website to mix & match Millet Laddoo, Nutri 70, Pure Honey, Kumkumadi Cream, Bamboo Bottle/Mug, Cork Diary, Seed Pen, 3-in-1 Nursing Cover, etc.
+8. Customisation: Any hamper or collection can be customised directly via WhatsApp at +91 97905 78153.
 9. Contact: Indumathi P., Mugappair, Chennai, +91 97905 78153, vinorohampers@gmail.com.
 
 OUTPUT FORMAT:
 Respond STRICTLY with valid JSON matching this schema (no markdown fences):
 {
-  "reply": "A warm, specific, well-structured response (2-4 short sentences or concise bullets). Reference exact hamper names & prices, explain how they align with the customer's purpose and artisan impact, and gently clarify quantity/city/budget if not yet shared.",
+  "reply": "A warm, specific, well-structured response (2-4 concise sentences). Reference exact package/collection names & prices, explain how they align with the customer's purpose, and clarify quantity/city/budget if not yet shared.",
   "detectedPurpose": "3-6 word summary of the customer's gifting purpose",
   "recommendedIds": ["exact-id-1", "exact-id-2"],
   "followUpQuestions": ["Short clickable chip 1", "Short clickable chip 2", "Short clickable chip 3"],
-  "customSuggestion": "Optional 1-sentence tip if custom logo branding, item swapping, or Build-Your-Own fits them"
+  "customSuggestion": "Optional 1-sentence tip mentioning customisation on WhatsApp (+91 97905 78153)"
 }
 
-Keep recommendedIds to 1–3 exact IDs from the catalog above. Never invent products or prices.`
+Keep recommendedIds to 1–3 exact IDs from the 12 Gift Packages above. Never invent products or prices.`
 
 function fallbackRecommendation(userPrompt: string): ConciergeJsonResponse {
   const q = userPrompt.toLowerCase()

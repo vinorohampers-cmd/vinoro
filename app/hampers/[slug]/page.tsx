@@ -19,17 +19,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${hamper.name} (${hamper.priceDisplay}) | ${hamper.tier}`,
-    description: `${hamper.description} Includes ${hamper.contents.slice(0, 5).join(', ')} and more. ${hamper.moqNote}`,
+    description: `${hamper.tagline} Includes ${hamper.contents.slice(0, 6).join(', ')}. Packaging: ${hamper.packaging}. ${hamper.moqNote}`,
     keywords: buildPageKeywords([
       hamper.name,
       hamper.tier,
       ...hamper.ideal,
-      ...hamper.impactTags,
       ...hamper.contents.slice(0, 6),
     ]),
     openGraph: {
       title: `${hamper.name} — ${hamper.priceDisplay} | Vinoro Hampers`,
-      description: hamper.tagline + ' ' + hamper.description,
+      description: `${hamper.tagline} Packaging: ${hamper.packaging}.`,
       images: [{ url: hamper.image, alt: hamper.name }],
     },
   }
@@ -46,7 +45,7 @@ export default async function HamperDetailPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: hamper.name,
-    description: `${hamper.description} Includes: ${hamper.contents.join(', ')}. Packaging: ${hamper.packaging}.`,
+    description: `${hamper.tagline} Includes: ${hamper.contents.join(', ')}. Packaging: ${hamper.packaging}.`,
     image: `${siteUrl}${hamper.image}`,
     sku: `VIN-${hamper.number}`,
     brand: {
