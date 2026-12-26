@@ -36,34 +36,36 @@
   --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 88px;
-  overflow-x: clip;
-  font-family: var(--font-body);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    overflow-x: clip;
+    font-family: var(--font-body);
+  }
 
-html,
-body,
-button,
-input,
-textarea,
-select {
-  font-family: var(--font-body);
-}
+  html,
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
+  }
 
-body {
-  background-color: var(--cream);
-  color: #263b2d;
-  font-family: var(--font-body);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.12px;
-  line-height: 1.75;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  body {
+    background-color: var(--cream);
+    color: #263b2d;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.12px;
+    line-height: 1.75;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 }
 
 .font-display {
