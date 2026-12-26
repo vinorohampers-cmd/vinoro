@@ -96,7 +96,7 @@ export function OccasionDetailClient({
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfcf8]">
+    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}
@@ -109,24 +109,24 @@ export function OccasionDetailClient({
 
       <main id="main-content" className="flex-1">
         {/* Hero Banner */}
-        <section className="py-12 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#f3ede3]/70 border-b border-[#e2dacd]">
+        <section className="py-12 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#f0ebdf]/70 border-b border-[#e8e1d5]">
           <div className="max-w-7xl mx-auto space-y-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f3a20] hover:text-[#c18c5d]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#103f29] hover:text-[#b17f4e]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to All Vinoro Curations
             </Link>
 
             <div className="max-w-3xl space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c18c5d]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e]">
                 {occasion.eyebrow}
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#0f3a20] leading-[1.06]">
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#103f29] leading-[1.06]">
                 {occasion.headline}
               </h1>
-              <p className="text-sm sm:text-base text-[#2c332c] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#53604f] leading-relaxed">
                 {occasion.answerSummary}
               </p>
             </div>
@@ -135,9 +135,9 @@ export function OccasionDetailClient({
               {occasion.highlights.map((item) => (
                 <div
                   key={item}
-                  className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4 flex items-start gap-2.5 text-xs text-[#0f3a20]"
+                  className="rounded-2xl bg-[#fffdf8] border border-[#e8e1d5] p-4 flex items-start gap-2.5 text-xs text-[#103f29]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#c18c5d] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#b17f4e] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -147,14 +147,14 @@ export function OccasionDetailClient({
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#103f29] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#e7c97c]" />
+                <Sparkles className="w-4 h-4 text-[#d8b77d]" />
                 Ask AI Concierge for Custom Match
               </button>
               <Link
                 href="/#build-your-own"
-                className="inline-flex items-center gap-2 rounded-full border border-[#0f3a20] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0f3a20]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#103f29] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#103f29]"
               >
                 <span>Build Custom Hamper</span>
                 <ArrowRight className="w-4 h-4" />
@@ -166,7 +166,7 @@ export function OccasionDetailClient({
         {/* Recommended Hampers */}
         <section className="py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <h2 className="font-display text-3xl font-semibold text-[#0f3a20] mb-8">
+            <h2 className="font-display text-3xl font-semibold text-[#103f29] mb-8">
               Recommended curations for {occasion.title}
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -185,18 +185,18 @@ export function OccasionDetailClient({
         </section>
 
         {/* Occasion-specific AEO FAQs */}
-        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-[#f3ede3]/50 border-t border-[#e2dacd]">
+        <section className="py-14 px-4 sm:px-6 lg:px-8 bg-[#f0ebdf]/50 border-t border-[#e8e1d5]">
           <div className="max-w-4xl mx-auto space-y-4">
-            <h2 className="font-display text-3xl font-semibold text-[#0f3a20] mb-6">
+            <h2 className="font-display text-3xl font-semibold text-[#103f29] mb-6">
               Common Questions
             </h2>
             {occasion.faqs.map((faq) => (
               <div
                 key={faq.q}
-                className="rounded-2xl bg-[#fdfcf8] border border-[#ded5c6] p-5 space-y-2"
+                className="rounded-2xl bg-[#fffdf8] border border-[#e8e1d5] p-5 space-y-2"
               >
-                <h3 className="font-display text-xl font-semibold text-[#0f3a20]">{faq.q}</h3>
-                <p className="text-sm text-[#5d635a] leading-relaxed">{faq.a}</p>
+                <h3 className="font-display text-xl font-semibold text-[#103f29]">{faq.q}</h3>
+                <p className="text-sm text-[#74796d] leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>

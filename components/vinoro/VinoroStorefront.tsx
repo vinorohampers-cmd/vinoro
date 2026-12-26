@@ -130,7 +130,7 @@ export function VinoroStorefront() {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}
@@ -208,9 +208,9 @@ export function VinoroStorefront() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#0f3a20] text-[#fdfcf8] px-5 py-2.5 text-xs font-semibold shadow-xl border border-[#c6a34b]/50"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 rounded-full bg-[#103f29] text-[#fffdf8] px-5 py-2.5 text-xs font-semibold shadow-xl border border-[#bd925c]/50"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#e7c97c]" />
+          <CheckCircle2 className="w-4 h-4 text-[#d8b77d]" />
           <span>{toast}</span>
         </div>
       )}

@@ -42,30 +42,30 @@ export function CustomHamperBuilder() {
   return (
     <section
       id="customise"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fdfcf8]"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fffdf8]"
     >
       <div id="build-your-own" className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c18c5d] mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e] mb-2">
               Made for You · Direct WhatsApp Customisation
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#0f3a20] tracking-tight">
-              Your hamper. <em className="italic font-normal text-[#c18c5d]">Your way.</em>
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#103f29] tracking-tight">
+              Your hamper. <em className="italic font-normal text-[#b17f4e]">Your way.</em>
             </h2>
           </div>
-          <p className="text-sm text-[#525950] max-w-md leading-relaxed">
+          <p className="text-sm text-[#74796d] max-w-md leading-relaxed">
             Want to swap products, match your event theme, add company branding, or build around a specific budget? Share your preferences and continue directly on WhatsApp.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left 7 Columns: Clean Customisation Inputs */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#ded5c6] bg-[#f3ede3]/65 p-5 sm:p-8 space-y-5 min-w-0">
+          <div className="lg:col-span-7 rounded-3xl border border-[#e8e1d5] bg-[#f0ebdf]/65 p-5 sm:p-8 space-y-5 min-w-0">
             <div>
               <label
                 htmlFor="custom-base-select"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] mb-2"
+                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
               >
                 01. Package or Collection to Customise
               </label>
@@ -73,7 +73,7 @@ export function CustomHamperBuilder() {
                 id="custom-base-select"
                 value={selectedBase}
                 onChange={(e) => setSelectedBase(e.target.value)}
-                className="w-full rounded-2xl border border-[#ded5c6] bg-[#fdfcf8] px-4 py-3 text-sm text-[#0f3a20] focus:border-[#c18c5d] focus:outline-none"
+                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-3 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
               >
                 {BASE_CHOICES.map((choice) => (
                   <option key={choice} value={choice}>
@@ -86,7 +86,7 @@ export function CustomHamperBuilder() {
             <div>
               <label
                 htmlFor="custom-packaging-select"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] mb-2"
+                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
               >
                 02. Preferred Packaging
               </label>
@@ -94,7 +94,7 @@ export function CustomHamperBuilder() {
                 id="custom-packaging-select"
                 value={packaging}
                 onChange={(e) => setPackaging(e.target.value)}
-                className="w-full rounded-2xl border border-[#ded5c6] bg-[#fdfcf8] px-4 py-3 text-sm text-[#0f3a20] focus:border-[#c18c5d] focus:outline-none"
+                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-3 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
               >
                 {CUSTOM_PACKAGING_OPTIONS.map((pkg) => (
                   <option key={pkg} value={pkg}>
@@ -108,7 +108,7 @@ export function CustomHamperBuilder() {
               <div>
                 <label
                   htmlFor="custom-qty"
-                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
                 >
                   03. Quantity
                 </label>
@@ -120,8 +120,8 @@ export function CustomHamperBuilder() {
                       onClick={() => setQuantity(preset)}
                       className={`rounded-full px-3 py-2 text-xs font-semibold border cursor-pointer tabular-nums ${
                         quantity === preset
-                          ? 'bg-[#0f3a20] border-[#0f3a20] text-white'
-                          : 'bg-[#fdfcf8] border-[#ded5c6] text-[#0f3a20]'
+                          ? 'bg-[#103f29] border-[#103f29] text-white'
+                          : 'bg-[#fffdf8] border-[#e8e1d5] text-[#103f29]'
                       }`}
                     >
                       {preset}
@@ -134,7 +134,7 @@ export function CustomHamperBuilder() {
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
                     aria-label="Custom quantity"
-                    className="w-20 rounded-full border border-[#ded5c6] bg-[#fdfcf8] px-3 py-2 text-center text-xs font-bold text-[#0f3a20] tabular-nums"
+                    className="w-20 rounded-full border border-[#e8e1d5] bg-[#fffdf8] px-3 py-2 text-center text-xs font-bold text-[#103f29] tabular-nums"
                   />
                 </div>
               </div>
@@ -142,7 +142,7 @@ export function CustomHamperBuilder() {
               <div>
                 <label
                   htmlFor="custom-occasion"
-                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] mb-2"
+                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
                 >
                   04. Occasion / Target Budget
                 </label>
@@ -152,7 +152,7 @@ export function CustomHamperBuilder() {
                   value={occasion}
                   onChange={(e) => setOccasion(e.target.value)}
                   placeholder="e.g., Diwali, Baby Shower, Corporate"
-                  className="w-full rounded-2xl border border-[#ded5c6] bg-[#fdfcf8] px-4 py-2.5 text-sm text-[#1e241e] focus:border-[#c18c5d] focus:outline-none"
+                  className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-2.5 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export function CustomHamperBuilder() {
             <div>
               <label
                 htmlFor="custom-notes"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] mb-2"
+                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
               >
                 05. What would you like customised?
               </label>
@@ -170,15 +170,15 @@ export function CustomHamperBuilder() {
                 value={customNotes}
                 onChange={(e) => setCustomNotes(e.target.value)}
                 placeholder="Tell us the products you want inside, logo branding, ribbon colour, or handwritten card message..."
-                className="w-full rounded-2xl border border-[#ded5c6] bg-[#fdfcf8] p-3.5 text-sm text-[#1e241e] focus:border-[#c18c5d] focus:outline-none"
+                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] p-3.5 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Right 5 Columns: Direct WhatsApp Redirect Summary Card */}
-          <aside className="lg:col-span-5 rounded-3xl bg-[#0f3a20] text-[#fdfcf8] p-6 sm:p-8 shadow-xl space-y-5 min-w-0">
+          <aside className="lg:col-span-5 rounded-3xl bg-[#103f29] text-[#fffdf8] p-6 sm:p-8 shadow-xl space-y-5 min-w-0">
             <div>
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e7c97c] mb-2">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d8b77d] mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Customise Directly With Us</span>
               </div>
@@ -192,12 +192,12 @@ export function CustomHamperBuilder() {
                 <span className="font-display text-2xl sm:text-3xl font-semibold text-white">
                   Total ({quantity} {quantity === 1 ? 'hamper' : 'hampers'})
                 </span>
-                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#e7c97c] tabular-nums">
+                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#d8b77d] tabular-nums">
                   {quantity} Units
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#e7c97c] font-semibold pt-2 border-t border-white/15">
+              <p className="text-xs sm:text-sm text-[#d8b77d] font-semibold pt-2 border-t border-white/15">
                 {quantity >= 30
                   ? '✓ Eligible for custom branding & Pan-India bulk delivery'
                   : quantity >= 10
@@ -212,15 +212,15 @@ export function CustomHamperBuilder() {
 
             <ul className="space-y-2 text-xs text-white/80 leading-relaxed">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#e7c97c] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
                 <span>{DISPATCH_NOTE}</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#e7c97c] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
                 <span>{PAYMENT_TERMS_NOTE}</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#e7c97c] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
                 <span>{DELIVERY_CHARGE_NOTE}</span>
               </li>
             </ul>

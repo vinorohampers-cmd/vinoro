@@ -71,36 +71,36 @@ export function CorporateStudio() {
   return (
     <section
       id="corporate"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f3ede3]"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f0ebdf]"
     >
       <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
         {/* Left: Purpose & Commercial Value Props + Live Estimator */}
         <div className="lg:col-span-6 space-y-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c18c5d] mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e] mb-2">
               Corporate &amp; Bulk Gifting Desk
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#0f3a20] tracking-tight leading-tight">
-              Purposeful gifting at <em className="italic font-normal text-[#c18c5d]">enterprise scale.</em>
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#103f29] tracking-tight leading-tight">
+              Purposeful gifting at <em className="italic font-normal text-[#b17f4e]">enterprise scale.</em>
             </h2>
-            <p className="text-sm sm:text-base text-[#5d635a] leading-relaxed mt-4">
+            <p className="text-sm sm:text-base text-[#74796d] leading-relaxed mt-4">
               Align your employee onboarding, Diwali gifting, conference delegate welcome kits, and VIP client appreciation with women-led Tamil Nadu artisans and zero-plastic craftsmanship.
             </p>
           </div>
 
           {/* Interactive Commercial Volume Estimator */}
-          <div className="rounded-3xl bg-[#fdfcf8] border border-[#ded5c6] p-6 shadow-sm space-y-5">
+          <div className="rounded-3xl bg-[#fffdf8] border border-[#e8e1d5] p-6 shadow-sm space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0f3a20]">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#103f29]">
                 Interactive Budget &amp; Logistics Estimator
               </span>
-              <span className="text-xs font-semibold text-[#c18c5d] tabular-nums">
+              <span className="text-xs font-semibold text-[#b17f4e] tabular-nums">
                 MOQ 10+
               </span>
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-[#0f3a20] mb-2">
+              <div className="flex justify-between text-xs font-semibold text-[#103f29] mb-2">
                 <span>Number of Hampers</span>
                 <span className="tabular-nums text-sm">{quantity} hampers</span>
               </div>
@@ -112,7 +112,7 @@ export function CorporateStudio() {
                 value={quantity}
                 onChange={(e) => setQuantity(Number(e.target.value))}
                 aria-label="Corporate hamper quantity"
-                className="w-full accent-[#0f3a20] cursor-pointer"
+                className="w-full accent-[#103f29] cursor-pointer"
               />
               <div className="flex justify-between gap-2 mt-2">
                 {[10, 30, 50, 100, 200].map((preset) => (
@@ -122,8 +122,8 @@ export function CorporateStudio() {
                     onClick={() => setQuantity(preset)}
                     className={`flex-1 rounded-full py-1 text-[11px] font-semibold border transition cursor-pointer tabular-nums ${
                       quantity === preset
-                        ? 'bg-[#0f3a20] border-[#0f3a20] text-white'
-                        : 'border-[#ded5c6] text-[#5d635a] hover:border-[#0f3a20]'
+                        ? 'bg-[#103f29] border-[#103f29] text-white'
+                        : 'border-[#e8e1d5] text-[#74796d] hover:border-[#103f29]'
                     }`}
                   >
                     {preset}+
@@ -135,7 +135,7 @@ export function CorporateStudio() {
             <div>
               <label
                 htmlFor="corp-tier-select"
-                className="block text-xs font-semibold text-[#0f3a20] mb-1.5"
+                className="block text-xs font-semibold text-[#103f29] mb-1.5"
               >
                 Select Base Hamper Tier
               </label>
@@ -143,7 +143,7 @@ export function CorporateStudio() {
                 id="corp-tier-select"
                 value={selectedTierId}
                 onChange={(e) => setSelectedTierId(e.target.value)}
-                className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm font-medium text-[#0f3a20]"
+                className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-medium text-[#103f29]"
               >
                 {hampers.map((h) => (
                   <option key={h.id} value={h.id}>
@@ -153,19 +153,19 @@ export function CorporateStudio() {
               </select>
             </div>
 
-            <label className="flex items-center gap-2.5 text-xs text-[#0f3a20] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-xs text-[#103f29] cursor-pointer">
               <input
                 type="checkbox"
                 checked={branding}
                 onChange={(e) => setBranding(e.target.checked)}
-                className="accent-[#0f3a20]"
+                className="accent-[#103f29]"
               />
               <span>Include custom company logo sleeve / ribbon / message card</span>
             </label>
 
-            <div className="rounded-2xl bg-[#0f3a20] text-[#fdfcf8] p-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-2xl bg-[#103f29] text-[#fffdf8] p-4 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.14em] text-[#e7c97c] block">
+                <span className="text-[10px] uppercase tracking-[0.14em] text-[#d8b77d] block">
                   Estimated Order Value
                 </span>
                 <span className="font-display text-2xl sm:text-3xl font-semibold tabular-nums">
@@ -176,12 +176,12 @@ export function CorporateStudio() {
                 </span>
               </div>
               <div className="space-y-1 text-[11px]">
-                <span className="flex items-center gap-1.5 text-[#e7c97c]">
+                <span className="flex items-center gap-1.5 text-[#d8b77d]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {customBrandingUnlocked ? 'Logo Branding Included' : '10+ MOQ for Branding'}
                 </span>
                 <span className="flex items-center gap-1.5 text-white/90">
-                  <Globe2 className="w-3.5 h-3.5 text-[#e7c97c]" />
+                  <Globe2 className="w-3.5 h-3.5 text-[#d8b77d]" />
                   {panIndiaUnlocked
                     ? 'Pan-India Bulk Delivery Unlocked'
                     : 'Chennai Local · 30+ for Pan-India'}
@@ -192,62 +192,62 @@ export function CorporateStudio() {
 
           {/* 3 Commercial B2B Assurances */}
           <div className="grid sm:grid-cols-3 gap-3 text-xs">
-            <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
-              <Building2 className="w-4 h-4 text-[#c18c5d] mb-2" />
-              <strong className="block text-[#0f3a20]">Custom Branding</strong>
-              <span className="text-[#5d635a]">Logo sleeves, custom ribbons &amp; personalised inserts (10+ MOQ).</span>
+            <div className="rounded-2xl bg-[#fffdf8] border border-[#e8e1d5] p-4">
+              <Building2 className="w-4 h-4 text-[#b17f4e] mb-2" />
+              <strong className="block text-[#103f29]">Custom Branding</strong>
+              <span className="text-[#74796d]">Logo sleeves, custom ribbons &amp; personalised inserts (10+ MOQ).</span>
             </div>
-            <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
-              <ShieldCheck className="w-4 h-4 text-[#c18c5d] mb-2" />
-              <strong className="block text-[#0f3a20]">Clear Payment Terms</strong>
-              <span className="text-[#5d635a]">{PAYMENT_TERMS_NOTE}.</span>
+            <div className="rounded-2xl bg-[#fffdf8] border border-[#e8e1d5] p-4">
+              <ShieldCheck className="w-4 h-4 text-[#b17f4e] mb-2" />
+              <strong className="block text-[#103f29]">Clear Payment Terms</strong>
+              <span className="text-[#74796d]">{PAYMENT_TERMS_NOTE}.</span>
             </div>
-            <div className="rounded-2xl bg-[#fdfcf8] border border-[#e2dacd] p-4">
-              <Globe2 className="w-4 h-4 text-[#c18c5d] mb-2" />
-              <strong className="block text-[#0f3a20]">4–5 / 6–7 Day Dispatch</strong>
-              <span className="text-[#5d635a]">{DISPATCH_NOTE}. {DELIVERY_CHARGE_NOTE}</span>
+            <div className="rounded-2xl bg-[#fffdf8] border border-[#e8e1d5] p-4">
+              <Globe2 className="w-4 h-4 text-[#b17f4e] mb-2" />
+              <strong className="block text-[#103f29]">4–5 / 6–7 Day Dispatch</strong>
+              <span className="text-[#74796d]">{DISPATCH_NOTE}. {DELIVERY_CHARGE_NOTE}</span>
             </div>
           </div>
         </div>
 
         {/* Right: Commercial Quote Form synced to Google Sheets */}
-        <div className="lg:col-span-6 rounded-[2rem] bg-[#fdfcf8] border border-[#ded5c6] p-6 sm:p-8 shadow-lg">
+        <div className="lg:col-span-6 rounded-[2rem] bg-[#fffdf8] border border-[#e8e1d5] p-6 sm:p-8 shadow-lg">
           <div className="mb-6">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c18c5d]">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b17f4e]">
               24-Hour Turnaround Guarantee
             </span>
-            <h3 className="font-display text-3xl font-semibold text-[#0f3a20] mt-1">
+            <h3 className="font-display text-3xl font-semibold text-[#103f29] mt-1">
               Request a Corporate / Bulk Proposal
             </h3>
-            <p className="text-xs text-[#5d635a] mt-1.5">
+            <p className="text-xs text-[#74796d] mt-1.5">
               Your inquiry is logged directly with our Chennai studio desk and founder Indumathi P.
             </p>
           </div>
 
           {result ? (
-            <div className="rounded-2xl bg-[#f3ede3] border border-[#c18c5d]/40 p-6 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] text-[#e7c97c] px-3 py-1 text-[11px] font-semibold">
+            <div className="rounded-2xl bg-[#f0ebdf] border border-[#b17f4e]/40 p-6 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#103f29] text-[#d8b77d] px-3 py-1 text-[11px] font-semibold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Proposal Request Logged · {result.referenceId}</span>
               </div>
-              <h4 className="font-display text-2xl font-semibold text-[#0f3a20]">
+              <h4 className="font-display text-2xl font-semibold text-[#103f29]">
                 Thank you, {name}.
               </h4>
-              <p className="text-sm text-[#2c332c] leading-relaxed">{result.message}</p>
+              <p className="text-sm text-[#53604f] leading-relaxed">{result.message}</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
                   href={result.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0f3a20] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#103f29] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
                 >
-                  <WhatsAppIcon className="w-4 h-4 text-[#e7c97c]" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#d8b77d]" />
                   Fast-Track on WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={() => setResult(null)}
-                  className="rounded-full border border-[#0f3a20] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] cursor-pointer"
+                  className="rounded-full border border-[#103f29] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] cursor-pointer"
                 >
                   Submit Another Request
                 </button>
@@ -257,7 +257,7 @@ export function CorporateStudio() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="corp-name" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  <label htmlFor="corp-name" className="block text-xs font-semibold text-[#103f29] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -267,11 +267,11 @@ export function CorporateStudio() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                    className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="corp-phone" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  <label htmlFor="corp-phone" className="block text-xs font-semibold text-[#103f29] mb-1">
                     Mobile Number *
                   </label>
                   <input
@@ -281,14 +281,14 @@ export function CorporateStudio() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98..."
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                    className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="corp-email" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  <label htmlFor="corp-email" className="block text-xs font-semibold text-[#103f29] mb-1">
                     Email Address *
                   </label>
                   <input
@@ -298,11 +298,11 @@ export function CorporateStudio() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                    className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="corp-company" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                  <label htmlFor="corp-company" className="block text-xs font-semibold text-[#103f29] mb-1">
                     Company / Organisation
                   </label>
                   <input
@@ -311,13 +311,13 @@ export function CorporateStudio() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Your company or organisation (optional)"
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                    className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="corp-address" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                <label htmlFor="corp-address" className="block text-xs font-semibold text-[#103f29] mb-1">
                   Delivery Address (Street, Area, City &amp; Pincode) *
                 </label>
                 <textarea
@@ -327,12 +327,12 @@ export function CorporateStudio() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Full office or delivery address, city & pincode"
-                  className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] p-3 text-sm focus:border-[#c18c5d] focus:outline-none"
+                  className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] p-3 text-sm focus:border-[#b17f4e] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="corp-date" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                <label htmlFor="corp-date" className="block text-xs font-semibold text-[#103f29] mb-1">
                   Target Event / Dispatch Date
                 </label>
                 <input
@@ -340,12 +340,12 @@ export function CorporateStudio() {
                   type="date"
                   value={targetDate}
                   onChange={(e) => setTargetDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                  className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="corp-notes" className="block text-xs font-semibold text-[#0f3a20] mb-1">
+                <label htmlFor="corp-notes" className="block text-xs font-semibold text-[#103f29] mb-1">
                   Occasion, Branding &amp; Customisation Notes
                 </label>
                 <textarea
@@ -354,7 +354,7 @@ export function CorporateStudio() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share recipient profile, logo placement preferences, or items you want swapped..."
-                  className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] p-3 text-sm focus:border-[#c18c5d] focus:outline-none"
+                  className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] p-3 text-sm focus:border-[#b17f4e] focus:outline-none"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export function CorporateStudio() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0f3a20] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#fdfcf8] hover:bg-[#194f2d] transition cursor-pointer disabled:opacity-60"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#103f29] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#fffdf8] hover:bg-[#205c3b] transition cursor-pointer disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>Get Proposal ({quantity} × {selectedHamper.name})</span>
@@ -382,7 +382,7 @@ export function CorporateStudio() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0f3a20] px-5 py-4 text-xs font-semibold uppercase tracking-[0.11em] text-[#0f3a20] hover:bg-[#f3ede3] transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#103f29] px-5 py-4 text-xs font-semibold uppercase tracking-[0.11em] text-[#103f29] hover:bg-[#f0ebdf] transition"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Customise on WhatsApp</span>

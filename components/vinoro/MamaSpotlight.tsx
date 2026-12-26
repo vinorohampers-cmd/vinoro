@@ -23,39 +23,39 @@ export function MamaSpotlight({
   return (
     <section id="mama" className="mt-4">
       {/* Emotional Statement Banner */}
-      <div className="rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-[#0f3a20] text-[#fdfcf8] py-20 sm:py-28 px-4 sm:px-6 text-center relative overflow-hidden">
+      <div className="rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-[#103f29] text-[#fffdf8] py-20 sm:py-28 px-4 sm:px-6 text-center relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-[#c6a34b]/10 blur-3xl"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-[#bd925c]/10 blur-3xl"
         />
         <div className="max-w-3xl mx-auto relative">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#e7c97c] mb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d8b77d] mb-4">
             By Vinoro Hampers · Signature Series
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight">
             Everyone gifts the baby.
             <br />
-            <em className="italic font-normal text-[#e7c97c]">Vinoro gifts the mother.</em>
+            <em className="italic font-normal text-[#d8b77d]">Vinoro gifts the mother.</em>
           </h2>
           <p className="font-editorial text-xl sm:text-2xl text-white/80 leading-relaxed mt-7">
             The Mumma Collection is curated for the woman who just did the most extraordinary thing a human being can do — bring a life into the world. Every item is chosen for her nourishment, her comfort, and her healing.
           </p>
-          <p className="font-editorial italic text-xl sm:text-2xl text-[#e7c97c] mt-4">
+          <p className="font-editorial italic text-xl sm:text-2xl text-[#d8b77d] mt-4">
             Because she deserves to know she is seen.
           </p>
         </div>
       </div>
 
       {/* Mama & Personal Wellness Grid */}
-      <div className="bg-[#eae1d3] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#f0ebdf] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0f3a20] mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103f29] mb-2">
                 The Mumma Collection &amp; Wellness Kits · 09–12
               </p>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#0f3a20]">
-                Gentle care, <em className="italic font-normal text-[#c18c5d]">thoughtfully curated.</em>
+              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#103f29]">
+                Gentle care, <em className="italic font-normal text-[#b17f4e]">thoughtfully curated.</em>
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-[#4c5349] max-w-md">

@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#0f3a20',
+  themeColor: '#103f29',
   width: 'device-width',
   initialScale: 1,
 }
@@ -113,10 +113,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body className="antialiased selection:bg-[#0f3a20] selection:text-[#fdfcf8]">
+      <body className="antialiased selection:bg-[#103f29] selection:text-[#fffdf8]">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

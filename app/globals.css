@@ -2,17 +2,22 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+/* Reference theme tokens aligned with Vinoro Hampers design system */
 :root {
-  --cream: #fdfcf8;
-  --paper: #f3ede3;
-  --paper-deep: #e7dfd1;
-  --green: #0f3a20;
-  --green-soft: #264d33;
-  --gold: #c18c5d;
-  --brass: #c6a34b;
-  --ink: #1e241e;
-  --muted: #525950;
-  --line: #e2dacd;
+  --green: #103f29;
+  --green-light: #174c32;
+  --green-hover: #205c3b;
+  --cream: #f7f3ea;
+  --paper: #f0ebdf;
+  --paper-deep: #e8e1d5;
+  --white: #fffdf8;
+  --card: #fffefa;
+  --gold: #bd925c;
+  --gold-deep: #b17f4e;
+  --gold-soft: #d8b77d;
+  --ink: #103f29;
+  --muted: #74796d;
+  --line: #e8e1d5;
   color-scheme: light;
 }
 
@@ -25,26 +30,16 @@ body {
   max-width: 100%;
   overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
   background-color: var(--cream);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
   position: relative;
-}
-
-/* Tactile paper grain overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.024;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
 }
 
 .font-display {
@@ -61,7 +56,7 @@ body::before {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -71,7 +66,7 @@ body::before {
   top: 12px;
   z-index: 100;
   background: var(--green);
-  color: var(--cream);
+  color: var(--white);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 12px;
@@ -83,17 +78,17 @@ body::before {
 }
 
 .vinoro-card {
-  background: rgba(255, 254, 250, 0.96);
-  border: 1px solid rgba(15, 58, 32, 0.11);
-  box-shadow: 0 6px 24px -10px rgba(15, 58, 32, 0.1);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 16px rgba(41, 60, 37, 0.06);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 @media (hover: hover) {
   .vinoro-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 36px -14px rgba(15, 58, 32, 0.16);
-    border-color: rgba(193, 140, 93, 0.45);
+    box-shadow: 0 14px 30px -10px rgba(16, 63, 41, 0.14);
+    border-color: rgba(189, 146, 92, 0.55);
   }
 }
 

@@ -88,7 +88,7 @@ export function AboutPageClient() {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfcf8]">
+    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}

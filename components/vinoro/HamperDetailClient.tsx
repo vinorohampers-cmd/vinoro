@@ -98,7 +98,7 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfcf8]">
+    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}
@@ -112,21 +112,21 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
       <main id="main-content" className="flex-1 py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-16">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#525950]">
-            <Link href="/" className="inline-flex items-center gap-1.5 hover:text-[#0f3a20] font-semibold">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#74796d]">
+            <Link href="/" className="inline-flex items-center gap-1.5 hover:text-[#103f29] font-semibold">
               <ArrowLeft className="w-3.5 h-3.5" />
               All Hampers
             </Link>
             <span>/</span>
-            <span className="text-[#c18c5d] font-semibold">{hamper.tier}</span>
+            <span className="text-[#b17f4e] font-semibold">{hamper.tier}</span>
             <span>/</span>
-            <span className="text-[#0f3a20] font-semibold">{hamper.name}</span>
+            <span className="text-[#103f29] font-semibold">{hamper.name}</span>
           </nav>
 
           {/* Main Product Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-5 min-w-0">
-              <div className="rounded-3xl overflow-hidden bg-[#f3ede3] border border-[#ded5c6] p-3 sm:p-4">
+              <div className="rounded-3xl overflow-hidden bg-[#f0ebdf] border border-[#e8e1d5] p-3 sm:p-4">
                 <img
                   src={hamper.image}
                   alt={`${hamper.name} gift hamper`}
@@ -137,22 +137,22 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
 
             <div className="lg:col-span-7 space-y-6 min-w-0">
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#0f3a20] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e7c97c]">
+                <span className="rounded-full bg-[#103f29] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d8b77d]">
                   #{hamper.number} · {hamper.tier}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <div className="min-w-0">
-                  <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0f3a20]">
+                  <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#103f29]">
                     {hamper.name}
                   </h1>
-                  <p className="font-editorial italic text-2xl text-[#c18c5d] mt-1">
+                  <p className="font-editorial italic text-2xl text-[#b17f4e] mt-1">
                     {hamper.tagline}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-display text-3xl sm:text-4xl font-semibold text-[#0f3a20] tabular-nums">
+                  <span className="font-display text-3xl sm:text-4xl font-semibold text-[#103f29] tabular-nums">
                     {hamper.priceDisplay}
                   </span>
                   <button
@@ -161,8 +161,8 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                     aria-label="Toggle wishlist"
                     className={`w-10 h-10 rounded-full border flex items-center justify-center transition cursor-pointer ${
                       isWishlisted
-                        ? 'bg-[#c18c5d] border-[#c18c5d] text-white'
-                        : 'border-[#ded5c6] text-[#0f3a20] hover:border-[#c18c5d]'
+                        ? 'bg-[#b17f4e] border-[#b17f4e] text-white'
+                        : 'border-[#e8e1d5] text-[#103f29] hover:border-[#b17f4e]'
                     }`}
                   >
                     <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -171,20 +171,20 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
               </div>
 
               {/* Contents */}
-              <div className="rounded-3xl bg-[#f3ede3]/60 border border-[#e2dacd] p-5 sm:p-6">
-                <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c18c5d] mb-3">
+              <div className="rounded-3xl bg-[#f0ebdf]/60 border border-[#e8e1d5] p-5 sm:p-6">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#b17f4e] mb-3">
                   What&apos;s inside ({hamper.contents.length} items)
                 </h2>
-                <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-[#1e241e]">
+                <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-[#103f29]">
                   {hamper.contents.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#0f3a20] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[#103f29] mt-0.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
                 {hamper.hasFood && (
-                  <p className="mt-4 pt-3 border-t border-[#e2dacd] text-xs text-[#525950] italic">
+                  <p className="mt-4 pt-3 border-t border-[#e8e1d5] text-xs text-[#74796d] italic">
                     {ALLERGEN_NOTE}
                   </p>
                 )}
@@ -192,23 +192,23 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
 
               {/* Packaging & Ideal For */}
               <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="rounded-2xl border border-[#e2dacd] p-4">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c18c5d] mb-1.5">
+                <div className="rounded-2xl border border-[#e8e1d5] p-4">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b17f4e] mb-1.5">
                     <Package className="w-3.5 h-3.5" />
                     Packaging &amp; Dispatch
                   </span>
-                  <p className="text-[#525950]">{hamper.packaging}</p>
-                  <p className="text-[#0f3a20] font-semibold mt-2 text-xs">{DISPATCH_NOTE}</p>
+                  <p className="text-[#74796d]">{hamper.packaging}</p>
+                  <p className="text-[#103f29] font-semibold mt-2 text-xs">{DISPATCH_NOTE}</p>
                 </div>
-                <div className="rounded-2xl border border-[#e2dacd] p-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c18c5d] block mb-2">
+                <div className="rounded-2xl border border-[#e8e1d5] p-4">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b17f4e] block mb-2">
                     Ideal for
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {hamper.ideal.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-[#f3ede3] px-2.5 py-1 text-xs text-[#0f3a20]"
+                        className="rounded-full bg-[#f0ebdf] px-2.5 py-1 text-xs text-[#103f29]"
                       >
                         {tag}
                       </span>
@@ -218,9 +218,9 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
               </div>
 
               {/* Order Controls */}
-              <div className="rounded-3xl border border-[#ded5c6] bg-white p-5 sm:p-6 space-y-4 shadow-sm">
+              <div className="rounded-3xl border border-[#e8e1d5] bg-white p-5 sm:p-6 space-y-4 shadow-sm">
                 <div>
-                  <label htmlFor="detail-note" className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c18c5d] mb-1.5">
+                  <label htmlFor="detail-note" className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b17f4e] mb-1.5">
                     Personalised Card Note / Customisation Request
                   </label>
                   <input
@@ -229,19 +229,19 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                     value={giftNote}
                     onChange={(e) => setGiftNote(e.target.value)}
                     placeholder="Add a handwritten card message, ribbon shade, or item customisation..."
-                    className="w-full rounded-xl border border-[#ded5c6] bg-[#fdfcf8] px-3.5 py-2.5 text-sm focus:border-[#c18c5d] focus:outline-none"
+                    className="w-full rounded-xl border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm focus:border-[#b17f4e] focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold text-[#0f3a20]">Quantity:</span>
-                    <div className="inline-flex items-center rounded-full border border-[#ded5c6] bg-[#f3ede3]/70">
+                    <span className="text-xs font-semibold text-[#103f29]">Quantity:</span>
+                    <div className="inline-flex items-center rounded-full border border-[#e8e1d5] bg-[#f0ebdf]/70">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                         aria-label="Decrease quantity"
-                        className="w-9 h-9 flex items-center justify-center text-[#0f3a20] cursor-pointer"
+                        className="w-9 h-9 flex items-center justify-center text-[#103f29] cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -251,30 +251,30 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                         value={quantity}
                         onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
                         aria-label="Quantity"
-                        className="w-12 text-center bg-transparent text-sm font-bold text-[#0f3a20] tabular-nums focus:outline-none"
+                        className="w-12 text-center bg-transparent text-sm font-bold text-[#103f29] tabular-nums focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => q + 1)}
                         aria-label="Increase quantity"
-                        className="w-9 h-9 flex items-center justify-center text-[#0f3a20] cursor-pointer"
+                        className="w-9 h-9 flex items-center justify-center text-[#103f29] cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#525950] block">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-[#74796d] block">
                       Package Subtotal
                     </span>
-                    <span className="font-display text-2xl font-semibold text-[#0f3a20] tabular-nums">
+                    <span className="font-display text-2xl font-semibold text-[#103f29] tabular-nums">
                       ₹{(hamper.price * quantity).toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-xs text-[#264d33] flex items-start gap-1.5">
-                  <Truck className="w-4 h-4 text-[#c18c5d] shrink-0 mt-0.5" />
+                <p className="text-xs text-[#174c32] flex items-start gap-1.5">
+                  <Truck className="w-4 h-4 text-[#b17f4e] shrink-0 mt-0.5" />
                   <span>
                     {hamper.moqNote} {DELIVERY_CHARGE_NOTE} {PAYMENT_TERMS_NOTE}.
                   </span>
@@ -284,9 +284,9 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                   <button
                     type="button"
                     onClick={() => handleAddToBag(hamper, quantity, giftNote.trim() || undefined)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0f3a20] px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#194f2d] transition cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#103f29] px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#205c3b] transition cursor-pointer"
                   >
-                    <Plus className="w-4 h-4 text-[#e7c97c]" />
+                    <Plus className="w-4 h-4 text-[#d8b77d]" />
                     <span>Add {quantity} to Quote Bag</span>
                   </button>
 
@@ -298,7 +298,7 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0f3a20] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:bg-[#f3ede3] transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#103f29] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] hover:bg-[#f0ebdf] transition"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     <span>Customise on WhatsApp</span>
@@ -309,19 +309,19 @@ export function HamperDetailClient({ hamper }: { hamper: HamperProduct }) {
           </div>
 
           {/* Related Curations */}
-          <section className="pt-12 border-t border-[#e2dacd]">
+          <section className="pt-12 border-t border-[#e8e1d5]">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c18c5d]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e]">
                   Explore More
                 </p>
-                <h2 className="font-display text-3xl font-semibold text-[#0f3a20]">
+                <h2 className="font-display text-3xl font-semibold text-[#103f29]">
                   Other gift packages
                 </h2>
               </div>
               <Link
                 href="/#customise"
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] underline underline-offset-4 hover:text-[#c18c5d]"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] underline underline-offset-4 hover:text-[#b17f4e]"
               >
                 Or customise via WhatsApp →
               </Link>

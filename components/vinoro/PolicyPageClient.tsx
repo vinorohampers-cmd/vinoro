@@ -103,7 +103,7 @@ export function PolicyPageClient({
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfcf8]">
+    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}
@@ -118,27 +118,27 @@ export function PolicyPageClient({
         <div className="max-w-4xl mx-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f3a20] hover:text-[#c18c5d] mb-8"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#103f29] hover:text-[#b17f4e] mb-8"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Vinoro Hampers
           </Link>
 
-          <div className="rounded-[2rem] border border-[#ded5c6] bg-[#f3ede3]/55 p-6 sm:p-10 lg:p-12 shadow-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#c18c5d] mb-2">
+          <div className="rounded-[2rem] border border-[#e8e1d5] bg-[#f0ebdf]/55 p-6 sm:p-10 lg:p-12 shadow-sm">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#b17f4e] mb-2">
               {eyebrow}
             </p>
-            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0f3a20] tracking-tight">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#103f29] tracking-tight">
               {title}
             </h1>
-            <p className="text-sm sm:text-base text-[#2c332c] leading-relaxed mt-4 pb-8 border-b border-[#e2dacd]">
+            <p className="text-sm sm:text-base text-[#53604f] leading-relaxed mt-4 pb-8 border-b border-[#e8e1d5]">
               {intro}
             </p>
 
-            <div className="divide-y divide-[#e2dacd]">
+            <div className="divide-y divide-[#e8e1d5]">
               {sections.map((section) => (
                 <section key={section.heading} className="py-6 space-y-3">
-                  <h2 className="font-display text-2xl font-semibold text-[#0f3a20]">
+                  <h2 className="font-display text-2xl font-semibold text-[#103f29]">
                     {section.heading}
                   </h2>
                   {section.paragraphs?.map((para) => (
@@ -150,7 +150,7 @@ export function PolicyPageClient({
                     <ul className="space-y-2 text-sm sm:text-base text-[#4a5148]">
                       {section.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2.5 leading-relaxed">
-                          <span className="text-[#c18c5d] font-bold mt-0.5" aria-hidden="true">
+                          <span className="text-[#b17f4e] font-bold mt-0.5" aria-hidden="true">
                             ·
                           </span>
                           <span>{bullet}</span>
@@ -162,22 +162,22 @@ export function PolicyPageClient({
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#e2dacd] flex flex-wrap gap-3 text-xs">
+            <div className="mt-8 pt-6 border-t border-[#e8e1d5] flex flex-wrap gap-3 text-xs">
               <Link
                 href="/shipping-policy"
-                className="rounded-full border border-[#ded5c6] bg-[#fdfcf8] px-4 py-2 font-semibold text-[#0f3a20] hover:border-[#c18c5d]"
+                className="rounded-full border border-[#e8e1d5] bg-[#fffdf8] px-4 py-2 font-semibold text-[#103f29] hover:border-[#b17f4e]"
               >
                 Shipping &amp; Bulk Policy
               </Link>
               <Link
                 href="/privacy-policy"
-                className="rounded-full border border-[#ded5c6] bg-[#fdfcf8] px-4 py-2 font-semibold text-[#0f3a20] hover:border-[#c18c5d]"
+                className="rounded-full border border-[#e8e1d5] bg-[#fffdf8] px-4 py-2 font-semibold text-[#103f29] hover:border-[#b17f4e]"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms-of-service"
-                className="rounded-full border border-[#ded5c6] bg-[#fdfcf8] px-4 py-2 font-semibold text-[#0f3a20] hover:border-[#c18c5d]"
+                className="rounded-full border border-[#e8e1d5] bg-[#fffdf8] px-4 py-2 font-semibold text-[#103f29] hover:border-[#b17f4e]"
               >
                 Terms of Service
               </Link>

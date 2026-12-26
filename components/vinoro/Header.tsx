@@ -66,16 +66,16 @@ export function Header({
   return (
     <>
       {/* Commercial Shipping & SLA Announcement Strip */}
-      <div className="bg-[#0f3a20] text-[#fdfcf8] text-[11px] sm:text-xs tracking-[0.04em] px-3 sm:px-4 py-2 text-center border-b border-[#c6a34b]/25">
+      <div className="bg-[#103f29] text-[#fffdf8] text-[11px] sm:text-xs tracking-[0.04em] px-3 sm:px-4 py-2 text-center border-b border-[#bd925c]/25">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <span>
-            Serving all Chennai · <strong className="text-[#e7c97c] font-semibold">Pan-India bulk delivery</strong> (30+)
+            Serving all Chennai · <strong className="text-[#d8b77d] font-semibold">Pan-India bulk delivery</strong> (30+)
           </span>
-          <span className="hidden sm:inline text-[#c6a34b]" aria-hidden="true">•</span>
+          <span className="hidden sm:inline text-[#bd925c]" aria-hidden="true">•</span>
           <button
             type="button"
             onClick={onOpenConcierge}
-            className="inline-flex items-center gap-1.5 text-[#e7c97c] hover:text-white font-semibold underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[#d8b77d] hover:text-white font-semibold underline underline-offset-4 cursor-pointer"
           >
             <Sparkles className="w-3 h-3 shrink-0" />
             <span>Ask AI Gifting Concierge</span>
@@ -84,10 +84,10 @@ export function Header({
       </div>
 
       <div className="sticky top-2 sm:top-3 z-30 px-2.5 sm:px-5 lg:px-8 mt-2.5 sm:mt-3">
-        <header className="max-w-7xl mx-auto rounded-2xl sm:rounded-full bg-[#fdfcf8]/92 backdrop-blur-md border border-[#ded5c6] shadow-[0_8px_30px_-10px_rgba(15,58,32,0.14)] px-3 sm:px-5 py-2">
+        <header className="max-w-7xl mx-auto rounded-2xl sm:rounded-full bg-[#fbf9f4]/95 backdrop-blur-md border border-[#e9e5db] shadow-[0_8px_30px_-10px_rgba(16,63,41,0.12)] px-3 sm:px-5 py-2">
           <div className="flex items-center justify-between gap-2 min-w-0">
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group" aria-label="Vinoro Hampers home">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#c6a34b]/70 shadow-sm shrink-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#bd925c]/70 shadow-sm shrink-0">
                 <img
                   src="/vinoro-logo.jpeg"
                   alt="Vinoro Hampers crest"
@@ -95,10 +95,10 @@ export function Header({
                 />
               </div>
               <div className="leading-tight min-w-0">
-                <span className="font-display text-lg sm:text-xl font-bold text-[#0f3a20] tracking-tight block truncate">
+                <span className="font-display text-lg sm:text-xl font-bold text-[#103f29] tracking-tight block truncate">
                   Vinoro Hampers
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.16em] text-[#c18c5d] font-semibold block truncate">
+                <span className="text-[9px] uppercase tracking-[0.16em] text-[#b17f4e] font-semibold block truncate">
                   Rooted in Tamil Nadu
                 </span>
               </div>
@@ -110,7 +110,7 @@ export function Header({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#2c332c] hover:text-[#c18c5d] transition-colors whitespace-nowrap"
+                  className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#53604f] hover:text-[#b17f4e] transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </Link>
@@ -123,12 +123,12 @@ export function Header({
                 type="button"
                 onClick={onShowWishlistOnly}
                 aria-label={`View saved hampers (${wishlistCount})`}
-                className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#ded5c6] bg-white/80 text-[#0f3a20] hover:border-[#c18c5d] hover:text-[#c18c5d] transition cursor-pointer shrink-0"
+                className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#e8e1d5] bg-white/80 text-[#103f29] hover:border-[#b17f4e] hover:text-[#b17f4e] transition cursor-pointer shrink-0"
                 title="Saved Hampers"
               >
                 <Heart className="w-4 h-4" />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#c18c5d] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#b17f4e] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                     {wishlistCount}
                   </span>
                 )}
@@ -137,9 +137,9 @@ export function Header({
               <button
                 type="button"
                 onClick={onOpenConcierge}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#c18c5d]/45 bg-[#f7efe4] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.11em] text-[#0f3a20] hover:bg-[#efe3d1] transition cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#b17f4e]/45 bg-[#f7efe4] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.11em] text-[#103f29] hover:bg-[#efe3d1] transition cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#c18c5d] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#b17f4e] shrink-0" />
                 <span>AI Finder</span>
               </button>
 
@@ -147,12 +147,12 @@ export function Header({
                 type="button"
                 onClick={onOpenBag}
                 aria-label={`Open quote bag (${bagCount} hampers)`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3a20] px-3 sm:px-4 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#fdfcf8] hover:bg-[#194f2d] transition shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#103f29] px-3 sm:px-4 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#fffdf8] hover:bg-[#205c3b] transition shadow-sm cursor-pointer whitespace-nowrap shrink-0"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#e7c97c] shrink-0" />
+                <ShoppingBag className="w-3.5 h-3.5 text-[#d8b77d] shrink-0" />
                 <span className="hidden xs:inline sm:inline">Bag</span>
                 <span className="hidden md:inline">Quote</span>
-                <span className="rounded-full bg-[#c6a34b] text-[#0f3a20] px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none">
+                <span className="rounded-full bg-[#bd925c] text-[#103f29] px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none">
                   {bagCount}
                 </span>
               </button>
@@ -162,7 +162,7 @@ export function Header({
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={menuOpen}
-                className="xl:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#ded5c6] text-[#0f3a20] hover:bg-[#f3ede3] transition cursor-pointer shrink-0"
+                className="xl:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#e8e1d5] text-[#103f29] hover:bg-[#f0ebdf] transition cursor-pointer shrink-0"
               >
                 {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
@@ -173,28 +173,28 @@ export function Header({
           {menuOpen && (
             <nav
               aria-label="Mobile navigation"
-              className="xl:hidden mt-3 pt-3 pb-2 border-t border-[#e2dacd] flex flex-col gap-1 px-1"
+              className="xl:hidden mt-3 pt-3 pb-2 border-t border-[#e8e1d5] flex flex-col gap-1 px-1"
             >
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] text-[#0f3a20] hover:bg-[#f3ede3]"
+                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] hover:bg-[#f0ebdf]"
                 >
                   {item.label}
                 </Link>
               ))}
-              <div className="pt-2 mt-1 border-t border-[#e2dacd]">
+              <div className="pt-2 mt-1 border-t border-[#e8e1d5]">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false)
                     onOpenConcierge()
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#f3ede3] py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#0f3a20] cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#f0ebdf] py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#103f29] cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#c18c5d]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#b17f4e]" />
                   <span>Open AI Concierge</span>
                 </button>
               </div>
