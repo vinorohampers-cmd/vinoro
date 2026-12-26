@@ -1,131 +1,125 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, MessageCircleQuestion } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { buildWhatsAppUrl, FAQ_ITEMS } from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 
 const PROMISE_ITEMS = [
-  ['01', 'Natural & Thoughtfully Sourced', 'Carefully selected small-batch products that celebrate mindful living and clean ingredients.'],
-  ['02', 'Eco-Conscious Packaging', 'Hand-woven bamboo baskets, kraft boxes, and cotton canvas designed to be reused long after unboxing.'],
-  ['03', 'Women-Led & Artisan Sourced', 'Directly supporting Tamil Nadu women artisans, SHGs, potters, and local food makers.'],
-  ['04', '24-Hour Inquiry Resolution', 'We respect your schedule. Every individual or corporate inquiry receives a dedicated response within 24 hours.'],
-  ['05', 'On-Time Order Dispatch', 'Standard hampers dispatch within 4–5 working days after payment; branded or customised orders dispatch within 6–7 working days after payment and design approval.'],
-  ['06', 'Chennai & Pan-India Delivery', 'Doorstep delivery across all areas of Chennai (50% advance & 50% on delivery), plus Pan-India bulk delivery for 30+ hampers (full payment before dispatch). Delivery charges depend on distance and are confirmed in your quote.'],
-  ['07', 'Bulk Customisation Perks', 'Orders of 10 hampers and above unlock product swaps, logo branding, custom ribbons, and volume pricing.'],
+  ['01', 'Thoughtfully curated', "Only things we'd be genuinely happy to give someone we love, celebrating small-batch craftsmanship."],
+  ['02', 'Local at heart', 'Rooted in Tamil Nadu makers, women artisans, potters, and regional food creators.'],
+  ['03', 'Personal by design', 'Custom products, ribbons, branding (10+ MOQ), and handwritten cards around what you want to express.'],
+  ['04', 'On-time dispatch', 'Standard hampers: 4–5 working days after payment. Branded orders: 6–7 working days after payment & design approval.'],
+  ['05', 'Chennai & Pan-India', 'All Chennai (50% advance & 50% on delivery) and Pan-India bulk delivery for 30+ hampers (full payment before dispatch).'],
+  ['06', 'Transparent quotes', 'Delivery charges depend on distance and are confirmed clearly in your quote before you make any payment.'],
 ] as const
 
 export function PromiseAndFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="promise" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fffdf8]">
-      <div className="max-w-7xl mx-auto space-y-20">
-        {/* The 7-Point Vinoro Promise */}
-        <div>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e] mb-2">
-              Our Commitment
-            </p>
-            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[#103f29]">
-              The Vinoro <em className="italic font-normal text-[#b17f4e]">Promise.</em>
-            </h2>
-            <p className="font-editorial italic text-xl text-[#174c32] mt-2">
-              Small details, held to a higher commercial and artisan standard.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-x-10 gap-y-2 max-w-5xl mx-auto">
-            {PROMISE_ITEMS.map(([num, title, copy]) => (
-              <div
-                key={num}
-                className={`border-t border-[#e8e1d5] py-6 flex gap-4 ${
-                  num === '07' ? 'md:col-span-2' : ''
-                }`}
-              >
-                <span className="font-editorial italic text-2xl text-[#b17f4e] shrink-0">
-                  {num}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-[#103f29]">{title}</h3>
-                  <p className="text-xs sm:text-sm text-[#74796d] leading-relaxed mt-1.5 max-w-xl">
-                    {copy}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+    <div id="promise">
+      <section className="vn-promise vn-section-wrap">
+        <div className="vn-center-heading">
+          <span className="vn-eyebrow">THE VINORO PROMISE</span>
+          <h2>
+            The thought is in <em>every detail.</em>
+          </h2>
+          <p>
+            We believe a good gift should feel special before it&apos;s even opened. Here&apos;s what goes into every Vinoro hamper.
+          </p>
         </div>
 
-        {/* Commercial FAQ (AEO Structured Q&A) */}
-        <div className="grid lg:grid-cols-12 gap-10 items-start pt-8 border-t border-[#e8e1d5]">
-          <div className="lg:col-span-5 space-y-5">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e] mb-2">
-                Gifting Guide &amp; Answers
-              </p>
-              <h3 className="font-display text-3xl font-semibold text-[#103f29]">
-                Frequently asked questions
-              </h3>
-              <p className="text-sm text-[#74796d] mt-2 leading-relaxed">
-                Direct answers on MOQs, Chennai vs Pan-India bulk delivery, distance-based delivery charges, payment terms, dispatch timelines, and food allergens.
-              </p>
+        <div className="vn-promise-grid">
+          {PROMISE_ITEMS.map(([num, title, copy]) => (
+            <div key={num} className="vn-promise-item">
+              <span>{num}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
             </div>
+          ))}
+        </div>
 
-            <div className="rounded-3xl bg-[#f0ebdf] border border-[#e8e1d5] p-6 space-y-4">
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#b17f4e]">
-                <MessageCircleQuestion className="w-4 h-4" />
-                <span>Need an Instant Answer?</span>
-              </div>
-              <p className="text-sm text-[#103f29] font-medium leading-relaxed">
+        <div className="vn-promise-bottom">
+          <div>
+            <b className="font-display text-2xl font-semibold text-[#103f29] block">
+              For people who make life lovely.
+            </b>
+            <p className="m-0 text-sm text-[#526054]">
+              Every Vinoro hamper begins with one simple thought: how can we make someone feel special today?
+            </p>
+          </div>
+          <a href="#collections" className="vn-btn vn-btn-dark">
+            <span>Shop with meaning</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+
+      <section id="faq" className="vn-faq-section vn-section-wrap">
+        <div className="vn-faq-layout">
+          <div>
+            <span className="vn-eyebrow">GIFTING GUIDE &amp; ANSWERS</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#103f29] mt-2 mb-3">
+              Frequently asked questions
+            </h2>
+            <p className="text-sm sm:text-base text-[#526054] leading-relaxed">
+              Direct answers on MOQs, Chennai vs Pan-India bulk delivery, distance-based delivery charges, payment terms, dispatch timelines, and food allergens.
+            </p>
+
+            <div className="vn-faq-help-card">
+              <span className="text-xs font-extrabold tracking-widest text-[#89653e] block">
+                NEED AN INSTANT ANSWER?
+              </span>
+              <p className="my-4 text-sm font-medium text-[#183e2c] leading-relaxed">
                 Have a specific timeline, custom item request, or multi-city bulk requirement? Speak directly with our Chennai studio.
               </p>
               <a
-                href={buildWhatsAppUrl('Hello Vinoro Hampers! I have a quick question about custom gifting.')}
+                href={buildWhatsAppUrl(
+                  'Hello Vinoro Hampers! I have a quick question about custom gifting.'
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#103f29] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[#205c3b] transition"
+                className="vn-btn vn-btn-dark"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>Ask on WhatsApp</span>
+                <span>ASK ON WHATSAPP</span>
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-3">
+          <div className="vn-faq-list">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx
               return (
-                <div
+                <article
                   key={item.q}
-                  className="rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] overflow-hidden"
+                  className={isOpen ? 'vn-faq-item active' : 'vn-faq-item'}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="vn-faq-question"
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer hover:bg-[#f0ebdf]/50 transition"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
                   >
-                    <span className="font-display text-lg font-semibold text-[#103f29]">
-                      {item.q}
+                    <span>{item.q}</span>
+                    <span className="text-[#89653e] text-xl font-normal" aria-hidden="true">
+                      {isOpen ? '−' : '+'}
                     </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#b17f4e] shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm text-[#74796d] leading-relaxed border-t border-[#eee6d9] pt-3">
-                      {item.a}
+                    <div className="px-6 pb-5">
+                      <p className="m-0 text-sm sm:text-base text-[#526054] leading-relaxed">
+                        {item.a}
+                      </p>
                     </div>
                   )}
-                </div>
+                </article>
               )
             })}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

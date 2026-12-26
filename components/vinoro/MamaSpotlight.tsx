@@ -1,7 +1,7 @@
 'use client'
 
-import { hampers, type HamperProduct } from '@/data/hampers'
-import { ProductCard } from './ProductCard'
+import { ArrowUpRight } from 'lucide-react'
+import { ALLERGEN_NOTE, hampers, type HamperProduct } from '@/data/hampers'
 
 interface MamaSpotlightProps {
   wishlistIds: string[]
@@ -10,74 +10,74 @@ interface MamaSpotlightProps {
   onToggleWishlist: (hamperId: string) => void
 }
 
-export function MamaSpotlight({
-  wishlistIds,
-  onQuickView,
-  onAddToBag,
-  onToggleWishlist,
-}: MamaSpotlightProps) {
+export function MamaSpotlight({ onQuickView }: MamaSpotlightProps) {
   const mamaAndWellness = hampers.filter(
     (h) => h.category === 'mama' || h.category === 'wellness'
   )
 
   return (
-    <section id="mama" className="mt-4">
-      {/* Emotional Statement Banner */}
-      <div className="rounded-t-[2.5rem] sm:rounded-t-[4rem] bg-[#103f29] text-[#fffdf8] py-20 sm:py-28 px-4 sm:px-6 text-center relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-[#bd925c]/10 blur-3xl"
-        />
-        <div className="max-w-3xl mx-auto relative">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d8b77d] mb-4">
-            By Vinoro Hampers · Signature Series
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight">
-            Everyone gifts the baby.
-            <br />
-            <em className="italic font-normal text-[#d8b77d]">Vinoro gifts the mother.</em>
-          </h2>
-          <p className="font-editorial text-xl sm:text-2xl text-white/80 leading-relaxed mt-7">
-            The Mumma Collection is curated for the woman who just did the most extraordinary thing a human being can do — bring a life into the world. Every item is chosen for her nourishment, her comfort, and her healing.
-          </p>
-          <p className="font-editorial italic text-xl sm:text-2xl text-[#d8b77d] mt-4">
-            Because she deserves to know she is seen.
+    <div id="mama">
+      {/* Reference Quote Banner */}
+      <section className="vn-quote-banner">
+        <span className="vn-eyebrow">A LITTLE LOVE GOES A LONG WAY</span>
+        <h2>
+          Everyone gifts the baby.
+          <br />
+          <em>Vinoro gifts the mother.</em>
+        </h2>
+        <p>
+          Because the people who care for everyone deserve to feel cared for, too. Curated with 3-in-1 nursing comfort, nourishment, and gentle recovery essentials.
+        </p>
+        <span className="vn-quote-mark">✳ MADE WITH MEANING ✳</span>
+      </section>
+
+      {/* Reference Featured 4-Card Showcase */}
+      <section className="vn-featured vn-section-wrap">
+        <div className="vn-section-heading">
+          <div>
+            <span className="vn-eyebrow">FOR EVERY KIND OF CELEBRATION</span>
+            <h2>
+              Good things, <em>beautifully shared.</em>
+            </h2>
+          </div>
+          <p>
+            The Mumma Collection &amp; Personal Wellness Kits — curated for new mothers, self-care milestones, and personal celebrations.
           </p>
         </div>
-      </div>
 
-      {/* Mama & Personal Wellness Grid */}
-      <div className="bg-[#f0ebdf] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#103f29] mb-2">
-                The Mumma Collection &amp; Wellness Kits · 09–12
-              </p>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#103f29]">
-                Gentle care, <em className="italic font-normal text-[#b17f4e]">thoughtfully curated.</em>
-              </h3>
-            </div>
-            <p className="text-xs sm:text-sm text-[#4c5349] max-w-md">
-              Includes The Nourish Box &amp; Mom&apos;s Edition alongside The Gentleman&apos;s Wellness Kit and The Her Wellness Kit.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {mamaAndWellness.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                isWishlisted={wishlistIds.includes(product.id)}
-                onQuickView={onQuickView}
-                onAddToBag={onAddToBag}
-                onToggleWishlist={onToggleWishlist}
-                variant="mama"
-              />
-            ))}
-          </div>
+        <div className="vn-featured-grid">
+          {mamaAndWellness.map((product) => (
+            <article
+              key={product.id}
+              className="vn-featured-card"
+              onClick={() => onQuickView(product)}
+            >
+              <img src={product.image} alt={product.name} loading="lazy" />
+              <div className="vn-featured-card-body">
+                <span>
+                  #{product.number} · {product.tier} · {product.priceDisplay}
+                </span>
+                <h3>{product.name}</h3>
+                <p>{product.tagline}</p>
+                {product.hasFood && (
+                  <p className="text-[11px] italic text-[#6d746b] mb-3">{ALLERGEN_NOTE}</p>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onQuickView(product)
+                  }}
+                  className="mt-auto inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-extrabold text-[#103f29] hover:text-[#89653e] cursor-pointer"
+                >
+                  <span>Explore hamper</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

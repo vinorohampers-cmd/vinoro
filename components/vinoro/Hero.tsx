@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDownRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Leaf, Sparkles } from 'lucide-react'
 import { buildWhatsAppUrl, hampers, type HamperProduct } from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 
@@ -15,166 +15,113 @@ export function Hero({ onOpenConcierge, onQuickView }: HeroProps) {
   const nourishBox = hampers.find((h) => h.id === 'nourish-box')!
 
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:py-16 px-4 sm:px-6 lg:px-8"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#e6d8c8]/45 blur-3xl -z-10"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#d8e3d2]/45 blur-3xl -z-10"
-      />
+    <section id="home" className="vn-hero">
+      <div className="vn-hero-content">
+        <span className="vn-eyebrow">
+          <i aria-hidden="true" />
+          <span>THE ART OF GIVING, REIMAGINED</span>
+        </span>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Editorial Column */}
-        <div className="lg:col-span-6 text-left min-w-0">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#b17f4e]/40 bg-[#f7efe4] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#103f29] mb-5 max-w-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b17f4e] shrink-0" />
-            <span className="truncate">Curated Gifting · Chennai &amp; Pan-India</span>
-          </div>
+        <h1>
+          Rooted in <em>Tamil Nadu.</em>
+          <br />
+          Crafted for <em>meaning.</em>
+        </h1>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[64px] font-semibold leading-[1.03] tracking-[-0.02em] text-[#103f29] text-balance">
-            Rooted in <em className="italic font-normal text-[#b17f4e]">Tamil Nadu.</em>
-            <br />
-            Crafted for <em className="italic font-normal text-[#174c32]">meaning.</em>
-          </h1>
+        <p className="vn-hero-quote">
+          &ldquo;We don&apos;t gift occasions. We gift people.&rdquo;
+        </p>
 
-          <p className="font-editorial italic text-xl sm:text-2xl text-[#174c32] mt-4">
-            &ldquo;We don&apos;t gift occasions. We gift people.&rdquo;
-          </p>
+        <p className="vn-hero-desc">
+          Thoughtfully curated hampers, jute-wrapped planters, corporate desk essentials, and legacy awards bringing together local treasures and personalised touches.
+        </p>
 
-          <p className="text-sm sm:text-base text-[#74796d] leading-relaxed mt-3.5 max-w-xl">
-            Curated gift hampers, jute-wrapped succulent planters, corporate desk edits, and recognition awards — customised around your occasion, recipient, preference, and budget.
-          </p>
-
-          {/* Commercial Service Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6 text-xs text-[#103f29]">
-            {[
-              '10+ Custom Logo Branding',
-              '30+ Pan-India Bulk Delivery',
-              '4–5 Days Std · 6–7 Days Branded',
-            ].map((point) => (
-              <div
-                key={point}
-                className="flex items-center gap-2 rounded-xl bg-[#f0ebdf]/85 border border-[#e8e1d5] px-3 py-2.5 font-medium min-w-0"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#b17f4e] shrink-0" />
-                <span className="leading-snug">{point}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Responsive Mobile-First CTA Cluster */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mt-7">
-            <a
-              href="#collections"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#103f29] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#fffdf8] shadow-[0_12px_28px_-10px_rgba(15,58,32,0.5)] hover:bg-[#205c3b] transition text-center"
-            >
-              <span>Explore Packages</span>
-              <ArrowDownRight className="w-4 h-4 text-[#d8b77d] shrink-0" />
-            </a>
-
-            <button
-              type="button"
-              onClick={onOpenConcierge}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#b17f4e] bg-[#fffdf8] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] hover:bg-[#f7efe4] transition cursor-pointer text-center"
-            >
-              <Sparkles className="w-4 h-4 text-[#b17f4e] shrink-0" />
-              <span>AI Gift Concierge</span>
-            </button>
-
-            <a
-              href={buildWhatsAppUrl('Hello Vinoro Hampers! I would like to customise a gift hamper or corporate order.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#103f29]/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.11em] text-[#103f29] hover:border-[#103f29] transition text-center"
-            >
-              <WhatsAppIcon className="w-4 h-4 shrink-0" />
-              <span>Customise on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Right Showcase Collage — Responsive across 320px phones to 4K */}
-        <div className="lg:col-span-6 min-w-0">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-            {/* Main Featured Showcase */}
-            <button
-              type="button"
-              onClick={() => onQuickView(signature)}
-              className="sm:col-span-7 group relative rounded-3xl overflow-hidden border border-[#e8e1d5] bg-[#e9e2d5] shadow-lg text-left cursor-pointer min-w-0 w-full"
-            >
-              <div className="aspect-[4/3] sm:aspect-[3/4] w-full overflow-hidden">
-                <img
-                  src={signature.image}
-                  alt={signature.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#103f29]/92 via-[#103f29]/60 to-transparent p-4 sm:p-5 text-[#fffdf8]">
-                <span className="text-[10px] uppercase tracking-[0.16em] text-[#d8b77d] font-semibold block">
-                  #08 · {signature.priceDisplay}
-                </span>
-                <p className="font-display text-xl sm:text-2xl font-semibold leading-tight mt-0.5">
-                  {signature.name}
-                </p>
-                <p className="text-xs text-[#fffdf8]/85 mt-1">
-                  17 curated items · Tap to inspect →
-                </p>
-              </div>
-            </button>
-
-            {/* Stacked Secondary Showcases — 2-column row on phones, vertical stack on >=sm */}
-            <div className="grid grid-cols-2 sm:grid-cols-1 sm:col-span-5 gap-3 sm:gap-4 min-w-0">
-              <button
-                type="button"
-                onClick={() => onQuickView(deskDarling)}
-                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e8e1d5] bg-[#e9e2d5] shadow-md text-left cursor-pointer min-w-0"
-              >
-                <div className="aspect-[4/3] w-full h-full overflow-hidden">
-                  <img
-                    src={deskDarling.image}
-                    alt={deskDarling.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#103f29]/92 via-[#103f29]/50 to-transparent p-3 sm:p-4 text-white">
-                  <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#d8b77d] font-semibold block truncate">
-                    Corporate · {deskDarling.priceDisplay}
-                  </span>
-                  <p className="font-display text-base sm:text-lg font-semibold leading-tight truncate">
-                    {deskDarling.name}
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onQuickView(nourishBox)}
-                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e8e1d5] bg-[#e9e2d5] shadow-md text-left cursor-pointer min-w-0"
-              >
-                <div className="aspect-[4/3] w-full h-full overflow-hidden">
-                  <img
-                    src={nourishBox.image}
-                    alt={nourishBox.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#103f29]/92 via-[#103f29]/50 to-transparent p-3 sm:p-4 text-white">
-                  <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#d8b77d] font-semibold block truncate">
-                    Mumma · {nourishBox.priceDisplay}
-                  </span>
-                  <p className="font-display text-base sm:text-lg font-semibold leading-tight truncate">
-                    {nourishBox.name}
-                  </p>
-                </div>
-              </button>
+        <div className="vn-hero-trust-highlights">
+          {[
+            '10+ Custom Logo Branding',
+            '30+ Pan-India Bulk Delivery',
+            '4–5 Days Std · 6–7 Days Branded',
+          ].map((point) => (
+            <div key={point} className="vn-trust-item">
+              <span className="w-[18px] h-[18px] rounded-full border border-[#c6a875] text-[#a9854d] grid place-items-center shrink-0">
+                <Check className="w-3 h-3" />
+              </span>
+              <span>{point}</span>
             </div>
-          </div>
+          ))}
         </div>
+
+        <div className="vn-hero-buttons">
+          <a href="#collections" className="vn-btn vn-btn-dark">
+            <span>Explore hampers</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <button type="button" onClick={onOpenConcierge} className="vn-btn vn-btn-outline">
+            <Sparkles className="w-4 h-4 text-[#bd925c]" />
+            <span>AI Gift Finder</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
+
+          <a
+            href={buildWhatsAppUrl(
+              'Hello Vinoro Hampers! I would like to customise a gift hamper or corporate order.'
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="vn-btn vn-btn-outline"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Customise on WhatsApp</span>
+          </a>
+        </div>
+
+        <div className="vn-hero-note">
+          <span className="vn-hero-note-icon">
+            <Leaf className="w-4 h-4" />
+          </span>
+          <p className="m-0">
+            Thoughtfully chosen. Beautifully presented. <b>Made to be remembered.</b>
+          </p>
+        </div>
+      </div>
+
+      <div className="vn-hero-gallery">
+        <button
+          type="button"
+          onClick={() => onQuickView(signature)}
+          className="vn-hero-main-image group text-left border-0 p-0"
+          aria-label={`Inspect ${signature.name}`}
+        >
+          <img src={signature.image} alt={`${signature.name} luxury hamper`} />
+          <span className="absolute left-3.5 bottom-3.5 rounded bg-[#103f29]/90 px-3 py-1.5 text-xs font-semibold text-[#fffdf8] backdrop-blur-xs">
+            #08 {signature.name} · {signature.priceDisplay}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onQuickView(deskDarling)}
+          className="vn-hero-side-image group text-left border-0 p-0"
+          aria-label={`Inspect ${deskDarling.name}`}
+        >
+          <img src={deskDarling.image} alt={`${deskDarling.name} corporate hamper`} />
+          <span className="absolute left-3 bottom-3 rounded bg-[#fbf9f4]/92 px-2.5 py-1 text-[11px] font-bold text-[#103f29]">
+            {deskDarling.name} · {deskDarling.priceDisplay}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onQuickView(nourishBox)}
+          className="vn-hero-side-image group text-left border-0 p-0"
+          aria-label={`Inspect ${nourishBox.name}`}
+        >
+          <img src={nourishBox.image} alt={`${nourishBox.name} Mumma Collection hamper`} />
+          <span className="absolute left-3 bottom-3 rounded bg-[#fbf9f4]/92 px-2.5 py-1 text-[11px] font-bold text-[#103f29]">
+            {nourishBox.name} · {nourishBox.priceDisplay}
+          </span>
+        </button>
       </div>
     </section>
   )

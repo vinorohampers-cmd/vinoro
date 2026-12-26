@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, CheckCircle2, Gift, Plus } from 'lucide-react'
 import {
   buildWhatsAppUrl,
   CUSTOM_PACKAGING_OPTIONS,
@@ -13,67 +13,104 @@ import {
 } from '@/data/hampers'
 import { WhatsAppIcon } from './Header'
 
+const OCCASIONS = [
+  'Birthday or celebration',
+  'A heartfelt thank you',
+  'Festive moments',
+  'Corporate gifting',
+  'New mother & baby shower',
+  'A little self-care',
+]
+
 const BASE_CHOICES = [
+  'Fully Customised Hamper (Choose your own products & budget)',
   ...hampers.map((h) => `#${h.number} ${h.name} (${h.priceDisplay})`),
   ...SPECIAL_COLLECTIONS.map((c) => `${c.name} (${c.startingPriceLine})`),
-  'Fully Customised Hamper (Choose your own products & budget)',
 ]
 
 export function CustomHamperBuilder() {
-  const [selectedBase, setSelectedBase] = useState(BASE_CHOICES[BASE_CHOICES.length - 1])
-  const [packaging, setPackaging] = useState(CUSTOM_PACKAGING_OPTIONS[1])
+  const [occasion, setOccasion] = useState(OCCASIONS[0])
+  const [selectedBase, setSelectedBase] = useState(BASE_CHOICES[0])
+  const [packaging, setPackaging] = useState(CUSTOM_PACKAGING_OPTIONS[0])
   const [quantity, setQuantity] = useState(10)
-  const [occasion, setOccasion] = useState('')
   const [customNotes, setCustomNotes] = useState('')
 
   const whatsappMessage = [
-    'Hello Vinoro Hampers! I would like to customise an order:',
-    `Selection / Base: ${selectedBase}`,
+    'Hello Vinoro Hampers!',
+    '',
+    'I would like to create a customised hamper order.',
+    '',
+    `Occasion: ${occasion}`,
+    `Package / Base: ${selectedBase}`,
     `Preferred Packaging: ${packaging}`,
-    `Quantity: ${quantity} pieces/hampers`,
-    occasion.trim() ? `Occasion / Recipient: ${occasion.trim()}` : '',
-    customNotes.trim() ? `Customisation Request (Items / Logo / Card): ${customNotes.trim()}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n')
+    `Quantity: ${quantity} ${quantity === 1 ? 'hamper' : 'hampers'}`,
+    '',
+    `Personal Message & Customisation Details:\n${customNotes.trim() || 'Looking for custom product & branding recommendations.'}`,
+    '',
+    'Please share available choices, final pricing and delivery estimate.',
+    'Thank you!',
+  ].join('\n')
 
   const whatsappUrl = buildWhatsAppUrl(whatsappMessage)
 
   return (
-    <section
-      id="customise"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fffdf8]"
-    >
-      <div id="build-your-own" className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b17f4e] mb-2">
-              Made for You · Direct WhatsApp Customisation
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#103f29] tracking-tight">
-              Your hamper. <em className="italic font-normal text-[#b17f4e]">Your way.</em>
-            </h2>
-          </div>
-          <p className="text-sm text-[#74796d] max-w-md leading-relaxed">
-            Want to swap products, match your event theme, add company branding, or build around a specific budget? Share your preferences and continue directly on WhatsApp.
-          </p>
-        </div>
+    <section id="customise" className="vn-builder vn-section-wrap">
+      <div id="build-your-own" className="vn-center-heading">
+        <span className="vn-eyebrow">A LITTLE MORE YOU, IN EVERY BOX</span>
+        <h2>
+          Your hamper, <em>your way.</em>
+        </h2>
+        <p>Make it personal. Make it memorable. Make it theirs — customised directly via WhatsApp.</p>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 7 Columns: Clean Customisation Inputs */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#e8e1d5] bg-[#f0ebdf]/65 p-5 sm:p-8 space-y-5 min-w-0">
+      <div className="vn-builder-grid">
+        <div>
+          <div className="vn-builder-panel">
+            <div className="flex items-start justify-between gap-3">
+              <div className="vn-panel-heading">
+                <span>01 / 03</span>
+                <h3>Start with the feeling</h3>
+              </div>
+              <Gift className="w-6 h-6 text-[#bd925c] shrink-0" />
+            </div>
+            <p className="text-sm text-[#526054] mt-1">What are we celebrating?</p>
+
+            <div className="vn-occasion-grid">
+              {OCCASIONS.map((item) => {
+                const selected = occasion === item
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    className={selected ? 'selected' : ''}
+                    onClick={() => setOccasion(item)}
+                  >
+                    <span>{item}</span>
+                    {selected ? <Check className="w-4 h-4 shrink-0" /> : <Plus className="w-4 h-4 shrink-0" />}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="vn-builder-panel space-y-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="vn-panel-heading">
+                <span>02 / 03</span>
+                <h3>Choose base, packaging &amp; quantity</h3>
+              </div>
+              <Gift className="w-6 h-6 text-[#bd925c] shrink-0" />
+            </div>
+
             <div>
-              <label
-                htmlFor="custom-base-select"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
-              >
-                01. Package or Collection to Customise
+              <label htmlFor="builder-base" className="vn-field-label mb-2">
+                PACKAGE OR COLLECTION TO CUSTOMISE
               </label>
               <select
-                id="custom-base-select"
+                id="builder-base"
                 value={selectedBase}
                 onChange={(e) => setSelectedBase(e.target.value)}
-                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-3 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
+                className="w-full rounded-lg border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-semibold text-[#103f29]"
               >
                 {BASE_CHOICES.map((choice) => (
                   <option key={choice} value={choice}>
@@ -83,164 +120,130 @@ export function CustomHamperBuilder() {
               </select>
             </div>
 
-            <div>
-              <label
-                htmlFor="custom-packaging-select"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
-              >
-                02. Preferred Packaging
-              </label>
-              <select
-                id="custom-packaging-select"
-                value={packaging}
-                onChange={(e) => setPackaging(e.target.value)}
-                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-3 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
-              >
-                {CUSTOM_PACKAGING_OPTIONS.map((pkg) => (
-                  <option key={pkg} value={pkg}>
-                    {pkg}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label
-                  htmlFor="custom-qty"
-                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
-                >
-                  03. Quantity
+                <label htmlFor="builder-packaging" className="vn-field-label mb-2">
+                  PREFERRED PACKAGING
                 </label>
-                <div className="flex flex-wrap items-center gap-1.5">
+                <select
+                  id="builder-packaging"
+                  value={packaging}
+                  onChange={(e) => setPackaging(e.target.value)}
+                  className="w-full rounded-lg border border-[#e8e1d5] bg-[#fffdf8] px-3.5 py-2.5 text-sm font-semibold text-[#103f29]"
+                >
+                  {CUSTOM_PACKAGING_OPTIONS.map((pkg) => (
+                    <option key={pkg} value={pkg}>
+                      {pkg}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="builder-qty" className="vn-field-label mb-2">
+                  QUANTITY (10+ FOR BRANDING)
+                </label>
+                <div className="flex items-center gap-2">
                   {[1, 10, 30, 50].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setQuantity(preset)}
-                      className={`rounded-full px-3 py-2 text-xs font-semibold border cursor-pointer tabular-nums ${
+                      className={`rounded-lg px-3 py-2 text-xs font-bold border cursor-pointer tabular-nums ${
                         quantity === preset
                           ? 'bg-[#103f29] border-[#103f29] text-white'
-                          : 'bg-[#fffdf8] border-[#e8e1d5] text-[#103f29]'
+                          : 'bg-[#fbf9f4] border-[#e8e1d5] text-[#103f29]'
                       }`}
                     >
                       {preset}
                     </button>
                   ))}
                   <input
-                    id="custom-qty"
+                    id="builder-qty"
                     type="number"
                     min={1}
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                    aria-label="Custom quantity"
-                    className="w-20 rounded-full border border-[#e8e1d5] bg-[#fffdf8] px-3 py-2 text-center text-xs font-bold text-[#103f29] tabular-nums"
+                    className="w-20 rounded-lg border border-[#e8e1d5] bg-[#fffdf8] px-2.5 py-2 text-center text-sm font-bold text-[#103f29] tabular-nums"
                   />
                 </div>
               </div>
-
-              <div>
-                <label
-                  htmlFor="custom-occasion"
-                  className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
-                >
-                  04. Occasion / Target Budget
-                </label>
-                <input
-                  id="custom-occasion"
-                  type="text"
-                  value={occasion}
-                  onChange={(e) => setOccasion(e.target.value)}
-                  placeholder="e.g., Diwali, Baby Shower, Corporate"
-                  className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] px-4 py-2.5 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
-                />
-              </div>
             </div>
 
             <div>
-              <label
-                htmlFor="custom-notes"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] mb-2"
-              >
-                05. What would you like customised?
+              <label htmlFor="builder-notes" className="vn-field-label mb-2">
+                03 / 03 &nbsp; YOUR PERSONAL MESSAGE &amp; CUSTOM REQUESTS
               </label>
               <textarea
-                id="custom-notes"
-                rows={3}
+                id="builder-notes"
+                rows={4}
                 value={customNotes}
                 onChange={(e) => setCustomNotes(e.target.value)}
-                placeholder="Tell us the products you want inside, logo branding, ribbon colour, or handwritten card message..."
-                className="w-full rounded-2xl border border-[#e8e1d5] bg-[#fffdf8] p-3.5 text-sm text-[#103f29] focus:border-[#b17f4e] focus:outline-none"
+                placeholder="Write a personal card message, or list products, ribbon colours, and custom logo details..."
+                className="w-full rounded-lg border border-[#e8e1d5] bg-[#fffdf8] p-3.5 text-sm text-[#103f29] focus:border-[#bd925c] focus:outline-none"
               />
             </div>
           </div>
-
-          {/* Right 5 Columns: Direct WhatsApp Redirect Summary Card */}
-          <aside className="lg:col-span-5 rounded-3xl bg-[#103f29] text-[#fffdf8] p-6 sm:p-8 shadow-xl space-y-5 min-w-0">
-            <div>
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d8b77d] mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Customise Directly With Us</span>
-              </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold">
-                Send Customisation to WhatsApp
-              </h3>
-            </div>
-
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 space-y-2.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                  Total ({quantity} {quantity === 1 ? 'hamper' : 'hampers'})
-                </span>
-                <span className="font-display text-2xl sm:text-3xl font-semibold text-[#d8b77d] tabular-nums">
-                  {quantity} Units
-                </span>
-              </div>
-
-              <p className="text-xs sm:text-sm text-[#d8b77d] font-semibold pt-2 border-t border-white/15">
-                {quantity >= 30
-                  ? '✓ Eligible for custom branding & Pan-India bulk delivery'
-                  : quantity >= 10
-                  ? '✓ Eligible for custom logo branding & bulk pricing (customisation extra)'
-                  : 'Minimum 10 pieces for custom logo branding · Individual gifts welcome'}
-              </p>
-
-              <p className="text-xs text-white/85 leading-relaxed">
-                Exact pricing and delivery charges are confirmed in your quote on WhatsApp within 24 hours.
-              </p>
-            </div>
-
-            <ul className="space-y-2 text-xs text-white/80 leading-relaxed">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
-                <span>{DISPATCH_NOTE}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
-                <span>{PAYMENT_TERMS_NOTE}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
-                <span>{DELIVERY_CHARGE_NOTE}</span>
-              </li>
-            </ul>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-white shadow-lg hover:bg-[#20bd5a] transition text-center"
-            >
-              <WhatsAppIcon className="w-5 h-5 shrink-0" variant="white" />
-              <span>Customise on WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
-            </a>
-
-            <p className="text-[11px] text-center text-white/70">
-              Redirects directly to WhatsApp: +91 97905 78153
-            </p>
-          </aside>
         </div>
+
+        <aside className="vn-builder-summary">
+          <span className="vn-eyebrow">YOUR VINORO CREATION</span>
+          <h3>
+            One thoughtful
+            <br />
+            <em>gift, made yours.</em>
+          </h3>
+          <p className="text-sm text-[#e2e9df] leading-relaxed mb-5">
+            Your hamper, your way — exact pricing and customisations are confirmed directly with our studio on WhatsApp.
+          </p>
+
+          <div className="vn-summary-row">
+            <span>Occasion</span>
+            <b>{occasion}</b>
+          </div>
+          <div className="vn-summary-row">
+            <span>Packaging</span>
+            <b className="text-right max-w-[190px] truncate">{packaging}</b>
+          </div>
+          <div className="vn-summary-row">
+            <span>Order volume</span>
+            <b>Total ({quantity} {quantity === 1 ? 'hamper' : 'hampers'})</b>
+          </div>
+          <div className="vn-summary-row">
+            <span>Personal note</span>
+            <b>{customNotes.trim() ? 'Added' : 'Optional'}</b>
+          </div>
+
+          <ul className="my-5 space-y-2 text-xs text-[#e2e9df]">
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
+              <span>{DISPATCH_NOTE}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
+              <span>{PAYMENT_TERMS_NOTE}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#d8b77d] shrink-0 mt-0.5" />
+              <span>{DELIVERY_CHARGE_NOTE}</span>
+            </li>
+          </ul>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="vn-btn vn-btn-gold w-full"
+          >
+            <WhatsAppIcon className="w-5 h-5" />
+            <span>Customise on WhatsApp</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <small className="block text-center mt-3 text-xs text-[#d4dfd1]">
+            Direct studio WhatsApp: +91 97905 78153 · Customisation extra from 10+ pieces
+          </small>
+        </aside>
       </div>
     </section>
   )

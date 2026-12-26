@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
 import type { HamperProduct } from '@/data/hampers'
 import { AboutSection } from './AboutSection'
 import { CatalogExplorer } from './CatalogExplorer'
@@ -130,7 +130,7 @@ export function VinoroStorefront() {
   const totalBagCount = bag.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f7f3ea]">
+    <div className="vn-website min-h-screen flex flex-col">
       <Header
         bagCount={totalBagCount}
         wishlistCount={wishlistIds.length}
@@ -157,6 +157,50 @@ export function VinoroStorefront() {
         />
 
         <SpecialCollections />
+
+        {/* Editorial Message Card Section matching Reference */}
+        <section className="vn-message-section">
+          <div className="vn-message-layout vn-section-wrap">
+            <div className="vn-message-copy">
+              <span className="vn-eyebrow">A NOTE FROM THE HEART</span>
+              <h2>
+                Not sure what to
+                <br />
+                say? <em>We&apos;ll help.</em>
+              </h2>
+              <p className="mt-3 mb-5">
+                Sometimes the right words are the hardest part. Tell our AI Gift Concierge or our studio about your recipient and we&apos;ll help you craft a hamper and message that feels just right.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#customise" className="vn-btn vn-btn-dark">
+                  <span>Personalise your gift</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setConciergeDrawerOpen(true)}
+                  className="vn-btn vn-btn-outline"
+                >
+                  <Sparkles className="w-4 h-4 text-[#bd925c]" />
+                  <span>Ask AI Concierge</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="vn-gift-letter">
+              <div className="vn-letter-heading">
+                <span>A LITTLE NOTE, JUST FOR YOU</span>
+                <span>✳</span>
+              </div>
+              <p>
+                &ldquo;For all that you do, for all that you are — a little something to remind you how special you are.&rdquo;
+              </p>
+              <div className="vn-letter-signature">
+                With love, <em>Vinoro</em>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <PurposeConcierge
           onQuickView={(hamper) => {
@@ -203,7 +247,6 @@ export function VinoroStorefront() {
         onClearBag={() => setBag([])}
       />
 
-      {/* Non-intrusive confirmation toast */}
       {toast && (
         <div
           role="status"

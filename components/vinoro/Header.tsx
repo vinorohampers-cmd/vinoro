@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Heart, Menu, ShoppingBag, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, Heart, Menu, ShoppingBag, Sparkles, X } from 'lucide-react'
 
 interface HeaderProps {
   bagCount: number
@@ -46,10 +46,11 @@ export function WhatsAppIcon({
 }
 
 const NAV_LINKS = [
-  { label: 'Collections', href: '/#collections' },
-  { label: 'Planters & Awards', href: '/#special-collections' },
-  { label: 'Customise', href: '/#customise' },
-  { label: 'Mumma', href: '/#mama' },
+  { label: 'Home', href: '/#home' },
+  { label: 'Shop Hampers', href: '/#collections' },
+  { label: 'Collections', href: '/#special-collections' },
+  { label: 'Build a Hamper', href: '/#customise' },
+  { label: 'Our Story', href: '/#story' },
   { label: 'Corporate', href: '/#corporate' },
   { label: 'About', href: '/about' },
 ]
@@ -65,143 +66,112 @@ export function Header({
 
   return (
     <>
-      {/* Commercial Shipping & SLA Announcement Strip */}
-      <div className="bg-[#103f29] text-[#fffdf8] text-[11px] sm:text-xs tracking-[0.04em] px-3 sm:px-4 py-2 text-center border-b border-[#bd925c]/25">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-          <span>
-            Serving all Chennai · <strong className="text-[#d8b77d] font-semibold">Pan-India bulk delivery</strong> (30+)
-          </span>
-          <span className="hidden sm:inline text-[#bd925c]" aria-hidden="true">•</span>
+      <div className="vn-topbar">
+        <span>✦ THOUGHTFUL GIFTING, BEAUTIFULLY CURATED · CHENNAI &amp; PAN-INDIA (30+)</span>
+        <span className="vn-topbar-secondary flex items-center gap-3">
+          <span>DISPATCH: 4–5 DAYS STD · 6–7 DAYS BRANDED</span>
+          <span aria-hidden="true">·</span>
           <button
             type="button"
             onClick={onOpenConcierge}
-            className="inline-flex items-center gap-1.5 text-[#d8b77d] hover:text-white font-semibold underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center gap-1 text-[#d8b77d] hover:text-white underline underline-offset-4 cursor-pointer"
           >
-            <Sparkles className="w-3 h-3 shrink-0" />
-            <span>Ask AI Gifting Concierge</span>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>AI GIFT FINDER</span>
+          </button>
+        </span>
+      </div>
+
+      <header className="vn-navbar">
+        <Link
+          href="/"
+          className="vn-brand-logo"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Vinoro Hampers home"
+        >
+          <img
+            src="/vinoro-logo.jpeg"
+            alt="Vinoro Hampers crest"
+            className="vn-brand-logo-image"
+          />
+          <div className="vn-brand-text">
+            <span>Vinoro Hampers</span>
+            <p>ROOTED IN TAMIL NADU</p>
+          </div>
+        </Link>
+
+        <nav
+          id="main-navigation"
+          aria-label="Primary navigation"
+          className={menuOpen ? 'vn-nav-links open' : 'vn-nav-links'}
+        >
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          <button
+            type="button"
+            className="vn-mobile-nav-cta"
+            onClick={() => {
+              setMenuOpen(false)
+              onOpenConcierge()
+            }}
+          >
+            <Sparkles className="w-4 h-4 text-[#d8b77d]" />
+            <span>AI Gift Finder</span>
+          </button>
+        </nav>
+
+        <div className="vn-nav-actions">
+          <button
+            type="button"
+            onClick={onShowWishlistOnly}
+            aria-label={`Saved hampers (${wishlistCount})`}
+            className="vn-cart-button hidden sm:inline-flex"
+            title="Saved hampers"
+          >
+            <Heart className={`w-4 h-4 ${wishlistCount > 0 ? 'fill-[#b17f4e] text-[#b17f4e]' : ''}`} />
+            {wishlistCount > 0 && <span className="tabular-nums">{wishlistCount}</span>}
+          </button>
+
+          <button
+            type="button"
+            className="vn-nav-cta"
+            onClick={onOpenConcierge}
+          >
+            <Sparkles className="w-4 h-4 text-[#d8b77d]" />
+            <span>AI Finder</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            type="button"
+            className="vn-cart-button"
+            onClick={onOpenBag}
+            aria-label={`Open quote bag, ${bagCount} items`}
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span className="tabular-nums">{bagCount}</span>
+          </button>
+
+          <button
+            type="button"
+            className="vn-menu-button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
-
-      <div className="sticky top-2 sm:top-3 z-30 px-2.5 sm:px-5 lg:px-8 mt-2.5 sm:mt-3">
-        <header className="max-w-7xl mx-auto rounded-2xl sm:rounded-full bg-[#fbf9f4]/95 backdrop-blur-md border border-[#e9e5db] shadow-[0_8px_30px_-10px_rgba(16,63,41,0.12)] px-3 sm:px-5 py-2">
-          <div className="flex items-center justify-between gap-2 min-w-0">
-            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group" aria-label="Vinoro Hampers home">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#bd925c]/70 shadow-sm shrink-0">
-                <img
-                  src="/vinoro-logo.jpeg"
-                  alt="Vinoro Hampers crest"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="leading-tight min-w-0">
-                <span className="font-display text-lg sm:text-xl font-bold text-[#103f29] tracking-tight block truncate">
-                  Vinoro Hampers
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.16em] text-[#b17f4e] font-semibold block truncate">
-                  Rooted in Tamil Nadu
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center gap-4" aria-label="Primary navigation">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#53604f] hover:text-[#b17f4e] transition-colors whitespace-nowrap"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            {/* Action Cluster */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={onShowWishlistOnly}
-                aria-label={`View saved hampers (${wishlistCount})`}
-                className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#e8e1d5] bg-white/80 text-[#103f29] hover:border-[#b17f4e] hover:text-[#b17f4e] transition cursor-pointer shrink-0"
-                title="Saved Hampers"
-              >
-                <Heart className="w-4 h-4" />
-                {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#b17f4e] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
-                    {wishlistCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenConcierge}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#b17f4e]/45 bg-[#f7efe4] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.11em] text-[#103f29] hover:bg-[#efe3d1] transition cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#b17f4e] shrink-0" />
-                <span>AI Finder</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenBag}
-                aria-label={`Open quote bag (${bagCount} hampers)`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#103f29] px-3 sm:px-4 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#fffdf8] hover:bg-[#205c3b] transition shadow-sm cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#d8b77d] shrink-0" />
-                <span className="hidden xs:inline sm:inline">Bag</span>
-                <span className="hidden md:inline">Quote</span>
-                <span className="rounded-full bg-[#bd925c] text-[#103f29] px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none">
-                  {bagCount}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
-                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={menuOpen}
-                className="xl:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#e8e1d5] text-[#103f29] hover:bg-[#f0ebdf] transition cursor-pointer shrink-0"
-              >
-                {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Drawer Nav */}
-          {menuOpen && (
-            <nav
-              aria-label="Mobile navigation"
-              className="xl:hidden mt-3 pt-3 pb-2 border-t border-[#e8e1d5] flex flex-col gap-1 px-1"
-            >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-[0.12em] text-[#103f29] hover:bg-[#f0ebdf]"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="pt-2 mt-1 border-t border-[#e8e1d5]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false)
-                    onOpenConcierge()
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#f0ebdf] py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#103f29] cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#b17f4e]" />
-                  <span>Open AI Concierge</span>
-                </button>
-              </div>
-            </nav>
-          )}
-        </header>
-      </div>
+      </header>
     </>
   )
 }
