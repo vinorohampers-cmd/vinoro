@@ -13,8 +13,8 @@
   --color-muted: #596458;
   --color-line: #e8e1d5;
 
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
@@ -31,14 +31,15 @@
   --text-primary: #183d2b;
   --text-secondary: #4f5c50;
   --line: #e8e1d5;
-  --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  overflow-x: clip;
 }
 
 body {
@@ -77,7 +78,7 @@ body {
 }
 
 /* ==========================================================================
-   VINORO EDITORIAL STOREFRONT LAYOUT (Replicating Reference Typography & Flow)
+   VINORO EDITORIAL STOREFRONT LAYOUT (Reference Styling & Full Responsiveness)
    ========================================================================== */
 @layer components {
   .vn-website {
@@ -85,17 +86,21 @@ body {
     overflow-x: clip;
     background: var(--cream);
     color: var(--text-primary);
+    width: 100%;
+    max-width: 100vw;
   }
 
   .vn-section-wrap {
-    width: min(1120px, 88%);
+    width: min(1120px, 90%);
     margin-left: auto;
     margin-right: auto;
+    min-width: 0;
   }
 
   .vn-eyebrow {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     font-family: var(--font-body);
     font-size: 13px;
@@ -112,9 +117,10 @@ body {
     border-radius: 50%;
     background: #bd925c;
     display: inline-block;
+    flex-shrink: 0;
   }
 
-  /* Buttons matching reference */
+  /* Buttons */
   .vn-btn {
     display: inline-flex;
     align-items: center;
@@ -130,6 +136,7 @@ body {
     cursor: pointer;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
+    max-width: 100%;
   }
 
   .vn-btn:hover {
@@ -185,13 +192,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 14px;
     background: #103f29;
     color: #f5ead5;
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.45;
     font-weight: 600;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
   }
 
   .vn-navbar {
@@ -200,11 +208,11 @@ body {
     z-index: 1000;
     width: 100%;
     min-height: 76px;
-    padding: 10px 5%;
+    padding: 10px 4.5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     background: rgba(251, 249, 244, 0.97);
     border-bottom: 1px solid #e9e5db;
     box-shadow: 0 5px 20px rgba(16, 63, 41, 0.08);
@@ -221,12 +229,16 @@ body {
   }
 
   .vn-brand-logo-image {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
     border: 1.5px solid #bd925c;
     flex-shrink: 0;
+  }
+
+  .vn-brand-text {
+    min-width: 0;
   }
 
   .vn-brand-text h1,
@@ -256,7 +268,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(12px, 1.6vw, 24px);
+    gap: clamp(10px, 1.35vw, 22px);
     flex: 1;
     min-width: 0;
   }
@@ -265,7 +277,7 @@ body {
     position: relative;
     padding: 8px 0;
     color: #344b39;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     letter-spacing: -0.1px;
     white-space: nowrap;
@@ -296,13 +308,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 9px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
   .vn-nav-cta {
     min-height: 40px;
-    padding: 0 15px;
+    padding: 0 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -311,7 +323,7 @@ body {
     border-radius: 30px;
     background: #103f29;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
@@ -327,7 +339,7 @@ body {
   .vn-cart-button {
     min-width: 42px;
     height: 40px;
-    padding: 0 12px;
+    padding: 0 11px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -355,25 +367,29 @@ body {
 
   /* Hero */
   .vn-hero {
-    width: 94%;
-    max-width: 1600px;
+    width: 92%;
+    max-width: 1520px;
     margin-left: auto;
     margin-right: auto;
-    padding: 48px 0 56px;
+    padding: clamp(28px, 3.8vh, 46px) 0 clamp(36px, 5vh, 56px);
     display: grid;
-    grid-template-columns: 0.82fr 1.18fr;
-    gap: 32px;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(22px, 2.5vw, 36px);
     align-items: center;
   }
 
+  .vn-hero-content {
+    min-width: 0;
+  }
+
   .vn-hero-content h1 {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     color: #103f29;
     font-family: var(--font-display);
-    font-size: clamp(50px, 5.4vw, 74px);
+    font-size: clamp(42px, 4.7vw, 68px);
     font-weight: 600;
-    line-height: 0.99;
-    letter-spacing: -1.15px;
+    line-height: 1;
+    letter-spacing: -1px;
     text-wrap: balance;
   }
 
@@ -384,10 +400,10 @@ body {
   }
 
   .vn-hero-quote {
-    margin: 18px 0 12px;
+    margin: 14px 0 10px;
     color: #17452f;
     font-family: var(--font-display);
-    font-size: clamp(21px, 2vw, 27px);
+    font-size: clamp(20px, 1.9vw, 26px);
     font-style: italic;
     font-weight: 500;
     line-height: 1.35;
@@ -398,17 +414,17 @@ body {
     color: #526054;
     font-size: 16px;
     font-weight: 500;
-    line-height: 1.85;
+    line-height: 1.75;
     max-width: 540px;
   }
 
   .vn-hero-trust-highlights {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
+    gap: 8px;
     width: 100%;
-    max-width: 720px;
-    margin: 22px 0 25px;
+    max-width: 680px;
+    margin: 18px 0 22px;
   }
 
   .vn-trust-item {
@@ -416,37 +432,37 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 12px;
+    padding: 9px 11px;
     border: 1px solid #e8e1d2;
     border-radius: 10px;
     background: #f7f4eb;
     color: #344b39;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
   }
 
   .vn-hero-buttons {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .vn-hero-note {
-    margin-top: 22px;
+    margin-top: 18px;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     color: #4f5c50;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
   .vn-hero-note-icon {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: 1px solid #dfd7c6;
     background: #f7f4eb;
@@ -463,11 +479,11 @@ body {
 
   .vn-hero-gallery {
     width: 100%;
-    height: 540px;
+    height: clamp(360px, 55vh, 520px);
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     grid-template-rows: 1fr 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
   .vn-hero-main-image,
@@ -475,7 +491,7 @@ body {
     position: relative;
     min-width: 0;
     min-height: 0;
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
     background: #e9e2d5;
     border: 1px solid #e8e1d5;
@@ -504,28 +520,28 @@ body {
     background: #f0ebdf;
     border-top: 1px solid #e8e1d5;
     border-bottom: 1px solid #e8e1d5;
-    padding: 26px 5%;
+    padding: 24px 5%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 
   .vn-highlight {
     background: #fbf9f3;
     border: 1px solid #e8e1d5;
     border-radius: 10px;
-    padding: 20px 18px;
+    padding: 18px 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
   }
 
   .vn-highlight h3 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 600;
     line-height: 1.1;
     color: #103f29;
@@ -540,7 +556,7 @@ body {
   .vn-highlight span {
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.55;
     color: #596458;
   }
 
@@ -550,7 +566,7 @@ body {
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: 34px;
+    margin-bottom: 32px;
   }
 
   .vn-section-heading h2,
@@ -560,7 +576,7 @@ body {
   .vn-story-content h2 {
     margin: 10px 0 0;
     font-family: var(--font-display);
-    font-size: clamp(38px, 4vw, 52px);
+    font-size: clamp(34px, 4vw, 52px);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.55px;
@@ -589,13 +605,13 @@ body {
     color: #526054;
     font-size: 16px;
     font-weight: 500;
-    line-height: 1.85;
+    line-height: 1.8;
   }
 
   .vn-center-heading {
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 42px;
+    margin: 0 auto 40px;
   }
 
   .vn-center-heading > p {
@@ -604,16 +620,16 @@ body {
 
   /* Collection Section & 3-Col / 2-Col Mobile Grid */
   .vn-collection {
-    padding-top: 84px;
-    padding-bottom: 84px;
+    padding-top: 76px;
+    padding-bottom: 76px;
   }
 
   .vn-category-filter {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 9px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 22px;
   }
 
   .vn-category-filter > span {
@@ -625,7 +641,7 @@ body {
   }
 
   .vn-category-filter button {
-    padding: 8px 16px;
+    padding: 8px 15px;
     border: 1px solid #dfd8ca;
     border-radius: 999px;
     background: #fffdf8;
@@ -646,7 +662,7 @@ body {
   .vn-product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 20px;
   }
 
   .vn-product-card {
@@ -688,24 +704,28 @@ body {
 
   .vn-product-tag {
     position: absolute;
-    left: 11px;
-    top: 11px;
-    padding: 5px 10px;
+    left: 10px;
+    top: 10px;
+    max-width: calc(100% - 54px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 5px 9px;
     border-radius: 4px;
     background: rgba(251, 249, 244, 0.94);
     color: #103f29;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.9px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
   }
 
   .vn-quick-add {
     position: absolute;
-    right: 11px;
-    bottom: 11px;
-    width: 38px;
-    height: 38px;
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: 1px solid #e8e1d5;
     background: #103f29;
@@ -725,10 +745,10 @@ body {
 
   .vn-wishlist-btn {
     position: absolute;
-    right: 11px;
-    top: 11px;
-    width: 34px;
-    height: 34px;
+    right: 10px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 1px solid #e8e1d5;
     background: rgba(255, 253, 248, 0.92);
@@ -746,7 +766,7 @@ body {
   }
 
   .vn-product-info {
-    padding: 18px 18px 20px;
+    padding: 16px 16px 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -760,7 +780,7 @@ body {
     gap: 8px;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     color: #89653e;
   }
 
@@ -780,6 +800,7 @@ body {
     line-height: 1.15;
     letter-spacing: -0.2px;
     cursor: pointer;
+    overflow-wrap: anywhere;
   }
 
   .vn-product-info > p {
@@ -787,18 +808,17 @@ body {
     color: #526054;
     font-size: 15px;
     font-weight: 500;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
   .vn-product-footer {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     border-top: 1px solid #f0ebdf;
-    margin-top: 14px;
   }
 
   .vn-product-footer span {
@@ -814,7 +834,7 @@ body {
     padding: 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     color: #103f29;
     font-size: 14px;
     font-weight: 800;
@@ -829,8 +849,8 @@ body {
 
   /* Special Collections (Green Gifting, Essential Edit, Legacy Collection) */
   .vn-new-collections {
-    padding-top: 64px;
-    padding-bottom: 72px;
+    padding-top: 60px;
+    padding-bottom: 68px;
   }
 
   .vn-new-collection-grid {
@@ -873,13 +893,16 @@ body {
   .vn-new-collection-image > span {
     position: absolute;
     left: 12px;
+    right: 12px;
     bottom: 12px;
-    padding: 7px 10px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    padding: 6px 10px;
     background: rgba(251, 249, 244, 0.94);
     color: #103f29;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
   }
 
   .vn-new-collection-content {
@@ -887,6 +910,7 @@ body {
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
   }
 
   .vn-new-collection-content h3 {
@@ -1001,10 +1025,10 @@ body {
     background: #f0ebdf;
     border: 1px solid #e8e1d5;
     border-radius: 12px;
-    padding: 46px 48px;
+    padding: 42px 44px;
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 40px;
+    gap: 36px;
     align-items: center;
   }
 
@@ -1012,7 +1036,7 @@ body {
     background: #fffdf8;
     border: 1px solid #e6decb;
     border-radius: 10px;
-    padding: 32px 28px;
+    padding: 28px 24px;
     box-shadow: 0 12px 30px rgba(16, 63, 41, 0.06);
   }
 
@@ -1029,10 +1053,10 @@ body {
   }
 
   .vn-gift-letter > p {
-    margin: 22px 0;
+    margin: 20px 0;
     color: #2f4b37;
     font-family: var(--font-display);
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 600;
     line-height: 1.35;
   }
@@ -1048,14 +1072,14 @@ body {
 
   /* Custom Builder */
   .vn-builder {
-    padding-top: 76px;
-    padding-bottom: 76px;
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .vn-builder-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 28px;
+    gap: 26px;
     align-items: start;
   }
 
@@ -1063,8 +1087,9 @@ body {
     background: #fffefa;
     border: 1px solid #e8e1d5;
     border-radius: 10px;
-    padding: 28px;
-    margin-bottom: 20px;
+    padding: 26px;
+    margin-bottom: 18px;
+    min-width: 0;
   }
 
   .vn-panel-heading span,
@@ -1079,7 +1104,7 @@ body {
   .vn-panel-heading h3 {
     margin: 4px 0 6px;
     font-family: var(--font-display);
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 600;
     line-height: 1.1;
     color: #103f29;
@@ -1115,50 +1140,14 @@ body {
     color: #ffffff;
   }
 
-  .vn-size-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 16px 0 22px;
-  }
-
-  .vn-size-grid button {
-    padding: 14px 12px;
-    border: 1px solid #e8e1d5;
-    border-radius: 8px;
-    background: #fbf9f4;
-    color: #103f29;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    cursor: pointer;
-    text-align: left;
-  }
-
-  .vn-size-grid button.selected {
-    background: #103f29;
-    border-color: #103f29;
-    color: #ffffff;
-  }
-
-  .vn-size-grid button small {
-    font-size: 13px;
-    font-weight: 600;
-    color: #596458;
-  }
-
-  .vn-size-grid button.selected small {
-    color: #d8b77d;
-  }
-
   .vn-builder-summary {
     position: sticky;
     top: 96px;
     background: #103f29;
     color: #f1f3eb;
     border-radius: 12px;
-    padding: 32px 28px;
+    padding: 28px 24px;
+    min-width: 0;
   }
 
   .vn-builder-summary .vn-eyebrow {
@@ -1168,7 +1157,7 @@ body {
   .vn-builder-summary h3 {
     margin: 10px 0 12px;
     font-family: var(--font-display);
-    font-size: 32px;
+    font-size: 31px;
     font-weight: 600;
     line-height: 1.1;
     color: #ffffff;
@@ -1184,7 +1173,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 11px 0;
+    padding: 10px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     font-size: 15px;
     font-weight: 600;
@@ -1196,7 +1185,7 @@ body {
     background: #103f29;
     color: #f1f3eb;
     text-align: center;
-    padding: 82px 6%;
+    padding: 76px 6%;
   }
 
   .vn-quote-banner .vn-eyebrow {
@@ -1206,7 +1195,7 @@ body {
   .vn-quote-banner h2 {
     margin: 14px auto 16px;
     font-family: var(--font-display);
-    font-size: clamp(34px, 4vw, 48px);
+    font-size: clamp(32px, 4vw, 48px);
     font-weight: 600;
     line-height: 1.12;
     color: #ffffff;
@@ -1234,8 +1223,8 @@ body {
 
   /* Featured Grid ("Good things, beautifully shared.") */
   .vn-featured {
-    padding-top: 76px;
-    padding-bottom: 76px;
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .vn-featured-grid {
@@ -1252,6 +1241,7 @@ body {
     display: flex;
     flex-direction: column;
     cursor: pointer;
+    min-width: 0;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
@@ -1272,19 +1262,20 @@ body {
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
   }
 
   .vn-featured-card-body span {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     color: #89653e;
   }
 
   .vn-featured-card-body h3 {
     margin: 6px 0;
     font-family: var(--font-display);
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 600;
     line-height: 1.15;
     color: #103f29;
@@ -1294,7 +1285,7 @@ body {
     margin: 0 0 12px;
     color: #526054;
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   /* Corporate Section */
@@ -1302,13 +1293,13 @@ body {
     background: #f0ebdf;
     border-top: 1px solid #e8e1d5;
     border-bottom: 1px solid #e8e1d5;
-    padding: 82px 0;
+    padding: 76px 0;
   }
 
   .vn-corporate-layout {
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
-    gap: 40px;
+    gap: 36px;
     align-items: start;
   }
 
@@ -1316,14 +1307,14 @@ body {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin: 24px 0;
+    margin: 22px 0;
   }
 
   .vn-benefits span {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     color: #294532;
   }
@@ -1332,7 +1323,7 @@ body {
     display: flex;
     align-items: center;
     gap: 18px;
-    padding: 20px;
+    padding: 18px;
     background: #fffdf8;
     border: 1px solid #e8e1d5;
     border-radius: 10px;
@@ -1340,7 +1331,7 @@ body {
 
   .vn-bulk-note b {
     font-family: var(--font-display);
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 700;
     color: #103f29;
     line-height: 1;
@@ -1351,14 +1342,15 @@ body {
     background: #fffdf8;
     border: 1px solid #e8e1d5;
     border-radius: 12px;
-    padding: 34px;
+    padding: 32px;
     box-shadow: 0 12px 32px rgba(16, 63, 41, 0.07);
+    min-width: 0;
   }
 
   .vn-corporate-form h3 {
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     font-family: var(--font-display);
-    font-size: 32px;
+    font-size: 31px;
     font-weight: 600;
     line-height: 1.1;
     color: #103f29;
@@ -1372,10 +1364,10 @@ body {
 
   /* Story Section */
   .vn-story {
-    padding: 82px 0;
+    padding: 76px 0;
     display: grid;
     grid-template-columns: 0.88fr 1.12fr;
-    gap: 44px;
+    gap: 40px;
     align-items: center;
   }
 
@@ -1389,73 +1381,76 @@ body {
 
   .vn-story-image img {
     width: 100%;
-    height: 500px;
+    height: 480px;
     object-fit: cover;
     display: block;
   }
 
   .vn-story-image span {
     position: absolute;
-    left: 16px;
-    bottom: 16px;
-    padding: 8px 14px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: fit-content;
+    max-width: calc(100% - 28px);
+    padding: 8px 12px;
     background: rgba(251, 249, 244, 0.94);
     color: #103f29;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.1px;
     border-radius: 4px;
   }
 
   .vn-story-points {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 26px 0;
+    gap: 16px;
+    margin: 24px 0;
   }
 
   .vn-story-points > div {
     background: #fffefa;
     border: 1px solid #e8e1d5;
     border-radius: 8px;
-    padding: 16px;
+    padding: 15px;
   }
 
   .vn-story-points b {
     display: block;
     margin: 8px 0 4px;
     color: #103f29;
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
   }
 
   .vn-story-points small {
     color: #596458;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
 
   /* Promise & FAQ */
   .vn-promise {
-    padding-top: 72px;
-    padding-bottom: 64px;
+    padding-top: 68px;
+    padding-bottom: 60px;
     border-top: 1px solid #e8e1d5;
   }
 
   .vn-promise-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 22px;
   }
 
   .vn-promise-item {
     border-top: 1px solid #ded7c7;
-    padding-top: 20px;
+    padding-top: 18px;
   }
 
   .vn-promise-item span {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 27px;
     font-style: italic;
     font-weight: 600;
     color: #bd925c;
@@ -1464,7 +1459,7 @@ body {
   .vn-promise-item h3 {
     margin: 6px 0 8px;
     font-family: var(--font-display);
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 600;
     color: #103f29;
   }
@@ -1477,8 +1472,8 @@ body {
   }
 
   .vn-promise-bottom {
-    margin-top: 38px;
-    padding: 26px 28px;
+    margin-top: 34px;
+    padding: 24px 26px;
     border-radius: 10px;
     background: #f0ebdf;
     border: 1px solid #e8e1d5;
@@ -1489,35 +1484,36 @@ body {
   }
 
   .vn-faq-section {
-    padding-top: 76px;
-    padding-bottom: 82px;
+    padding-top: 68px;
+    padding-bottom: 76px;
     border-top: 1px solid rgba(34, 65, 45, 0.16);
   }
 
   .vn-faq-layout {
     display: grid;
-    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
-    gap: 44px;
+    grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+    gap: 40px;
     align-items: start;
   }
 
   .vn-faq-help-card {
-    margin-top: 26px;
-    padding: 26px 28px;
+    margin-top: 24px;
+    padding: 24px;
     border: 1px solid rgba(34, 65, 45, 0.14);
-    border-radius: 25px;
+    border-radius: 20px;
     background: #f2eee3;
   }
 
   .vn-faq-list {
     display: grid;
     gap: 12px;
+    min-width: 0;
   }
 
   .vn-faq-item {
     overflow: hidden;
     border: 1px solid #dedbd1;
-    border-radius: 20px;
+    border-radius: 18px;
     background: rgba(255, 255, 255, 0.45);
   }
 
@@ -1528,12 +1524,12 @@ body {
 
   .vn-faq-question {
     width: 100%;
-    min-height: 68px;
-    padding: 18px 23px;
+    min-height: 62px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     border: 0;
     background: transparent;
     color: #153f2b;
@@ -1549,21 +1545,21 @@ body {
   .vn-footer {
     background: #103f29;
     color: #f1f3eb;
-    padding: 64px 0 28px;
+    padding: 60px 0 36px;
   }
 
   .vn-footer-main {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
-    gap: 48px;
-    padding-bottom: 42px;
+    gap: 44px;
+    padding-bottom: 38px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .vn-footer-brand h2 {
-    margin: 22px 0 10px;
+    margin: 20px 0 10px;
     font-family: var(--font-display);
-    font-size: clamp(32px, 3.6vw, 44px);
+    font-size: clamp(30px, 3.6vw, 44px);
     font-weight: 600;
     line-height: 1.12;
     color: #ffffff;
@@ -1577,12 +1573,12 @@ body {
   .vn-footer-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    gap: 24px;
   }
 
   .vn-footer-links b {
     display: block;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     color: #e2c58e;
     font-size: 12px;
     letter-spacing: 1.5px;
@@ -1593,9 +1589,10 @@ body {
     align-items: center;
     gap: 8px;
     color: #e5eae0;
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 2;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
   .vn-footer-links a:hover {
@@ -1607,13 +1604,16 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
     font-size: 13px;
     color: rgba(255, 255, 255, 0.72);
   }
 
-  /* Responsive Breakpoints Matching Reference */
-  @media (max-width: 1050px) {
+  /* ==========================================================================
+     RESPONSIVE BREAKPOINTS (1120px, 920px, 768px, 650px, 480px, 380px, 340px)
+     ========================================================================== */
+  @media (max-width: 1120px) {
     .vn-navbar {
       padding-left: 3%;
       padding-right: 3%;
@@ -1621,8 +1621,8 @@ body {
     }
 
     .vn-brand-logo-image {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
     }
 
     .vn-brand-text h1,
@@ -1632,7 +1632,7 @@ body {
 
     .vn-brand-text p {
       font-size: 9px;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
     }
 
     .vn-nav-links {
@@ -1645,17 +1645,17 @@ body {
 
     .vn-nav-cta {
       padding: 0 11px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .vn-hero {
-      width: 94%;
-      grid-template-columns: 0.88fr 1.12fr;
+      width: 93%;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 22px;
     }
 
     .vn-hero-gallery {
-      height: 430px;
+      height: 420px;
     }
 
     .vn-new-collection-grid {
@@ -1667,13 +1667,13 @@ body {
     }
   }
 
-  @media (max-width: 850px) {
+  @media (max-width: 920px) {
     html {
       scroll-padding-top: 74px;
     }
 
     .vn-topbar {
-      min-height: 27px;
+      min-height: 28px;
       padding: 6px 12px;
       justify-content: center;
       text-align: center;
@@ -1685,7 +1685,7 @@ body {
     }
 
     .vn-navbar {
-      min-height: 68px;
+      min-height: 66px;
       padding: 7px 14px;
       gap: 8px;
     }
@@ -1739,17 +1739,17 @@ body {
       left: 0;
       right: 0;
       width: 100%;
-      max-height: calc(100dvh - 68px);
+      max-height: calc(100dvh - 66px);
       overflow-y: auto;
       display: none;
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
       gap: 0;
-      padding: 10px 18px 18px;
+      padding: 10px 18px 20px;
       background: #fbf9f4;
       border-top: 1px solid #e9e5db;
-      box-shadow: 0 14px 25px rgba(25, 45, 30, 0.13);
+      box-shadow: 0 14px 25px rgba(25, 45, 30, 0.14);
       z-index: 1001;
     }
 
@@ -1772,7 +1772,7 @@ body {
     .vn-mobile-nav-cta {
       width: 100%;
       min-height: 44px;
-      margin-top: 13px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1787,41 +1787,41 @@ body {
     }
 
     .vn-section-wrap {
-      width: 90%;
+      width: 92%;
     }
 
     .vn-hero {
-      width: 90%;
+      width: 92%;
       grid-template-columns: 1fr;
-      gap: 22px;
-      padding-top: 32px;
-      padding-bottom: 35px;
+      gap: 24px;
+      padding-top: 28px;
+      padding-bottom: 34px;
     }
 
     .vn-hero-content h1 {
-      font-size: clamp(39px, 9.5vw, 54px);
-      line-height: 1.03;
+      font-size: clamp(36px, 8.8vw, 52px);
+      line-height: 1.04;
     }
 
     .vn-hero-trust-highlights {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      margin: 18px 0 21px;
+      margin: 16px 0 20px;
     }
 
     .vn-hero-gallery {
-      height: clamp(220px, 60vw, 310px);
-      gap: 7px;
+      height: clamp(230px, 58vw, 340px);
+      gap: 8px;
     }
 
     .vn-highlights {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding: 16px 5%;
+      gap: 10px;
+      padding: 18px 4%;
     }
 
     .vn-highlight {
-      padding: 12px;
+      padding: 14px;
     }
 
     .vn-highlight h3 {
@@ -1839,40 +1839,40 @@ body {
     .vn-message-copy h2,
     .vn-corporate-copy h2,
     .vn-story-content h2 {
-      font-size: clamp(32px, 8vw, 44px);
+      font-size: clamp(30px, 7.5vw, 42px);
     }
 
     .vn-product-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .vn-product-image {
-      height: clamp(135px, 42vw, 190px);
+      height: clamp(145px, 38vw, 200px);
     }
 
     .vn-product-info {
-      padding: 10px;
+      padding: 12px;
     }
 
     .vn-product-info h3 {
-      font-size: 17px;
+      font-size: 18px;
     }
 
     .vn-product-meta {
-      gap: 5px;
-      align-items: flex-start;
+      gap: 4px;
+      align-items: center;
       flex-wrap: wrap;
-      font-size: 10px;
+      font-size: 11px;
     }
 
     .vn-product-meta b {
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .vn-new-collection-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
     .vn-message-layout,
@@ -1886,7 +1886,7 @@ body {
     }
 
     .vn-message-layout {
-      padding: 24px 20px;
+      padding: 24px 18px;
     }
 
     .vn-builder-summary {
@@ -1898,7 +1898,7 @@ body {
     }
 
     .vn-promise-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -1913,6 +1913,10 @@ body {
   }
 
   @media (max-width: 650px) {
+    .vn-hero-trust-highlights {
+      grid-template-columns: 1fr;
+    }
+
     .vn-featured-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -1922,27 +1926,91 @@ body {
       height: 155px;
     }
 
+    .vn-featured-card-body {
+      padding: 12px;
+    }
+
     .vn-featured-card-body h3 {
       font-size: 18px;
     }
 
     .vn-occasion-grid,
-    .vn-size-grid,
     .vn-form-row,
+    .vn-promise-grid,
     .vn-footer-links {
       grid-template-columns: 1fr;
     }
 
+    .vn-builder-panel,
+    .vn-corporate-form,
+    .vn-faq-help-card {
+      padding: 20px 16px;
+    }
+
+    .vn-product-tag {
+      font-size: 9.5px;
+      padding: 4px 7px;
+      left: 8px;
+      top: 8px;
+      max-width: calc(100% - 48px);
+    }
+
+    .vn-wishlist-btn {
+      right: 8px;
+      top: 8px;
+      width: 28px;
+      height: 28px;
+    }
+
+    .vn-quick-add {
+      right: 8px;
+      bottom: 8px;
+      width: 32px;
+      height: 32px;
+    }
+
+    .vn-footer {
+      padding-bottom: 86px;
+    }
+
     .vn-footer-bottom {
-      flex-wrap: wrap;
       font-size: 12px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .vn-hero-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .vn-hero-buttons .vn-btn {
+      width: 100%;
+    }
+
+    .vn-btn {
+      white-space: normal;
+      text-align: center;
+      padding: 12px 16px;
+    }
+
+    .vn-bulk-note {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .vn-faq-question {
+      padding: 14px 16px;
+      min-height: 54px;
+      font-size: 17px;
     }
   }
 
   @media (max-width: 390px) {
     .vn-navbar {
-      padding-left: 9px;
-      padding-right: 9px;
+      padding-left: 10px;
+      padding-right: 10px;
     }
 
     .vn-brand-logo-image {
@@ -1957,7 +2025,14 @@ body {
 
     .vn-brand-text p {
       font-size: 7.5px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
+    }
+
+    .vn-cart-button,
+    .vn-menu-button {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
     }
 
     .vn-product-grid {
@@ -1966,7 +2041,11 @@ body {
     }
 
     .vn-product-image {
-      height: 140px;
+      height: 138px;
+    }
+
+    .vn-product-info {
+      padding: 9px;
     }
 
     .vn-product-info h3 {
@@ -1981,12 +2060,14 @@ body {
   }
 
   @media (max-width: 340px) {
-    .vn-product-grid {
+    .vn-product-grid,
+    .vn-featured-grid,
+    .vn-highlights {
       grid-template-columns: 1fr;
     }
 
     .vn-product-image {
-      height: 220px;
+      height: 210px;
     }
   }
 }

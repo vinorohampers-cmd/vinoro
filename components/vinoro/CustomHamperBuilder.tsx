@@ -143,7 +143,7 @@ export function CustomHamperBuilder() {
                 <label htmlFor="builder-qty" className="vn-field-label mb-2">
                   QUANTITY (10+ FOR BRANDING)
                 </label>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {[1, 10, 30, 50].map((preset) => (
                     <button
                       key={preset}

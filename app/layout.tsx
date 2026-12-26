@@ -117,9 +117,6 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-[#103f29] selection:text-[#fffdf8]">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
